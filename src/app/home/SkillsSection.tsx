@@ -60,7 +60,7 @@ const STACK_MATRIX: MatrixDomain[] = [
   },
   {
     name: "Backend",
-    countLabel: "22 tools",
+    countLabel: "16 tools",
     color: "var(--sk-blue)",
     primary: ["C# & .NET 10", "REST APIs", "Entity Framework Core"],
     daily: ["PostgreSQL & SQL", "Supabase & Stripe", "Auth & Security"],
@@ -75,10 +75,10 @@ const STACK_MATRIX: MatrixDomain[] = [
     also: ["Multi-Agent Workflows", "Structured Outputs & Ollama"],
   },
   {
-    name: "Mobile & Cloud",
-    countLabel: "22 tools",
+    name: "Cloud & Mobile",
+    countLabel: "28 tools",
     color: "var(--sk-yellow)",
-    primary: ["React Native & Flutter", "Azure & Azure DevOps"],
+    primary: ["Azure & Azure DevOps", "React Native & Flutter"],
     daily: ["Bicep / IaC & CI/CD", "Docker & Coolify"],
     also: ["App Store & Play Store", "BLE Integration"],
   },

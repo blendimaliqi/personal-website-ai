@@ -118,8 +118,6 @@ Backend Development:
 - Entity Framework Core (Advanced)
 - PostgreSQL (Advanced)
 - SQL (Advanced)
-- Azure (Advanced)
-- Azure DevOps and Azure Pipelines (Advanced)
 - API Integration (Advanced)
 - Database Design (Advanced)
 - Authentication (Advanced)
@@ -127,10 +125,7 @@ Backend Development:
 - Stripe (Advanced)
 - Java (Intermediate)
 - Spring Boot (Intermediate)
-- Bicep / Infrastructure as Code (Intermediate)
 - Java Cryptography API (Intermediate)
-- Docker (Intermediate)
-- Coolify (Intermediate)
 - MongoDB (Intermediate)
 - Firebase (Intermediate)
 
@@ -184,17 +179,22 @@ Mobile Development:
 - Play Store Publishing (Intermediate)
 - Bluetooth Low Energy / BLE Integration (Intermediate)
 
-Development Tools & Practices:
+Cloud, DevOps & Delivery:
 - Git (Expert)
 - Jira (Expert)
 - Agile / Scrum (Expert)
 - Code Reviews (Expert)
+- Azure (Advanced)
+- Azure DevOps and Azure Pipelines (Advanced)
 - GitHub Actions (Advanced)
 - CI/CD (Advanced)
 - DevOps (Advanced)
 - System Design (Advanced)
 - Technical Documentation (Advanced)
 - API Testing (Advanced)
+- Bicep / Infrastructure as Code (Intermediate)
+- Docker (Intermediate)
+- Coolify (Intermediate)
 - Postman (Intermediate)
 
 PERSONAL:
