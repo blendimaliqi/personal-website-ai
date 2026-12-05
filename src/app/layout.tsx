@@ -6,7 +6,6 @@ import HeaderClient from "~/components/HeaderClient";
 import Footer from "~/components/Footer";
 import { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { SmoothScroll } from "~/components/SmoothScroll";
 
 const dmSans = DM_Sans({
   subsets: ["latin"],
@@ -155,15 +154,22 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <SmoothScroll>
-            <div className="flex min-h-screen flex-col">
-              <HeaderClient />
-              <main className="flex-1 px-4 pb-16 sm:px-6 lg:px-8">
-                {children}
-              </main>
-              <Footer />
-            </div>
-          </SmoothScroll>
+          <div className="flex min-h-screen flex-col">
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+            >
+              Skip to main content
+            </a>
+            <HeaderClient />
+            <main
+              id="main-content"
+              className="flex-1 px-4 pb-20 sm:px-6 lg:px-8"
+            >
+              {children}
+            </main>
+            <Footer />
+          </div>
         </ThemeProvider>
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`

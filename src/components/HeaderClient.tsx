@@ -1,19 +1,11 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
-import { NavMenu } from "./NavMenu";
+import { NavMenu, navItems } from "./NavMenu";
 import { ModeToggle } from "./DropMenu";
-import { Menu, X, Home, Briefcase, Code, User } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
-const navIcons = {
-  "/": <Home className="h-5 w-5" />,
-  "/works": <Briefcase className="h-5 w-5" />,
-  "/skills": <Code className="h-5 w-5" />,
-  "/about": <User className="h-5 w-5" />,
-};
 
 export default function HeaderClient() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -22,29 +14,23 @@ export default function HeaderClient() {
   const hamburgerButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
-  // Handle scroll effect for header
   useEffect(() => {
     function handleScroll() {
-      const offset = window.scrollY;
-      if (offset > 60) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-      }
+      setScrolled(window.scrollY > 24);
     }
 
-    window.addEventListener("scroll", handleScroll);
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Close menu when route changes
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
   useEffect(() => {
+    if (!mobileMenuOpen) return;
+
     function handleClickOutside(event: MouseEvent) {
       if (
         mobileMenuRef.current &&
@@ -56,10 +42,10 @@ export default function HeaderClient() {
       }
     }
 
-    // Close menu when escape key is pressed
     function handleEscKey(event: KeyboardEvent) {
       if (event.key === "Escape") {
         setMobileMenuOpen(false);
+        hamburgerButtonRef.current?.focus();
       }
     }
 
@@ -70,87 +56,85 @@ export default function HeaderClient() {
       document.removeEventListener("mousedown", handleClickOutside);
       document.removeEventListener("keydown", handleEscKey);
     };
-  }, []);
+  }, [mobileMenuOpen]);
 
   return (
     <header
-      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+      className={`sticky top-0 z-50 w-full border-b transition-colors duration-200 ${
         scrolled
-          ? "bg-background/80 shadow-md backdrop-blur-md"
-          : "bg-background"
+          ? "border-border bg-background/95 backdrop-blur-sm"
+          : "border-transparent bg-background"
       }`}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center space-x-1 text-xl font-bold tracking-tighter transition-colors duration-200"
+          className="inline-flex items-baseline gap-2 rounded-sm font-display text-lg font-semibold tracking-tight text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-          <div className="flex items-baseline font-display">
-            <span className="text-slate-900 dark:text-white">Blendi</span>
-            <span className="ml-1 text-slate-500 dark:text-slate-400">
-              Maliqi
-            </span>
-          </div>
+          <span>Blendi Maliqi</span>
+          <span className="hidden font-mono text-xs font-normal text-muted-foreground sm:inline">
+            Oslo
+          </span>
         </Link>
 
-        <nav className="hidden md:flex md:items-center md:gap-6">
-          <div className="hidden md:block">
-            <NavMenu pathname={pathname} navIcons={navIcons} />
-          </div>
+        <div className="hidden md:flex md:items-center md:gap-6">
+          <NavMenu pathname={pathname} />
           <ModeToggle />
-        </nav>
+        </div>
 
-        <div className="flex items-center md:hidden">
+        <div className="flex items-center gap-2 md:hidden">
           <ModeToggle />
           <button
             ref={hamburgerButtonRef}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="ml-4 flex h-10 w-10 items-center justify-center rounded-full bg-muted text-foreground transition-colors hover:bg-accent"
-            aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-md border border-border bg-background text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
           >
             {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
+              <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            ref={mobileMenuRef}
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="overflow-hidden md:hidden"
+      {mobileMenuOpen && (
+        <div
+          id="mobile-navigation"
+          ref={mobileMenuRef}
+          className="border-t border-border bg-background md:hidden"
+        >
+          <nav
+            aria-label="Mobile navigation"
+            className="mx-auto flex max-w-5xl flex-col gap-1 px-4 py-3 sm:px-6"
           >
-            <nav className="flex flex-col space-y-1 border-t border-border px-4 py-5 sm:px-6">
-              {Object.entries(navIcons).map(([path, icon]) => (
+            {navItems.map((item) => {
+              const active = pathname === item.href;
+              return (
                 <Link
-                  key={path}
-                  href={path}
-                  className={`flex items-center space-x-3 rounded-lg px-3 py-2 text-base ${
-                    pathname === path
-                      ? "bg-muted font-medium text-foreground"
-                      : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                  key={item.href}
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  className={`flex min-h-[44px] items-center justify-between rounded-md px-3 py-2 text-base transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
+                    active
+                      ? "bg-card font-medium text-foreground"
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   }`}
                 >
-                  <span className="flex-shrink-0">{icon}</span>
-                  <span>
-                    {path === "/"
-                      ? "Home"
-                      : path.slice(1).charAt(0).toUpperCase() +
-                        path.slice(2).replace("-", " ")}
-                  </span>
+                  <span>{item.title}</span>
+                  {active && (
+                    <span className="font-mono text-xs text-primary">Current</span>
+                  )}
                 </Link>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }

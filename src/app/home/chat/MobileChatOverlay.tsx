@@ -1,27 +1,30 @@
+"use client";
+
 import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { ArrowUp, Bot, RefreshCw, X } from "lucide-react";
-import Image from "next/image";
+import { ArrowUp, RotateCcw } from "lucide-react";
+import type { Message } from "~/lib/chat";
 import { Button } from "~/components/ui/button";
 import { Input } from "~/components/ui/input";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "~/components/ui/dialog";
 import Chat from "~/components/Chat";
-
-interface Message {
-  role: "system" | "user" | "assistant";
-  content: string;
-}
 
 interface MobileChatOverlayProps {
   isVisible: boolean;
-  isDarkTheme: boolean;
   messages: Message[];
   message: string;
   loading: boolean;
+  error: string | null;
+  onRetry: () => void;
   resetChat: () => void;
   toggleMobileChat: (value?: boolean) => void;
-  handleKeyPress: (event: React.KeyboardEvent<HTMLInputElement>) => void;
   handleInputChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
-  handleSendMessage: (customMessage?: string) => Promise<void>;
+  handleFormSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   sampleQuestions: string[];
   handleSampleQuestion: (question: string) => void;
   inputRef: React.RefObject<HTMLInputElement>;
@@ -29,145 +32,115 @@ interface MobileChatOverlayProps {
 
 export function MobileChatOverlay({
   isVisible,
-  isDarkTheme,
   messages,
   message,
   loading,
+  error,
+  onRetry,
   resetChat,
   toggleMobileChat,
-  handleKeyPress,
   handleInputChange,
-  handleSendMessage,
+  handleFormSubmit,
   sampleQuestions,
   handleSampleQuestion,
   inputRef,
 }: MobileChatOverlayProps) {
   return (
-    <AnimatePresence>
-      {isVisible && (
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: 20 }}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
-        >
-          <motion.div
-            initial={{ scale: 0.9 }}
-            animate={{ scale: 1 }}
-            exit={{ scale: 0.9 }}
-            className={`relative h-[85vh] w-full max-w-md rounded-xl ${
-              isDarkTheme ? "bg-slate-800" : "bg-white"
-            } overflow-hidden shadow-2xl`}
-          >
-            <div className="flex items-center justify-between rounded-t-xl bg-slate-800 p-3 dark:bg-slate-700">
-              <div className="flex items-center gap-2">
-                <Bot className="h-5 w-5 text-white" />
-              </div>
-              <div className="flex items-center space-x-2">
-                <button
-                  onClick={resetChat}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-                  aria-label="Reset chat"
-                >
-                  <RefreshCw className="h-4 w-4" />
-                </button>
-                <button
-                  onClick={() => toggleMobileChat(false)}
-                  className="flex h-7 w-7 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20"
-                  aria-label="Close chat"
-                >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
+    <Dialog open={isVisible} onOpenChange={(open) => toggleMobileChat(open)}>
+      <DialogContent className="flex h-[85dvh] max-w-md flex-col gap-0 overflow-hidden p-0">
+        <DialogHeader className="border-b border-border px-4 py-3 pr-14 text-left">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <DialogTitle className="font-display text-base font-semibold">
+                Ask about Blendi&apos;s work
+              </DialogTitle>
+              <DialogDescription className="text-xs">
+                AI assistant trained on his CV and projects
+              </DialogDescription>
             </div>
-            <div className="flex h-[calc(85vh-105px)] flex-col overflow-hidden">
-              <div className="scrollbar-dark flex-1 overflow-y-auto p-4">
-                {messages.length === 0 && (
-                  <div className="flex flex-col items-center">
-                    <div className="group relative mb-5 h-24 w-24 overflow-hidden rounded-full border-4 border-border shadow-xl">
-                      <Image
-                        fill
-                        src="/blendi.jpg"
-                        alt="Blendi"
-                        className="object-cover"
-                        style={{ objectPosition: "15% center" }}
-                        sizes="(max-width: 768px) 100vw, 33vw"
-                        priority={true}
-                      />
-                    </div>
-                    <p
-                      className={`text-center ${isDarkTheme ? "text-white" : "font-medium text-slate-900"}`}
-                    >
-                      Hello there
-                    </p>
-                    <div
-                      className={`mt-4 w-full border-t ${isDarkTheme ? "border-white/10" : "border-slate-300/50"} pt-4`}
-                    >
-                      <p
-                        className={`text-center text-sm ${isDarkTheme ? "text-slate-300" : "font-medium text-slate-700"}`}
-                      >
-                        I'm Blendi's AI assistant. Ask me anything about his
-                        skills, experience, projects, or background.
-                      </p>
-                    </div>
-                  </div>
-                )}
-                <Chat messages={messages} embedded={true} />
-              </div>
-              <div
-                className={`border-t ${isDarkTheme ? "border-white/10" : "border-slate-300/50"} p-3`}
-              >
-                {messages.length === 0 && (
-                  <div className="mb-4 flex flex-wrap gap-2">
-                    {sampleQuestions.map((question) => (
-                      <button
-                        key={question}
-                        onClick={() => handleSampleQuestion(question)}
-                        className={`rounded-full border ${
-                          isDarkTheme
-                            ? "border-white/10 bg-white/5 text-white/80 hover:bg-white/10 hover:text-white"
-                            : "border-slate-400/50 bg-slate-200/80 text-slate-700 hover:bg-slate-300 hover:text-slate-900"
-                        } px-3 py-1 text-xs transition-colors`}
-                      >
-                        {question}
-                      </button>
-                    ))}
-                  </div>
-                )}
-                <div className="relative">
-                  <Input
-                    disabled={loading}
-                    onChange={handleInputChange}
-                    onKeyDown={handleKeyPress}
-                    value={message}
-                    placeholder="Ask me anything..."
-                    className={`h-14 w-full rounded-full py-3 ${
-                      isDarkTheme
-                        ? "border-white/10 bg-white/5 text-white placeholder:text-white/50"
-                        : "border-slate-400/50 bg-white text-slate-900 placeholder:text-slate-500"
-                    } pr-14 text-base`}
-                    ref={inputRef}
-                  />
-                  <Button
-                    onClick={() => {
-                      handleSendMessage().then(() => {
-                        setTimeout(() => {
-                          inputRef.current?.focus();
-                        }, 0);
-                      });
-                    }}
-                    size="icon"
-                    className="absolute right-1.5 top-1/2 h-11 w-11 -translate-y-1/2 rounded-full bg-slate-800 dark:bg-slate-600"
-                    disabled={loading || message.trim() === ""}
+            <button
+              type="button"
+              onClick={resetChat}
+              disabled={messages.length === 0 && !error}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
+              aria-label="Reset conversation"
+            >
+              <RotateCcw className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </DialogHeader>
+
+        <div className="flex min-h-0 flex-1 flex-col overflow-hidden px-4 py-4">
+          {messages.length === 0 ? (
+            <div className="flex flex-1 flex-col justify-between gap-4">
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                Ask about Blendi&apos;s roles at Multiconsult, Omegapoint, or
+                Mastercard, or the technologies he works with.
+              </p>
+              <div className="flex flex-col gap-2">
+                {sampleQuestions.map((question) => (
+                  <button
+                    key={question}
+                    type="button"
+                    onClick={() => handleSampleQuestion(question)}
+                    className="min-h-[44px] w-full rounded-md border border-border bg-card px-3 py-2.5 text-left text-sm text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
-                    <ArrowUp className="h-5 w-5" />
-                  </Button>
-                </div>
+                    {question}
+                  </button>
+                ))}
               </div>
             </div>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          ) : (
+            <Chat messages={messages} embedded />
+          )}
+        </div>
+
+        {error && (
+          <div
+            role="alert"
+            className="mx-4 mb-3 flex items-center justify-between gap-3 rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-foreground"
+          >
+            <span>{error}</span>
+            <button
+              type="button"
+              onClick={onRetry}
+              className="min-h-[32px] shrink-0 rounded border border-border bg-background px-2.5 py-1 font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
+        <form
+          onSubmit={handleFormSubmit}
+          className="border-t border-border p-3"
+        >
+          <label htmlFor="mobile-chat-input" className="sr-only">
+            Ask a question about Blendi
+          </label>
+          <div className="flex items-center gap-2">
+            <Input
+              id="mobile-chat-input"
+              ref={inputRef}
+              disabled={loading}
+              onChange={handleInputChange}
+              value={message}
+              placeholder="Ask about his work or stack..."
+              className="h-11 flex-1 bg-background text-base"
+            />
+            <Button
+              type="submit"
+              size="icon"
+              variant={!loading && message.trim() !== "" ? "default" : "secondary"}
+              disabled={loading || message.trim() === ""}
+              aria-label="Send message"
+              className="h-11 w-11 shrink-0 disabled:opacity-70"
+            >
+              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          </div>
+        </form>
+      </DialogContent>
+    </Dialog>
   );
 }

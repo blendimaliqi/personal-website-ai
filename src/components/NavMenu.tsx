@@ -1,17 +1,11 @@
+"use client";
+
 import * as React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  NavigationMenu,
-  NavigationMenuItem,
-  NavigationMenuLink,
-  NavigationMenuList,
-} from "./ui/navigation-menu";
 import { cn } from "~/lib/utils";
-import { motion } from "framer-motion";
-import { useEffect } from "react";
 
-const navItems = [
+export const navItems = [
   { title: "Home", href: "/" },
   { title: "Works", href: "/works" },
   { title: "Skills", href: "/skills" },
@@ -20,72 +14,41 @@ const navItems = [
 
 interface NavMenuProps {
   pathname?: string;
-  navIcons?: Record<string, React.ReactNode>;
 }
 
-export function NavMenu({ pathname: propPathname, navIcons }: NavMenuProps) {
+export function NavMenu({ pathname: propPathname }: NavMenuProps) {
   const routerPathname = usePathname();
   const pathname = propPathname || routerPathname;
-  const [isMobile, setIsMobile] = React.useState(false);
-
-  useEffect(() => {
-    function checkIfMobile() {
-      setIsMobile(window.innerWidth < 768);
-    }
-
-    checkIfMobile();
-
-    window.addEventListener("resize", checkIfMobile);
-
-    return () => window.removeEventListener("resize", checkIfMobile);
-  }, []);
-
-  const isActive = (href: string) => pathname === href;
 
   return (
-    <NavigationMenu aria-label="Site navigation" className="w-full">
-      <NavigationMenuList
-        className="flex w-full flex-col space-y-4 md:flex-row md:space-x-6 md:space-y-0"
-        role="menubar"
-      >
-        {navItems.map((item) => (
-          <NavigationMenuItem
-            key={item.title}
-            className="w-full md:w-auto"
-            role="none"
-          >
-            <Link href={item.href} passHref prefetch legacyBehavior>
-              <NavigationMenuLink
+    <nav aria-label="Primary navigation">
+      <ul className="flex items-center gap-1">
+        {navItems.map((item) => {
+          const active = pathname === item.href;
+          return (
+            <li key={item.href}>
+              <Link
+                href={item.href}
+                aria-current={active ? "page" : undefined}
                 className={cn(
-                  "group relative block w-full px-4 py-3 text-center text-lg font-medium transition-colors duration-200 md:inline-block md:w-auto md:px-3 md:py-2 md:text-base",
-                  isActive(item.href)
-                    ? "text-primary md:font-semibold md:text-foreground"
-                    : "text-muted-foreground hover:text-foreground md:text-foreground/60 md:hover:text-foreground",
-                  isMobile && "text-xl",
+                  "relative inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  active
+                    ? "text-foreground"
+                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
                 )}
-                role="menuitem"
-                aria-current={isActive(item.href) ? "page" : undefined}
               >
-                <span className="flex items-center justify-center gap-1.5">
-                  {navIcons && navIcons[item.href] && (
-                    <span className="inline-flex opacity-70 transition-opacity group-hover:opacity-100">
-                      {navIcons[item.href]}
-                    </span>
-                  )}
-                  <span>{item.title}</span>
-                </span>
-                {isActive(item.href) && (
-                  <motion.div
-                    className="absolute bottom-0 left-0 right-0 mx-auto h-0.5 w-16 rounded-full bg-primary md:hidden"
-                    layoutId="activeIndicator"
-                    initial={false}
+                {item.title}
+                {active && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-primary"
                   />
                 )}
-              </NavigationMenuLink>
-            </Link>
-          </NavigationMenuItem>
-        ))}
-      </NavigationMenuList>
-    </NavigationMenu>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }

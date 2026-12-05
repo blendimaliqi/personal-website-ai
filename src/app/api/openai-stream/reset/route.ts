@@ -22,7 +22,7 @@ export async function POST() {
   } catch (error) {
     console.error("Error in reset handler:", error);
     return NextResponse.json(
-      { error: "An unexpected error occurred" },
+      { error: "Could not reset the chat thread. Please try again." },
       { status: 500 },
     );
   }

@@ -1,66 +1,80 @@
 "use client";
+
 import React, { useState, useEffect, useCallback } from "react";
 import HeroSection from "./home/HeroSection";
 import SkillsSection from "./home/SkillsSection";
-
 import { Message, sendChatMessage, processStreamResponse } from "~/lib/chat";
 
 export default function HomePage() {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState<boolean>(false);
   const [message, setMessage] = useState("");
-  const [isMobile, setIsMobile] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [lastFailedMessage, setLastFailedMessage] = useState<string | null>(
+    null,
+  );
   const [showMobileChat, setShowMobileChat] = useState(false);
-
-  useEffect(() => {
-    function checkIfMobile() {
-      setIsMobile(window.innerWidth < 768);
-    }
-
-    checkIfMobile();
-
-    window.addEventListener("resize", checkIfMobile);
-
-    return () => {
-      window.removeEventListener("resize", checkIfMobile);
-      if (!isMobile) {
-        setShowMobileChat(false);
-      }
-    };
-  }, [isMobile]);
 
   const handleSendMessage = useCallback(
     async (customMessage?: string) => {
-      const messageToSend = customMessage || message;
-      if (!messageToSend.trim() || loading) return;
+      const messageToSend = (customMessage ?? message).trim();
+      if (!messageToSend || loading) return;
 
-      setMessages((prev) => [
-        ...prev,
+      const nextMessages: Message[] = [
+        ...messages,
         { role: "user", content: messageToSend },
-      ]);
+      ];
+
+      setError(null);
+      setLastFailedMessage(null);
+      setMessages(nextMessages);
+      setMessage("");
       setLoading(true);
 
       try {
-        const currentMessages = [
-          ...messages,
-          { role: "user" as const, content: messageToSend },
-        ];
-        const response = await sendChatMessage(messageToSend, currentMessages);
+        const response = await sendChatMessage(messageToSend, nextMessages);
         await processStreamResponse(response, setMessages);
-      } catch (error) {
-        console.error("Error:", error);
+      } catch (err) {
+        console.error("Chat request failed:", err);
+        setMessages((prev) => {
+          const last = prev[prev.length - 1];
+          if (last && last.role === "assistant" && last.content === "") {
+            return prev.slice(0, -1);
+          }
+          return prev;
+        });
+        setLastFailedMessage(messageToSend);
+        setError(
+          "Could not reach the assistant right now. Try again, or email blendi.maliqi93@gmail.com directly.",
+        );
       } finally {
         setLoading(false);
-        setMessage("");
       }
     },
     [loading, message, messages],
   );
 
+  const handleRetry = useCallback(() => {
+    if (!lastFailedMessage || loading) return;
+    const promptToRetry = lastFailedMessage;
+    setMessages((prev) => {
+      const last = prev[prev.length - 1];
+      if (last && last.role === "user" && last.content === promptToRetry) {
+        return prev.slice(0, -1);
+      }
+      return prev;
+    });
+    void handleSendMessage(promptToRetry);
+  }, [handleSendMessage, lastFailedMessage, loading]);
+
+  const clearError = useCallback(() => {
+    setError(null);
+    setLastFailedMessage(null);
+  }, []);
+
   useEffect(() => {
     function handleSuggestionClick(event: CustomEvent<{ suggestion: string }>) {
-      setMessage(event.detail.suggestion);
-      handleSendMessage(event.detail.suggestion);
+      void handleSendMessage(event.detail.suggestion);
     }
 
     document.addEventListener(
@@ -76,29 +90,23 @@ export default function HomePage() {
     };
   }, [handleSendMessage]);
 
-  function toggleMobileChat(isVisible: boolean) {
-    setShowMobileChat(isVisible);
-  }
-
   return (
-    <div className="flex flex-col gap-24 pt-8 md:pt-12">
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 pt-8 md:gap-20 md:pt-14">
       <HeroSection
         messages={messages}
         setMessages={setMessages}
         loading={loading}
-        setLoading={setLoading}
         message={message}
         setMessage={setMessage}
+        error={error}
+        onRetry={handleRetry}
+        onClearError={clearError}
         handleSendMessage={handleSendMessage}
         showMobileChat={showMobileChat}
-        setShowMobileChat={toggleMobileChat}
+        setShowMobileChat={setShowMobileChat}
       />
 
-      <SkillsSection
-        activeSection={null}
-        handleSectionHover={() => {}}
-        isMobile={isMobile && showMobileChat}
-      />
+      <SkillsSection />
     </div>
   );
 }

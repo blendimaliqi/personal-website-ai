@@ -1,150 +1,149 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
-import {
-  Card,
-  CardHeader,
-  CardTitle,
-  CardDescription,
-  CardContent,
-  CardFooter,
-} from "~/components/ui/card";
-import { WorkExperience } from "~/types/work";
-import {
-  CalendarRange,
-  ExternalLink,
-  Github,
-  Globe,
-  ChevronDown,
-} from "lucide-react";
+import { ChevronDown, Github, Globe } from "lucide-react";
+import type { WorkExperience } from "~/types/work";
+
+export function slugifyWorkTitle(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
 
 interface WorkExperienceCardProps {
+  slug: string;
   experience: WorkExperience;
-  onClick: () => void;
+  expanded: boolean;
+  onToggle: () => void;
 }
 
 export function WorkExperienceCard({
+  slug,
   experience,
-  onClick,
+  expanded,
+  onToggle,
 }: WorkExperienceCardProps) {
-  function handleKeyDown(event: React.KeyboardEvent) {
-    if (event.key === "Enter" || event.key === " ") {
-      event.preventDefault();
-      onClick();
-    }
-  }
+  const techList = experience.technologies
+    .split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
 
-  // Separate handler to prevent card click when clicking on a link
-  function handleButtonClick(
-    e: React.MouseEvent<HTMLButtonElement>,
-    url: string,
-  ) {
-    e.preventDefault();
-    e.stopPropagation();
-    window.open(url, "_blank", "noopener,noreferrer");
-  }
+  const paragraphs = experience.content
+    .trim()
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  const panelId = `role-notes-${slug}`;
 
   return (
-    <Card
-      className="group relative flex h-[420px] cursor-pointer flex-col overflow-hidden border-border bg-background transition-all hover:scale-[1.01] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:ring-offset-2"
-      onClick={onClick}
-      onKeyDown={handleKeyDown}
-      role="article"
-      aria-label={`Work experience: ${experience.title}`}
-      tabIndex={0}
+    <li
+      id={slug}
+      className="scroll-mt-24 py-7 transition-colors"
     >
-      <div className="absolute inset-0 bg-muted/30 opacity-0 transition-opacity duration-300 group-hover:opacity-100"></div>
-      <div className="relative z-10 flex-grow">
-        <CardHeader className="pb-3">
-          <div className="flex items-start space-x-3">
-            <div className="relative h-10 w-10 overflow-hidden rounded-lg border border-border">
-              <Image
-                src={experience.logo}
-                alt={`${experience.title} logo`}
-                fill
-                priority={true}
-                className="object-cover transition-transform duration-300 group-hover:scale-110"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <CardTitle className="break-words font-display text-base font-semibold sm:text-lg">
+      <article className="grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
+        {/* Date + mark */}
+        <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
+          <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-md border border-border bg-[#FAF9F6]">
+            <Image
+              src={experience.logo}
+              alt={`${experience.title} logo`}
+              fill
+              className="object-contain p-1"
+              sizes="36px"
+            />
+          </div>
+          <p className="tabular-nums font-mono text-xs text-muted-foreground">
+            {experience.startDate} – {experience.endDate}
+          </p>
+        </div>
+
+        {/* Main details */}
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div>
+              <h2 className="font-display text-xl font-bold tracking-tight text-foreground">
                 {experience.title}
-              </CardTitle>
-              <CardDescription className="mt-1 text-xs font-medium sm:text-sm">
+              </h2>
+              <p className="mt-0.5 text-base font-medium text-foreground/90">
                 {experience.description}
-              </CardDescription>
+              </p>
             </div>
+
+            {(experience.githubUrl || experience.websiteUrl) && (
+              <div className="flex flex-wrap items-center gap-2">
+                {experience.githubUrl && (
+                  <a
+                    href={experience.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>GitHub</span>
+                  </a>
+                )}
+                {experience.websiteUrl && (
+                  <a
+                    href={experience.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                  >
+                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span>Website</span>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
-          <div className="mt-2 flex items-center font-mono text-xs text-muted-foreground">
-            <CalendarRange className="mr-1 h-3.5 w-3.5" />
-            <span>
-              {experience.startDate} - {experience.endDate}
-            </span>
-          </div>
-        </CardHeader>
-        <CardContent className="px-6 pb-0">
-          <p className="line-clamp-4 text-sm leading-relaxed">
+
+          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
             {experience.shortDescription}
           </p>
-        </CardContent>
-      </div>
-      <CardFooter className="mt-auto flex flex-col items-start border-t border-border/50 bg-muted/30 py-5">
-        <div className="min-h-[100px] w-full">
-          <p className="mb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Technologies
+
+          {/* Inline technology list — all visible without hiding behind +N more */}
+          <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">
+            {techList.join(" · ")}
           </p>
-          <div className="flex flex-wrap gap-2">
-            {experience.technologies
-              .split(",")
-              .slice(0, 3)
-              .map((tech, index) => (
-                <span
-                  key={index}
-                  className="inline-block rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-foreground"
-                >
-                  {tech.trim()}
-                </span>
-              ))}
-            {experience.technologies.split(",").length > 3 && (
-              <span className="inline-block rounded-full bg-muted px-3 py-1 text-xs font-medium">
-                +{experience.technologies.split(",").length - 3} more
+
+          <div className="mt-4">
+            <button
+              type="button"
+              onClick={onToggle}
+              aria-expanded={expanded}
+              aria-controls={panelId}
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <span>
+                {expanded ? "Hide role notes" : "Read role notes"}
+                <span className="sr-only"> for {experience.title}</span>
               </span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-5 flex w-full flex-col space-y-3">
-          <div className="flex flex-wrap gap-2">
-            {experience.githubUrl && (
-              <button
-                onClick={(e) =>
-                  handleButtonClick(e, experience.githubUrl as string)
-                }
-                className="relative inline-flex items-center rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-foreground transition-all hover:z-10 hover:bg-muted focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:ring-offset-1"
-                aria-label={`View ${experience.title} on GitHub (opens in new tab)`}
-              >
-                <Github className="mr-1.5 h-3.5 w-3.5" />
-                GitHub
-              </button>
-            )}
-            {experience.websiteUrl && (
-              <button
-                onClick={(e) =>
-                  handleButtonClick(e, experience.websiteUrl as string)
-                }
-                className="relative inline-flex items-center rounded-md border border-border bg-background px-3 py-1 text-xs font-medium text-foreground transition-all hover:z-10 hover:bg-muted focus:outline-none focus:ring-2 focus:ring-foreground/20 focus:ring-offset-1"
-                aria-label={`Visit ${experience.title} website (opens in new tab)`}
-              >
-                <Globe className="mr-1.5 h-3.5 w-3.5" />
-                Website
-              </button>
-            )}
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  expanded ? "rotate-180" : ""
+                }`}
+                aria-hidden="true"
+              />
+            </button>
           </div>
 
-          <span className="flex items-center self-end rounded-md px-2 py-1 font-mono text-xs text-muted-foreground transition-all hover:bg-muted group-hover:text-foreground">
-            Show more <ChevronDown className="ml-1.5 h-3 w-3" />
-          </span>
+          {expanded && (
+            <div
+              id={panelId}
+              className="mt-4 space-y-3.5 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-foreground/90 sm:text-[15px]"
+            >
+              {paragraphs.map((paragraph, idx) => (
+                <p key={idx} className="whitespace-pre-line">
+                  {paragraph}
+                </p>
+              ))}
+            </div>
+          )}
         </div>
-      </CardFooter>
-    </Card>
+      </article>
+    </li>
   );
 }

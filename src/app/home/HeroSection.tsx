@@ -1,52 +1,53 @@
 "use client";
+
 import React from "react";
 import { useChatInterface } from "~/hooks/useChatInterface";
-import { useThemeDetection } from "~/hooks/useThemeDetection";
+import type { Message } from "~/lib/chat";
 import { DesktopChat } from "./chat/DesktopChat";
-import { MobileChatButton } from "./chat/MobileChatButton";
 import { MobileChatOverlay } from "./chat/MobileChatOverlay";
 import { ProfileSection } from "./ProfileSection";
-
-interface Message {
-  role: "system" | "user" | "assistant";
-  content: string;
-}
 
 interface HeroSectionProps {
   messages: Message[];
   setMessages: React.Dispatch<React.SetStateAction<Message[]>>;
   loading: boolean;
-  setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   message: string;
   setMessage: React.Dispatch<React.SetStateAction<string>>;
+  error: string | null;
+  onRetry: () => void;
+  onClearError: () => void;
   handleSendMessage: (customMessage?: string) => Promise<void>;
   showMobileChat?: boolean;
   setShowMobileChat?: (isVisible: boolean) => void;
 }
 
+const sampleQuestions = [
+  "What is Blendi working on at Multiconsult?",
+  "What technologies does he use day to day?",
+];
+
 export default function HeroSection({
   messages,
   setMessages,
   loading,
-  setLoading,
   message,
   setMessage,
+  error,
+  onRetry,
+  onClearError,
   handleSendMessage,
   showMobileChat = false,
   setShowMobileChat,
 }: HeroSectionProps) {
-  const { isDarkTheme } = useThemeDetection();
   const {
-    isMobile,
     expandedChat,
-    hasAnimated,
     localShowMobileChat,
-    handleKeyPress,
     toggleChatSize,
     toggleMobileChat,
     resetChat,
     handleSampleQuestion,
     handleInputChange,
+    handleFormSubmit,
     inputRef,
   } = useChatInterface({
     messages,
@@ -54,79 +55,56 @@ export default function HeroSection({
     message,
     setMessage,
     handleSendMessage,
+    onClearError,
     showMobileChat,
     setShowMobileChat,
   });
 
-  const sampleQuestions = [
-    "Tell me about Blendi's experience",
-    "What technologies does Blendi use?",
-  ];
-
   return (
-    <section
-      className={`relative mx-auto w-full max-w-6xl overflow-hidden rounded-2xl ${
-        isDarkTheme
-          ? "bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"
-          : "bg-gradient-to-br from-slate-50 via-white to-slate-100"
-      } noise-subtle px-4 py-8 shadow-xl sm:px-6 md:py-12 lg:px-8`}
-    >
-      {isMobile && localShowMobileChat && (
-        <MobileChatButton toggleMobileChat={toggleMobileChat} />
-      )}
-
-      {isMobile && (
-        <MobileChatOverlay
-          isVisible={localShowMobileChat}
-          isDarkTheme={isDarkTheme}
-          messages={messages}
-          message={message}
-          loading={loading}
-          resetChat={resetChat}
-          toggleMobileChat={toggleMobileChat}
-          handleKeyPress={handleKeyPress}
-          handleInputChange={handleInputChange}
-          handleSendMessage={handleSendMessage}
-          sampleQuestions={sampleQuestions}
-          handleSampleQuestion={handleSampleQuestion}
-          inputRef={inputRef}
-        />
-      )}
-
+    <section aria-labelledby="hero-heading" className="w-full">
       <div
-        className={`relative z-10 grid gap-8 ${
-          isMobile
-            ? "grid-cols-1"
-            : expandedChat
-              ? "md:grid-cols-[40%_60%]"
-              : "md:grid-cols-2"
+        className={`grid items-start gap-10 lg:gap-12 ${
+          expandedChat
+            ? "md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+            : "md:grid-cols-[minmax(0,6fr)_minmax(0,5fr)]"
         }`}
       >
-        <ProfileSection
-          isDarkTheme={isDarkTheme}
-          toggleMobileChat={toggleMobileChat}
-          isMobile={isMobile}
-        />
+        <ProfileSection toggleMobileChat={toggleMobileChat} />
 
-        {!isMobile && (
+        <div className="hidden md:block">
           <DesktopChat
-            isDarkTheme={isDarkTheme}
             expandedChat={expandedChat}
-            hasAnimated={hasAnimated}
             messages={messages}
             message={message}
             loading={loading}
+            error={error}
+            onRetry={onRetry}
             resetChat={resetChat}
             toggleChatSize={toggleChatSize}
-            handleKeyPress={handleKeyPress}
             handleInputChange={handleInputChange}
-            handleSendMessage={handleSendMessage}
+            handleFormSubmit={handleFormSubmit}
             sampleQuestions={sampleQuestions}
             handleSampleQuestion={handleSampleQuestion}
             inputRef={inputRef}
           />
-        )}
+        </div>
       </div>
+
+      <MobileChatOverlay
+        isVisible={localShowMobileChat}
+        messages={messages}
+        message={message}
+        loading={loading}
+        error={error}
+        onRetry={onRetry}
+        resetChat={resetChat}
+        toggleMobileChat={toggleMobileChat}
+        handleInputChange={handleInputChange}
+        handleFormSubmit={handleFormSubmit}
+        sampleQuestions={sampleQuestions}
+        handleSampleQuestion={handleSampleQuestion}
+        inputRef={inputRef}
+      />
     </section>
   );
 }

@@ -1,8 +1,7 @@
-"use client";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { workExperiences } from "~/data/workExperiences";
 
 const skillGroups = [
@@ -28,168 +27,138 @@ const skillGroups = [
     skills: ["React Native", "Flutter"],
   },
   {
-    label: "Infra",
+    label: "Infrastructure",
     skills: ["Azure", "Bicep / IaC", "CI/CD", "Docker", "Coolify"],
   },
 ];
 
-const currentRoles = [
-  {
-    company: "Multiconsult",
-    role: "Fullstack Developer",
-    logo: "/multiconsult.png",
-  },
-];
-
-interface SkillsSectionProps {
-  activeSection: string | null;
-  handleSectionHover: (section: string | null) => void;
-  isMobile: boolean;
+function slugify(value: string) {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
 }
 
-const monthIndexes: Record<string, number> = {
-  jan: 0,
-  feb: 1,
-  mar: 2,
-  apr: 3,
-  may: 4,
-  jun: 5,
-  jul: 6,
-  aug: 7,
-  sep: 8,
-  oct: 9,
-  nov: 10,
-  dec: 11,
-};
+export default function SkillsSection() {
+  const recentRoles = workExperiences.slice(0, 3);
 
-function parseExperienceStartDate(startDate: string): Date | null {
-  const [month = "", year = ""] = startDate.trim().split(/\s+/);
-  const monthIndex = monthIndexes[month.toLowerCase().slice(0, 3)];
-  const yearNumber = Number(year);
-
-  if (monthIndex === undefined || !Number.isInteger(yearNumber)) {
-    return null;
-  }
-
-  return new Date(Date.UTC(yearNumber, monthIndex, 1));
-}
-
-function getYearsOfExperience(): number {
-  const earliest = workExperiences.reduce<Date | null>((min, exp) => {
-    const date = parseExperienceStartDate(exp.startDate);
-
-    if (!date) {
-      return min;
-    }
-
-    return !min || date < min ? date : min;
-  }, null);
-
-  if (!earliest) {
-    return 0;
-  }
-
-  const today = new Date();
-  let years = today.getUTCFullYear() - earliest.getUTCFullYear();
-  const hasReachedAnniversary =
-    today.getUTCMonth() > earliest.getUTCMonth() ||
-    (today.getUTCMonth() === earliest.getUTCMonth() &&
-      today.getUTCDate() >= earliest.getUTCDate());
-
-  if (!hasReachedAnniversary) {
-    years -= 1;
-  }
-
-  return Math.max(years, 0);
-}
-
-export default function SkillsSection({ isMobile }: SkillsSectionProps) {
   return (
-    <section
-      className={`mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8 ${isMobile ? "hidden" : ""}`}
-    >
-      <div className="grid gap-4 md:grid-cols-3 md:grid-rows-2">
-        {/* Skills — spans 2 columns and 2 rows */}
-        <div className="row-span-2 rounded-2xl border border-border bg-card p-6 noise-subtle md:col-span-2">
-          <p className="mb-5 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            What I work with
-          </p>
-          <div className="space-y-5">
-            {skillGroups.map((group) => (
-              <div key={group.label}>
-                <p className="mb-2 font-display text-sm font-semibold text-foreground">
-                  {group.label}
-                </p>
-                <div className="flex flex-wrap gap-2">
-                  {group.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="rounded-md border border-border bg-background px-3 py-1.5 text-sm text-foreground transition-colors hover:bg-muted"
-                    >
-                      {skill}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-          <div className="mt-6 border-t border-border pt-4">
-            <Link
-              href="/skills"
-              className="inline-flex items-center gap-1 font-mono text-xs text-muted-foreground transition-colors hover:text-foreground"
-            >
-              All skills
-              <ArrowUpRight className="h-3 w-3" />
-            </Link>
-          </div>
+    <div className="flex flex-col gap-16 md:gap-20">
+      {/* Recent work ledger */}
+      <section
+        aria-labelledby="recent-work-heading"
+        className="border-t border-border pt-10"
+      >
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <h2
+            id="recent-work-heading"
+            className="font-display text-2xl font-bold tracking-tight text-foreground"
+          >
+            Recent work
+          </h2>
+          <Link
+            href="/works"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span>All {workExperiences.length} roles</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* Currently — top right */}
-        <div className="rounded-2xl border border-border bg-card p-6">
-          <p className="mb-4 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Currently
-          </p>
-          <div className="space-y-4">
-            {currentRoles.map((role) => (
-              <div key={role.company} className="flex items-center gap-3">
-                <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-lg border border-border">
-                  <Image
-                    src={role.logo}
-                    alt={role.company}
-                    fill
-                    className="object-cover"
-                    sizes="36px"
-                  />
-                </div>
+        <ol className="divide-y divide-border border-y border-border">
+          {recentRoles.map((role) => (
+            <li key={role.title}>
+              <Link
+                href={`/works#${slugify(role.title)}`}
+                className="group grid gap-3 py-5 transition-colors hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 md:grid-cols-[180px_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
+              >
+                <span className="tabular-nums font-mono text-xs text-muted-foreground">
+                  {role.startDate} – {role.endDate}
+                </span>
+
                 <div className="min-w-0">
-                  <p className="truncate font-display text-sm font-semibold leading-tight">
-                    {role.company}
-                  </p>
-                  <p className="truncate text-xs text-muted-foreground">
-                    {role.role}
-                  </p>
+                  <div className="flex items-start gap-3">
+                    <div className="relative mt-0.5 h-7 w-7 flex-shrink-0 overflow-hidden rounded border border-border bg-[#FAF9F6] p-0.5">
+                      <Image
+                        src={role.logo}
+                        alt=""
+                        fill
+                        className="object-contain p-0.5"
+                        sizes="28px"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
+                        <h3 className="font-display text-base font-semibold text-foreground group-hover:text-primary">
+                          {role.title}
+                        </h3>
+                        <span className="text-sm text-muted-foreground">
+                          {role.description}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {role.shortDescription}
+                      </p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
-          </div>
+
+                <span className="inline-flex items-center gap-1 pl-10 font-mono text-xs text-muted-foreground transition-colors group-hover:text-primary md:justify-self-end md:pl-0">
+                  Details
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Core stack index */}
+      <section aria-labelledby="stack-heading">
+        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+          <h2
+            id="stack-heading"
+            className="font-display text-2xl font-bold tracking-tight text-foreground"
+          >
+            Core stack
+          </h2>
+          <Link
+            href="/skills"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          >
+            <span>Full skill breakdown</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </div>
 
-        {/* CTA — bottom right */}
-        <Link
-          href="/works"
-          className="group flex flex-col justify-between rounded-2xl border border-border bg-card p-6 transition-colors hover:bg-muted/50"
-        >
-          <p className="font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-            Experience
-          </p>
-          <div className="mt-4 flex items-end justify-between">
-            <p className="font-display text-3xl font-bold tracking-tight">
-              {getYearsOfExperience()}+ years
-            </p>
-            <ArrowUpRight className="h-5 w-5 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </div>
-        </Link>
-      </div>
-    </section>
+        <dl className="divide-y divide-border border-y border-border">
+          {skillGroups.map((group) => (
+            <div
+              key={group.label}
+              className="grid gap-2 py-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-baseline sm:gap-6"
+            >
+              <dt className="font-display text-sm font-semibold text-foreground">
+                {group.label}
+              </dt>
+              <dd className="text-sm leading-relaxed text-foreground">
+                {group.skills.map((skill, idx) => (
+                  <React.Fragment key={skill}>
+                    <span>{skill}</span>
+                    {idx < group.skills.length - 1 && (
+                      <span
+                        aria-hidden="true"
+                        className="mx-2 text-muted-foreground"
+                      >
+                        ·
+                      </span>
+                    )}
+                  </React.Fragment>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </div>
   );
 }

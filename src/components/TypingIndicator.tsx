@@ -1,39 +1,16 @@
-import { motion } from "framer-motion";
+import React from "react";
 
 function TypingIndicator() {
   return (
-    <div className="flex space-x-1">
-      <motion.div
-        className="h-2 w-2 rounded-full bg-foreground/60"
-        animate={{ y: [0, -5, 0] }}
-        transition={{
-          duration: 0.5,
-          repeat: Infinity,
-          repeatType: "loop",
-          delay: 0,
-        }}
-      />
-      <motion.div
-        className="h-2 w-2 rounded-full bg-foreground/60"
-        animate={{ y: [0, -5, 0] }}
-        transition={{
-          duration: 0.5,
-          repeat: Infinity,
-          repeatType: "loop",
-          delay: 0.2,
-        }}
-      />
-      <motion.div
-        className="h-2 w-2 rounded-full bg-foreground/60"
-        animate={{ y: [0, -5, 0] }}
-        transition={{
-          duration: 0.5,
-          repeat: Infinity,
-          repeatType: "loop",
-          delay: 0.4,
-        }}
-      />
-    </div>
+    <span
+      role="status"
+      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+    >
+      {/* unslop-anything-ignore decorative-pulse */}
+      <span className="motion-reduce:animate-none animate-pulse">
+        Thinking...
+      </span>
+    </span>
   );
 }
 

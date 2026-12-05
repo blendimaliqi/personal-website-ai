@@ -1,46 +1,45 @@
 import React from "react";
-import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
-import { cn } from "~/lib/utils";
+import { Github, Linkedin, Mail } from "lucide-react";
 
 function Footer() {
   return (
-    <footer className="border-t border-slate-200 bg-gradient-to-r from-slate-50 to-slate-100 text-slate-800 dark:border-slate-800 dark:from-slate-900 dark:to-slate-800 dark:text-slate-200">
-      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center justify-between gap-6 md:flex-row md:gap-0">
-          <div className="text-center md:text-left">
-            <h2 className="font-display text-lg font-semibold tracking-tight">
+    <footer className="border-t border-border bg-background text-foreground">
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+          <div>
+            <p className="font-display text-sm font-semibold tracking-tight text-foreground">
               Blendi Maliqi
-            </h2>
-            <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
-              Software developer
+            </p>
+            <p className="font-mono text-xs text-muted-foreground">
+              Fullstack Software Developer · Oslo, Norway
             </p>
           </div>
 
-          <div className="flex space-x-6">
+          <div className="flex flex-wrap items-center gap-2">
             <a
               href="https://linkedin.com/in/blendimaliqi"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full p-2 transition-colors duration-300 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-slate-100"
-              aria-label="LinkedIn"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaLinkedin className="h-5 w-5" />
+              <Linkedin className="h-4 w-4" aria-hidden="true" />
+              <span>LinkedIn</span>
             </a>
             <a
               href="https://github.com/blendimaliqi"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full p-2 transition-colors duration-300 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-slate-100"
-              aria-label="GitHub"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaGithub className="h-5 w-5" />
+              <Github className="h-4 w-4" aria-hidden="true" />
+              <span>GitHub</span>
             </a>
             <a
               href="mailto:blendi.maliqi93@gmail.com"
-              className="rounded-full p-2 transition-colors duration-300 hover:bg-slate-200 hover:text-slate-900 dark:hover:bg-slate-700 dark:hover:text-slate-100"
-              aria-label="Email"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md px-2.5 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <FaEnvelope className="h-5 w-5" />
+              <Mail className="h-4 w-4" aria-hidden="true" />
+              <span>Email</span>
             </a>
           </div>
         </div>
