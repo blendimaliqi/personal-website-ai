@@ -58,11 +58,11 @@ const PILLARS: Pillar[] = [
     color: "#b58cf0",
     marginNote: "voice + vision → structured forms",
     highlights: [
-      "Set up the Azure AI Foundry infrastructure and integration architecture powering AI features across Multiconsult's applications",
-      "Built hands-free voice capture for site inspections (befaring), so engineers can speak freely on their phone while observation forms auto-populate",
-      "Added one-tap photo autofill that analyzes captured inspection images to populate structured report fields automatically",
+      "Set up Azure AI Foundry infrastructure and integration powering AI across Multiconsult's apps",
+      "Built voice capture & photo autofill for site inspections (befaring) so forms fill themselves",
+      "Deterministic structured output is a game changer, letting me build apps we could not do before AI",
     ],
-    proof: "Azure AI Foundry · Multimodal Vision · Voice-to-Form · .NET 10 · MCP",
+    proof: "Azure AI Foundry · Structured Output · Vision · .NET 10 · MCP",
   },
   {
     id: "mobile",
@@ -781,67 +781,82 @@ export default function CraftShowcase() {
             </div>
           </div>
 
-          {/* Animated active slide content */}
-          <div
-            key={active.id}
-            role="tabpanel"
-            id={`craft-panel-${active.id}`}
-            aria-labelledby={`craft-tab-${active.id}`}
-            className="sk-stage-enter flex w-full flex-col items-center"
-          >
-            {/* Mobile eyebrow */}
-            <p
-              className="mb-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.2em] sm:hidden"
-              style={{ color: active.color }}
-            >
-              {active.eyebrow}
-            </p>
+          {/* Animated active slide content — grid-stacked so all tabs share identical height */}
+          <div className="grid w-full">
+            {PILLARS.map((pillar, idx) => {
+              const isActive = idx === activeIndex;
+              const HeadingTag = isActive ? "h2" : "p";
 
-            {/* Handwritten chalk headline + colored underline */}
-            <div className="flex flex-col items-center text-center">
-              <h2
-                id="craft-stage-heading"
-                className="sk-hand text-[clamp(28px,4vw,44px)] font-bold leading-[1.12] text-[#f3f5f9]"
-              >
-                {active.question}
-              </h2>
-              <div className="mt-1.5 w-full max-w-[360px]">
-                <SketchUnderline color={active.color} />
-              </div>
-            </div>
-
-            {/* Interactive stage body: Chalk diagram + real highlights */}
-            <div className="mt-9 grid w-full items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
-              <div className="flex items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-7">
-                <PillarDiagram id={active.id} color={active.color} />
-              </div>
-
-              <div className="flex flex-col text-left">
-                <p
-                  className="sk-hand -rotate-1 text-[22px] leading-snug"
-                  style={{ color: active.color }}
+              return (
+                <div
+                  key={pillar.id}
+                  role="tabpanel"
+                  id={`craft-panel-${pillar.id}`}
+                  aria-labelledby={`craft-tab-${pillar.id}`}
+                  aria-hidden={!isActive}
+                  className={cn(
+                    "col-start-1 row-start-1 flex w-full flex-col items-center",
+                    isActive
+                      ? "sk-stage-enter visible relative z-10"
+                      : "pointer-events-none invisible select-none",
+                  )}
                 >
-                  {active.marginNote}
-                </p>
+                  {/* Mobile eyebrow */}
+                  <p
+                    className="mb-2 text-center font-mono text-[11px] font-medium uppercase tracking-[0.2em] sm:hidden"
+                    style={{ color: pillar.color }}
+                  >
+                    {pillar.eyebrow}
+                  </p>
 
-                <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#cfd5e2]">
-                  {active.highlights.map((item) => (
-                    <li key={item} className="flex items-start gap-3">
-                      <span
-                        aria-hidden="true"
-                        className="sk-organic-dot mt-2"
-                        style={{ backgroundColor: active.color }}
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
+                  {/* Handwritten chalk headline + colored underline */}
+                  <div className="flex flex-col items-center text-center">
+                    <HeadingTag
+                      id={isActive ? "craft-stage-heading" : undefined}
+                      className="sk-hand text-[clamp(28px,4vw,44px)] font-bold leading-[1.12] text-[#f3f5f9]"
+                    >
+                      {pillar.question}
+                    </HeadingTag>
+                    <div className="mt-1.5 w-full max-w-[360px]">
+                      <SketchUnderline color={pillar.color} />
+                    </div>
+                  </div>
 
-                <p className="mt-6 border-t border-dashed border-white/15 pt-4 font-mono text-xs text-[#9aa4b8]">
-                  {active.proof}
-                </p>
-              </div>
-            </div>
+                  {/* Interactive stage body: Chalk diagram + real highlights */}
+                  <div className="mt-9 grid w-full flex-1 items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
+                    <div className="flex items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-7">
+                      <PillarDiagram id={pillar.id} color={pillar.color} />
+                    </div>
+
+                    <div className="flex flex-col text-left">
+                      <p
+                        className="sk-hand -rotate-1 text-[22px] leading-snug"
+                        style={{ color: pillar.color }}
+                      >
+                        {pillar.marginNote}
+                      </p>
+
+                      <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#cfd5e2]">
+                        {pillar.highlights.map((item) => (
+                          <li key={item} className="flex items-start gap-3">
+                            <span
+                              aria-hidden="true"
+                              className="sk-organic-dot mt-2"
+                              style={{ backgroundColor: pillar.color }}
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+
+                      <p className="mt-6 border-t border-dashed border-white/15 pt-4 font-mono text-xs text-[#9aa4b8]">
+                        {pillar.proof}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           {/* Unmistakable interactive tab switcher */}
