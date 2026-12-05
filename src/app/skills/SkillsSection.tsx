@@ -1,9 +1,11 @@
 import React from "react";
 import type { Skill } from "~/types/skills";
+import { SketchDivider } from "~/components/sketch/SketchDecorations";
 
 interface SkillCategoryData {
   name: string;
   description: string;
+  color: string;
   skills: Skill[];
 }
 
@@ -11,9 +13,10 @@ const skillCategories: SkillCategoryData[] = [
   {
     name: "Backend",
     description: "APIs, data, cloud infrastructure, and services",
+    color: "var(--sk-blue)",
     skills: [
       { name: "C#", level: "Expert" },
-      { name: ".NET / .NET 9", level: "Expert" },
+      { name: ".NET / .NET 10", level: "Expert" },
       { name: "REST APIs", level: "Expert" },
       { name: "Entity Framework Core", level: "Advanced" },
       { name: "PostgreSQL", level: "Advanced" },
@@ -39,6 +42,7 @@ const skillCategories: SkillCategoryData[] = [
   {
     name: "Frontend",
     description: "Web applications, UI architecture, and testing",
+    color: "var(--sk-teal)",
     skills: [
       { name: "React", level: "Expert" },
       { name: "Next.js", level: "Expert" },
@@ -65,11 +69,14 @@ const skillCategories: SkillCategoryData[] = [
     name: "AI",
     description:
       "Agentic workflows, LLM integrations, and AI-assisted engineering",
+    color: "var(--sk-purple)",
     skills: [
-      { name: "AI Coding Agents", level: "Expert" },
+      { name: "Azure AI Foundry", level: "Expert" },
+      { name: "AI Coding Agents (Claude, Gemini)", level: "Expert" },
       { name: "Custom Skills & Rules", level: "Expert" },
       { name: "MCP Integrations", level: "Expert" },
       { name: "Prompt & Context Engineering", level: "Expert" },
+      { name: "Multimodal Speech & Vision", level: "Advanced" },
       { name: "LLM APIs (OpenAI, Claude, Gemini)", level: "Advanced" },
       { name: "Streaming Responses", level: "Advanced" },
       { name: "Tool Calling", level: "Advanced" },
@@ -82,6 +89,7 @@ const skillCategories: SkillCategoryData[] = [
   {
     name: "Mobile",
     description: "Cross-platform apps for iOS and Android",
+    color: "var(--sk-coral)",
     skills: [
       { name: "React Native", level: "Expert" },
       { name: "Cross-Platform", level: "Expert" },
@@ -99,6 +107,7 @@ const skillCategories: SkillCategoryData[] = [
   {
     name: "Tools & practices",
     description: "Daily engineering workflows and delivery",
+    color: "var(--sk-yellow)",
     skills: [
       { name: "Git", level: "Expert" },
       { name: "Agile / Scrum", level: "Expert" },
@@ -116,26 +125,79 @@ const skillCategories: SkillCategoryData[] = [
 ];
 
 export const SkillsSection: React.FC = () => {
+  const totalSkills = skillCategories.reduce(
+    (sum, cat) => sum + cat.skills.length,
+    0,
+  );
+
   return (
     <section
-      className="mx-auto w-full max-w-5xl pt-8 md:pt-14"
+      className="mx-auto w-full max-w-[1176px] px-5 pt-10 sm:px-8 md:pt-14"
       aria-labelledby="skills-heading"
     >
-      <div className="mb-10 max-w-2xl">
-        <h1
-          id="skills-heading"
-          className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl"
-        >
-          Skills
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-          Fullstack experience across backend, frontend, AI, cloud, and mobile,
-          grouped by daily depth.
-        </p>
+      {/* Header + Oversized Kalam figures (Sketchd Courses Matrix layout) */}
+      <div className="mb-14 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="max-w-[560px]">
+          <p className="sk-hand -rotate-1 text-[19px] text-[var(--sk-accent)]">
+            grouped by daily depth
+          </p>
+          <h1
+            id="skills-heading"
+            className="sk-serif mt-1 text-[clamp(38px,5vw,56px)] leading-[1.05] text-[var(--sk-ink)]"
+          >
+            Skills &amp; toolkit.
+          </h1>
+          <p className="mt-3.5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
+            Fullstack experience across backend, frontend, AI, cloud, and mobile,
+            mapped from primary daily tools to supporting technologies.
+          </p>
+        </div>
+
+        <dl className="flex flex-wrap items-end gap-9 sm:gap-12">
+          <div>
+            <dt className="sk-hand text-[clamp(46px,5.2vw,68px)] font-bold leading-[0.88] text-[var(--sk-ink)]">
+              {skillCategories.length}
+            </dt>
+            <dd className="sk-hand mt-1.5 -rotate-2 text-[18px] text-[var(--sk-accent)]">
+              domains
+            </dd>
+          </div>
+          <div>
+            <dt className="sk-hand text-[clamp(46px,5.2vw,68px)] font-bold leading-[0.88] text-[var(--sk-ink)]">
+              {totalSkills}
+            </dt>
+            <dd className="sk-hand mt-1.5 rotate-1 text-[18px] text-[var(--sk-accent)]">
+              skills
+            </dd>
+          </div>
+        </dl>
       </div>
 
-      <div className="divide-y divide-border border-y border-border">
-        {skillCategories.map((category) => {
+      {/* Desktop matrix column headings */}
+      <div className="mb-5 hidden grid-cols-[200px_repeat(3,minmax(0,1fr))] gap-6 lg:grid">
+        <div />
+        <div>
+          <p className="sk-serif text-[20px] text-[var(--sk-ink)]">Primary</p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            daily driver &amp; deep ownership
+          </p>
+        </div>
+        <div>
+          <p className="sk-serif text-[20px] text-[var(--sk-ink)]">Confident</p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            shipped reliably in production
+          </p>
+        </div>
+        <div>
+          <p className="sk-serif text-[20px] text-[var(--sk-ink)]">Familiar</p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            used in projects &amp; tooling
+          </p>
+        </div>
+      </div>
+
+      <div className="space-y-10">
+        {skillCategories.map((category, idx) => {
           const primarySkills = category.skills.filter(
             (s) => s.level === "Expert",
           );
@@ -147,60 +209,92 @@ export const SkillsSection: React.FC = () => {
           );
 
           return (
-            <div
-              key={category.name}
-              className="grid gap-6 py-8 md:grid-cols-[240px_minmax(0,1fr)] md:gap-10"
-            >
-              <div>
-                <h2 className="font-display text-xl font-bold tracking-tight text-foreground">
-                  {category.name}
-                </h2>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {category.description}
-                </p>
-              </div>
+            <div key={category.name}>
+              <SketchDivider
+                color={category.color}
+                seed={idx}
+                className="mb-6"
+              />
 
-              <dl className="space-y-5">
-                {primarySkills.length > 0 && (
-                  <div>
-                    <dt className="mb-2 font-mono text-xs font-medium text-primary">
-                      Primary
-                    </dt>
-                    <dd className="flex flex-wrap gap-2">
-                      {primarySkills.map((skill) => (
+              <div className="grid gap-6 lg:grid-cols-[200px_repeat(3,minmax(0,1fr))] lg:gap-6">
+                <div>
+                  <h2 className="sk-serif text-[24px] leading-snug text-[var(--sk-ink)]">
+                    {category.name}
+                  </h2>
+                  <p className="mt-1 font-serif text-sm italic text-[var(--sk-graphite)]">
+                    {category.skills.length} skills
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[var(--sk-graphite)]">
+                    {category.description}
+                  </p>
+                </div>
+
+                {/* Primary */}
+                <div>
+                  <p className="mb-2 font-serif text-sm italic text-[var(--sk-graphite)] lg:hidden">
+                    Primary
+                  </p>
+                  <ul className="space-y-2">
+                    {primarySkills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="flex items-start gap-2.5 text-[14.5px] font-medium leading-snug text-[var(--sk-ink)]"
+                      >
                         <span
-                          key={skill.name}
-                          className="rounded border border-primary/30 bg-accent px-2.5 py-1 text-sm font-medium text-accent-foreground"
-                        >
-                          {skill.name}
-                        </span>
-                      ))}
-                    </dd>
-                  </div>
-                )}
+                          aria-hidden="true"
+                          className="sk-organic-dot mt-[6px]"
+                          style={{ backgroundColor: category.color }}
+                        />
+                        <span>{skill.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                {confidentSkills.length > 0 && (
-                  <div>
-                    <dt className="mb-1.5 font-mono text-xs font-medium text-muted-foreground">
-                      Confident
-                    </dt>
-                    <dd className="text-sm leading-relaxed text-foreground">
-                      {confidentSkills.map((s) => s.name).join(" · ")}
-                    </dd>
-                  </div>
-                )}
+                {/* Confident */}
+                <div>
+                  <p className="mb-2 font-serif text-sm italic text-[var(--sk-graphite)] lg:hidden">
+                    Confident
+                  </p>
+                  <ul className="space-y-2">
+                    {confidentSkills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="flex items-start gap-2.5 text-[14.5px] leading-snug text-[var(--sk-ink)]/90"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="sk-organic-dot mt-[6px] opacity-80"
+                          style={{ backgroundColor: category.color }}
+                        />
+                        <span>{skill.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
-                {familiarSkills.length > 0 && (
-                  <div>
-                    <dt className="mb-1.5 font-mono text-xs font-medium text-muted-foreground">
-                      Familiar
-                    </dt>
-                    <dd className="text-sm leading-relaxed text-muted-foreground">
-                      {familiarSkills.map((s) => s.name).join(" · ")}
-                    </dd>
-                  </div>
-                )}
-              </dl>
+                {/* Familiar */}
+                <div>
+                  <p className="mb-2 font-serif text-sm italic text-[var(--sk-graphite)] lg:hidden">
+                    Familiar
+                  </p>
+                  <ul className="space-y-2">
+                    {familiarSkills.map((skill) => (
+                      <li
+                        key={skill.name}
+                        className="flex items-start gap-2.5 text-[14px] leading-snug text-[var(--sk-graphite)]"
+                      >
+                        <span
+                          aria-hidden="true"
+                          className="sk-organic-dot mt-[6px] opacity-55"
+                          style={{ backgroundColor: category.color }}
+                        />
+                        <span>{skill.name}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </div>
           );
         })}

@@ -4,11 +4,11 @@ function TypingIndicator() {
   return (
     <span
       role="status"
-      className="inline-flex items-center gap-1.5 text-xs text-muted-foreground"
+      className="sk-hand inline-flex items-center gap-1.5 text-sm text-[var(--sk-accent)]"
     >
       {/* unslop-anything-ignore decorative-pulse */}
-      <span className="motion-reduce:animate-none animate-pulse">
-        Thinking...
+      <span className="animate-pulse motion-reduce:animate-none">
+        sketching an answer...
       </span>
     </span>
   );

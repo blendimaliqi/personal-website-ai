@@ -1,4 +1,5 @@
 "use client";
+
 import React, { useState } from "react";
 import Image from "next/image";
 import {
@@ -9,12 +10,11 @@ import {
   DialogDescription,
   DialogClose,
 } from "~/components/ui/dialog";
-import { Button } from "~/components/ui/button";
 import { ScrollArea } from "~/components/ui/scroll-area";
 import { HobbyProject } from "@/types/hobby-project";
 import { hobbyProjects } from "@/data/hobby-projects";
 import { HobbyProjectCard } from "./HobbyProjectCard";
-import { Code, ExternalLink, Globe } from "lucide-react";
+import { ExternalLink, Globe } from "lucide-react";
 
 function HobbyProjectsContent() {
   const [selectedProject, setSelectedProject] = useState<HobbyProject | null>(
@@ -22,32 +22,40 @@ function HobbyProjectsContent() {
   );
 
   return (
-    <div className="container mx-auto py-12">
-      <div className="mb-12 text-center">
-        <div className="mb-4 flex justify-center">
-          <div className="flex h-16 w-16 items-center justify-center rounded-full border border-border bg-card text-foreground shadow-sm">
-            <Code className="h-8 w-8" />
-          </div>
+    <div className="mx-auto w-full max-w-[1120px] px-5 pt-10 sm:px-8 md:pt-14">
+      <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="max-w-[600px]">
+          <p className="sk-hand -rotate-1 text-[19px] text-[var(--sk-accent)]">
+            built for businesses, friends &amp; curiosity
+          </p>
+          <h1 className="sk-serif mt-1 text-[clamp(38px,5vw,56px)] leading-[1.05] text-[var(--sk-ink)]">
+            Projects &amp; experiments.
+          </h1>
+          <p className="mt-3.5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
+            Things I&apos;ve designed and built outside my day job — from
+            AI-powered try-on platforms and Norwegian client websites to Chrome
+            extensions and SaaS tools.
+          </p>
         </div>
-        <h1 className="mb-4 font-display text-4xl font-extrabold tracking-[-0.04em] lg:text-5xl">
-          Hobby Projects
-        </h1>
-        <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
-          These are projects I've developed to explore new technologies, solve
-          real problems, and continue learning. Some were created for real
-          businesses, while others were built for my own interests or for
-          friends and family.
-        </p>
+
+        <div>
+          <p className="sk-hand text-[52px] font-bold leading-[0.86] text-[var(--sk-ink)]">
+            {hobbyProjects.length}
+          </p>
+          <p className="sk-hand mt-1 -rotate-2 text-[17px] text-[var(--sk-accent)]">
+            shipped
+          </p>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
         {hobbyProjects.map((project: HobbyProject, index: number) => (
-          <div key={index}>
-            <HobbyProjectCard
-              project={project}
-              onClick={() => setSelectedProject(project)}
-            />
-          </div>
+          <HobbyProjectCard
+            key={project.title}
+            project={project}
+            index={index}
+            onClick={() => setSelectedProject(project)}
+          />
         ))}
       </div>
 
@@ -55,83 +63,92 @@ function HobbyProjectsContent() {
         open={selectedProject !== null}
         onOpenChange={() => setSelectedProject(null)}
       >
-        <DialogContent className="max-w-3xl">
+        <DialogContent className="max-w-2xl rounded-2xl border-[var(--sk-rule)] bg-[var(--sk-sheet)] text-[var(--sk-ink)]">
           <DialogHeader>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-4">
               {selectedProject && (
-                <div className="relative h-20 w-20 overflow-hidden rounded-lg border border-border">
+                <div className="sk-photo-frame relative h-16 w-16 shrink-0 -rotate-2 overflow-hidden rounded-xl bg-[#FAF9F6]">
                   <Image
                     src={selectedProject.logo}
                     alt={`${selectedProject.title} logo`}
                     fill
-                    priority={true}
+                    priority
                     className="object-cover"
                   />
                 </div>
               )}
-              <div>
-                <DialogTitle className="font-display text-xl">
+              <div className="text-left">
+                <DialogTitle className="sk-serif text-[28px] leading-tight text-[var(--sk-ink)]">
                   {selectedProject?.title}
                 </DialogTitle>
-                <DialogDescription className="text-sm">
+                <DialogDescription className="sk-hand mt-0.5 text-[16px] text-[var(--sk-accent)]">
                   {selectedProject?.description}
                 </DialogDescription>
               </div>
             </div>
           </DialogHeader>
-          <ScrollArea className="mt-4 max-h-[60vh]">
-            <div className="whitespace-pre-wrap leading-relaxed">
-              {selectedProject?.content}
+
+          <ScrollArea className="mt-3 max-h-[58vh] pr-3">
+            <div className="whitespace-pre-wrap text-[15px] leading-relaxed text-[var(--sk-ink)]/90">
+              {selectedProject?.content.trim()}
             </div>
 
-            <div className="mb-6 mt-8">
-              <h3 className="mb-3 font-mono text-xs font-medium uppercase tracking-widest text-muted-foreground">
-                Technologies
+            <div className="mt-7 border-t border-dashed border-[var(--sk-rule)] pt-5">
+              <h3 className="sk-hand mb-3 text-[17px] text-[var(--sk-accent)]">
+                Technologies used
               </h3>
-              <div className="flex flex-wrap gap-2">
-                {selectedProject?.technologies
-                  .split(", ")
-                  .map((tech, index) => (
+              <ul className="flex flex-wrap gap-x-4 gap-y-2 text-sm text-[var(--sk-ink)]">
+                {selectedProject?.technologies.split(",").map((tech, idx) => (
+                  <li key={idx} className="inline-flex items-center gap-2">
                     <span
-                      key={index}
-                      className="inline-flex items-center rounded-md border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground"
-                    >
-                      {tech.trim()}
-                    </span>
-                  ))}
-              </div>
+                      aria-hidden="true"
+                      className="sk-organic-dot bg-[var(--sk-teal)]"
+                    />
+                    <span>{tech.trim()}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <div className="mb-4 mt-6 flex flex-wrap gap-3">
-              {selectedProject?.chromeStoreUrl && (
-                <a
-                  href={selectedProject.chromeStoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-md"
-                >
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Chrome Web Store
-                </a>
-              )}
-              {selectedProject?.websiteUrl && (
-                <a
-                  href={selectedProject.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center rounded-full bg-foreground px-4 py-2 text-sm font-medium text-background transition-all hover:bg-foreground/90 hover:shadow-md"
-                >
-                  <Globe className="mr-2 h-4 w-4" />
-                  Live Website
-                </a>
-              )}
-            </div>
+            {(selectedProject?.chromeStoreUrl ||
+              selectedProject?.websiteUrl) && (
+              <div className="mt-6 flex flex-wrap gap-3 pb-2">
+                {selectedProject.chromeStoreUrl && (
+                  <a
+                    href={selectedProject.chromeStoreUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sk-pill-primary px-5 py-2.5 text-sm"
+                  >
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                    <span>Chrome Web Store</span>
+                  </a>
+                )}
+                {selectedProject.websiteUrl && (
+                  <a
+                    href={selectedProject.websiteUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="sk-pill-primary px-5 py-2.5 text-sm"
+                  >
+                    <Globe className="h-4 w-4" aria-hidden="true" />
+                    <span>Visit live site</span>
+                  </a>
+                )}
+              </div>
+            )}
           </ScrollArea>
-          <DialogClose asChild>
-            <Button className="mt-4 bg-slate-200 text-slate-800 hover:bg-slate-300 dark:bg-slate-700 dark:text-slate-200 dark:hover:bg-slate-600">
-              Close
-            </Button>
-          </DialogClose>
+
+          <div className="mt-2 flex justify-end">
+            <DialogClose asChild>
+              <button
+                type="button"
+                className="sk-pill-outline px-5 py-2 text-sm"
+              >
+                Close
+              </button>
+            </DialogClose>
+          </div>
         </DialogContent>
       </Dialog>
     </div>

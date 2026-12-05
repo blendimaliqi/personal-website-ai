@@ -2,7 +2,10 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import HeroSection from "./home/HeroSection";
+import CraftShowcase from "./home/CraftShowcase";
+import FeaturedWorkCards from "./home/FeaturedWorkCards";
 import SkillsSection from "./home/SkillsSection";
+import ClosingCTA from "./home/ClosingCTA";
 import { Message, sendChatMessage, processStreamResponse } from "~/lib/chat";
 
 export default function HomePage() {
@@ -32,7 +35,7 @@ export default function HomePage() {
       setLoading(true);
 
       try {
-        const response = await sendChatMessage(messageToSend, nextMessages);
+        const response = await sendChatMessage(messageToSend, messages);
         await processStreamResponse(response, setMessages);
       } catch (err) {
         console.error("Chat request failed:", err);
@@ -91,7 +94,7 @@ export default function HomePage() {
   }, [handleSendMessage]);
 
   return (
-    <div className="mx-auto flex w-full max-w-5xl flex-col gap-16 pt-8 md:gap-20 md:pt-14">
+    <div className="flex w-full flex-col gap-24 md:gap-32">
       <HeroSection
         messages={messages}
         setMessages={setMessages}
@@ -106,7 +109,13 @@ export default function HomePage() {
         setShowMobileChat={setShowMobileChat}
       />
 
+      <CraftShowcase />
+
+      <FeaturedWorkCards />
+
       <SkillsSection />
+
+      <ClosingCTA />
     </div>
   );
 }

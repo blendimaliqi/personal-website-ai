@@ -9,7 +9,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "./ui/dropdown-menu";
-import { Button } from "./ui/button";
 
 export function ModeToggle() {
   const { setTheme, theme } = useTheme();
@@ -17,39 +16,52 @@ export function ModeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon" aria-label="Change color theme">
+        <button
+          type="button"
+          aria-label="Change color theme"
+          className="relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)]/75 text-[var(--sk-graphite)] transition-colors hover:border-[var(--sk-ink)]/40 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--sk-paper)]"
+        >
           <Sun
-            className="h-[1.15rem] w-[1.15rem] rotate-0 scale-100 transition-transform duration-200 dark:-rotate-90 dark:scale-0"
+            className="h-[1.05rem] w-[1.05rem] rotate-0 scale-100 transition-transform duration-200 dark:-rotate-90 dark:scale-0"
             aria-hidden="true"
           />
           <Moon
-            className="absolute h-[1.15rem] w-[1.15rem] rotate-90 scale-0 transition-transform duration-200 dark:rotate-0 dark:scale-100"
+            className="absolute h-[1.05rem] w-[1.05rem] rotate-90 scale-0 transition-transform duration-200 dark:rotate-0 dark:scale-100"
             aria-hidden="true"
           />
           <span className="sr-only">Change color theme</span>
-        </Button>
+        </button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      <DropdownMenuContent
+        align="end"
+        className="rounded-xl border-[var(--sk-rule)] bg-[var(--sk-sheet)] text-[var(--sk-ink)]"
+      >
         <DropdownMenuItem
-          className="cursor-pointer justify-between"
-          onClick={() => setTheme("light")}
-        >
-          <span>Light</span>
-          {theme === "light" && <span className="text-xs text-primary">Active</span>}
-        </DropdownMenuItem>
-        <DropdownMenuItem
-          className="cursor-pointer justify-between"
+          className="cursor-pointer justify-between rounded-lg"
           onClick={() => setTheme("dark")}
         >
           <span>Dark</span>
-          {theme === "dark" && <span className="text-xs text-primary">Active</span>}
+          {theme === "dark" && (
+            <span className="sk-hand text-xs text-[var(--sk-accent)]">on</span>
+          )}
         </DropdownMenuItem>
         <DropdownMenuItem
-          className="cursor-pointer justify-between"
+          className="cursor-pointer justify-between rounded-lg"
+          onClick={() => setTheme("light")}
+        >
+          <span>Light</span>
+          {theme === "light" && (
+            <span className="sk-hand text-xs text-[var(--sk-accent)]">on</span>
+          )}
+        </DropdownMenuItem>
+        <DropdownMenuItem
+          className="cursor-pointer justify-between rounded-lg"
           onClick={() => setTheme("system")}
         >
           <span>System</span>
-          {theme === "system" && <span className="text-xs text-primary">Active</span>}
+          {theme === "system" && (
+            <span className="sk-hand text-xs text-[var(--sk-accent)]">on</span>
+          )}
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

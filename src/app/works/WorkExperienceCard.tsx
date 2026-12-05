@@ -2,8 +2,9 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronDown, Globe } from "lucide-react";
+import { Globe, Plus } from "lucide-react";
 import type { WorkExperience } from "~/types/work";
+import { SketchDivider } from "~/components/sketch/SketchDecorations";
 
 export function slugifyWorkTitle(value: string) {
   return value
@@ -15,6 +16,8 @@ export function slugifyWorkTitle(value: string) {
 interface WorkExperienceCardProps {
   slug: string;
   experience: WorkExperience;
+  accentColor: string;
+  seed: number;
   expanded: boolean;
   onToggle: () => void;
 }
@@ -22,6 +25,8 @@ interface WorkExperienceCardProps {
 export function WorkExperienceCard({
   slug,
   experience,
+  accentColor,
+  seed,
   expanded,
   onToggle,
 }: WorkExperienceCardProps) {
@@ -39,75 +44,87 @@ export function WorkExperienceCard({
   const panelId = `role-notes-${slug}`;
 
   return (
-    <li id={slug} className="scroll-mt-24 py-7 transition-colors">
-      <article className="grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
-        {/* Date + mark */}
-        <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
-          <div className="relative h-9 w-9 flex-shrink-0 overflow-hidden rounded-md border border-border bg-[#FAF9F6]">
+    <li id={slug} className="scroll-mt-24">
+      <SketchDivider color={accentColor} seed={seed} className="mb-7" />
+
+      <article className="grid gap-5 pb-9 md:grid-cols-[210px_minmax(0,1fr)] md:gap-8">
+        {/* Date + tilted tactile logo frame */}
+        <div className="flex items-center gap-4 md:flex-col md:items-start md:gap-3.5">
+          <div className="sk-photo-frame relative h-11 w-11 flex-shrink-0 -rotate-2 overflow-hidden rounded-xl bg-[#FAF9F6] p-1">
             <Image
               src={experience.logo}
               alt={`${experience.title} logo`}
               fill
               className="object-contain p-1"
-              sizes="36px"
+              sizes="44px"
             />
           </div>
-          <p className="tabular-nums font-mono text-xs text-muted-foreground">
+          <p className="tabular-nums font-mono text-xs text-[var(--sk-graphite)]">
             {experience.startDate} – {experience.endDate}
           </p>
         </div>
 
         {/* Main details */}
         <div className="min-w-0">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <h2 className="font-display text-xl font-bold tracking-tight text-foreground">
+              <h2 className="sk-serif text-[28px] leading-[1.15] text-[var(--sk-ink)]">
                 {experience.title}
               </h2>
-              <p className="mt-0.5 text-base font-medium text-foreground/90">
+              <p
+                className="sk-hand mt-0.5 text-[18px]"
+                style={{ color: accentColor }}
+              >
                 {experience.description}
               </p>
             </div>
 
             {experience.websiteUrl && (
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href={experience.websiteUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                >
-                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Website</span>
-                </a>
-              </div>
+              <a
+                href={experience.websiteUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="sk-pill-outline px-3.5 py-1.5 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+              >
+                <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Website</span>
+              </a>
             )}
           </div>
 
-          <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground sm:text-[15px]">
+          <p className="mt-3 text-[15px] leading-relaxed text-[var(--sk-graphite)]">
             {experience.shortDescription}
           </p>
 
-          {/* Inline technology list — all visible without hiding behind +N more */}
-          <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">
-            {techList.join(" · ")}
-          </p>
+          {/* Organic-dot tech list */}
+          <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[13.5px] text-[var(--sk-ink)]/90">
+            {techList.map((tech) => (
+              <li key={tech} className="inline-flex items-center gap-2">
+                <span
+                  aria-hidden="true"
+                  className="sk-organic-dot"
+                  style={{ backgroundColor: accentColor }}
+                />
+                <span>{tech}</span>
+              </li>
+            ))}
+          </ul>
 
-          <div className="mt-4">
+          <div className="mt-5">
             <button
               type="button"
               onClick={onToggle}
               aria-expanded={expanded}
               aria-controls={panelId}
-              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+              className="group inline-flex min-h-[36px] items-center gap-2 rounded-full border border-dashed border-[var(--sk-rule)] px-3.5 py-1.5 text-sm font-medium text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/45 hover:bg-[var(--sk-sheet)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
             >
               <span>
                 {expanded ? "Hide role notes" : "Read role notes"}
                 <span className="sr-only"> for {experience.title}</span>
               </span>
-              <ChevronDown
-                className={`h-4 w-4 transition-transform duration-200 ${
-                  expanded ? "rotate-180" : ""
+              <Plus
+                className={`h-4 w-4 text-[var(--sk-accent)] transition-transform duration-200 ${
+                  expanded ? "rotate-45" : ""
                 }`}
                 aria-hidden="true"
               />
@@ -117,7 +134,7 @@ export function WorkExperienceCard({
           {expanded && (
             <div
               id={panelId}
-              className="mt-4 space-y-3.5 border-l-2 border-primary/40 pl-4 text-sm leading-relaxed text-foreground/90 sm:text-[15px]"
+              className="mt-5 space-y-3.5 rounded-2xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)]/70 p-5 text-[15px] leading-relaxed text-[var(--sk-ink)]/90"
             >
               {paragraphs.map((paragraph, idx) => (
                 <p key={idx} className="whitespace-pre-line">

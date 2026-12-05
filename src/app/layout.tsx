@@ -1,5 +1,5 @@
 import "~/styles/globals.css";
-import { DM_Sans, Space_Grotesk, JetBrains_Mono } from "next/font/google";
+import { Inter, Newsreader, Kalam, JetBrains_Mono } from "next/font/google";
 import { cn } from "~/lib/utils";
 import { ThemeProvider } from "next-themes";
 import HeaderClient from "~/components/HeaderClient";
@@ -7,14 +7,22 @@ import Footer from "~/components/Footer";
 import { Metadata, Viewport } from "next";
 import Script from "next/script";
 
-const dmSans = DM_Sans({
+const inter = Inter({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const newsreader = Newsreader({
   subsets: ["latin"],
-  variable: "--font-display",
+  style: ["normal", "italic"],
+  adjustFontFallback: false,
+  variable: "--font-serif",
+});
+
+const kalam = Kalam({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-hand",
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -119,8 +127,9 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        dmSans.variable,
-        spaceGrotesk.variable,
+        inter.variable,
+        newsreader.variable,
+        kalam.variable,
         jetbrainsMono.variable,
         "font-sans",
       )}
@@ -141,27 +150,27 @@ export default function RootLayout({
         </Script>
       </head>
       <body
-        className={cn("min-h-screen bg-background")}
+        className={cn("min-h-screen sk-paper text-foreground")}
         suppressHydrationWarning
       >
         <StructuredData />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="dark"
           enableSystem
           disableTransitionOnChange
         >
           <div className="flex min-h-screen flex-col">
             <a
               href="#main-content"
-              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-md focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
+              className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-primary focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-primary-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 focus:ring-offset-background"
             >
               Skip to main content
             </a>
             <HeaderClient />
             <main
               id="main-content"
-              className="flex-1 px-4 pb-20 sm:px-6 lg:px-8"
+              className="flex-1 pb-24"
             >
               {children}
             </main>
@@ -171,7 +180,7 @@ export default function RootLayout({
         <Script id="theme-switcher" strategy="beforeInteractive">
           {`
           (function() {
-            const theme = localStorage.getItem('theme') || 'system';
+            const theme = localStorage.getItem('theme') || 'dark';
             const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             document.documentElement.classList.add(theme === 'system' ? systemTheme : theme);
           })();

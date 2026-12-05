@@ -3,13 +3,7 @@ import React from "react";
 import { SkillsSection } from "./SkillsSection";
 
 const SkillsPage: React.FC = () => {
-  return (
-    <div className="flex min-h-screen flex-col">
-      <main className="flex-grow">
-        <SkillsSection />
-      </main>
-    </div>
-  );
+  return <SkillsSection />;
 };
 
 export default SkillsPage;

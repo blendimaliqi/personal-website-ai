@@ -9,7 +9,7 @@ export const skillCategories: SkillCategory[] = [
     iconName: "Cpu",
     skills: [
       "C#",
-      ".NET 9",
+      ".NET 10",
       "REST APIs",
       "Entity Framework Core",
       "PostgreSQL",

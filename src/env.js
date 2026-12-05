@@ -5,8 +5,7 @@ export const env = createEnv({
   // Define your server-side environment variables schema
   server: {
     NODE_ENV: z.enum(["development", "test", "production"]),
-    OPENAI_APIKEY: z.string(), // Add the API key schema here
-    ASSISTANT_MODEL_ID: z.string(),
+    ANTHROPIC_API_KEY: z.string().min(1),
   },
 
   // Optionally define client-side environment variables here
@@ -18,8 +17,7 @@ export const env = createEnv({
   // Manually destruct `process.env` to avoid runtime issues
   runtimeEnv: {
     NODE_ENV: process.env.NODE_ENV,
-    OPENAI_APIKEY: process.env.OPENAI_APIKEY, // Ensure this is also added here
-    ASSISTANT_MODEL_ID: process.env.ASSISTANT_MODEL_ID,
+    ANTHROPIC_API_KEY: process.env.ANTHROPIC_API_KEY,
     // NEXT_PUBLIC_CLIENTVAR: process.env.NEXT_PUBLIC_CLIENTVAR,
   },
 

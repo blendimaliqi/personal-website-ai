@@ -4,6 +4,16 @@ import React, { useEffect, useState } from "react";
 import { workExperiences } from "~/data/workExperiences";
 import { WorkExperienceCard, slugifyWorkTitle } from "./WorkExperienceCard";
 
+const ROW_COLORS = [
+  "var(--sk-blue)",
+  "var(--sk-teal)",
+  "var(--sk-purple)",
+  "var(--sk-coral)",
+  "var(--sk-yellow)",
+  "var(--sk-green)",
+  "var(--sk-pink)",
+];
+
 export default function WorksContent() {
   const [expandedSlugs, setExpandedSlugs] = useState<Record<string, boolean>>(
     {},
@@ -56,40 +66,50 @@ export default function WorksContent() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-5xl pt-8 md:pt-14">
-      <div className="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
-        <div className="max-w-2xl">
-          <h1 className="font-display text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-5xl">
+    <div className="mx-auto w-full max-w-[1040px] px-5 pt-10 sm:px-8 md:pt-14">
+      <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+        <div className="max-w-[580px]">
+          <p className="sk-hand -rotate-1 text-[19px] text-[var(--sk-accent)]">
+            2021 – present
+          </p>
+          <h1 className="sk-serif mt-1 text-[clamp(38px,5vw,56px)] leading-[1.05] text-[var(--sk-ink)]">
             Work experience
           </h1>
-          <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Consulting, inhouse product engineering, and client deliveries
+          <p className="mt-3.5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
+            Consulting, in-house product engineering, and client deliveries
             across web, mobile, and cloud.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
-          <span className="tabular-nums whitespace-nowrap font-mono text-xs text-muted-foreground">
-            {workExperiences.length} roles · 2021–Present
-          </span>
+        <div className="flex flex-wrap items-end gap-7">
+          <div>
+            <p className="sk-hand text-[52px] font-bold leading-[0.86] text-[var(--sk-ink)]">
+              {workExperiences.length}
+            </p>
+            <p className="sk-hand mt-1 -rotate-2 text-[17px] text-[var(--sk-accent)]">
+              roles
+            </p>
+          </div>
           <button
             type="button"
             onClick={toggleAll}
-            className="inline-flex min-h-[36px] shrink-0 whitespace-nowrap items-center rounded-md border border-border bg-background px-3 py-1.5 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            className="sk-pill-outline mb-1 px-4 py-2 text-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
           >
-            {allExpanded ? "Collapse all" : "Expand all"}
+            {allExpanded ? "Collapse all notes" : "Expand all notes"}
           </button>
         </div>
       </div>
 
-      <ol className="divide-y divide-border border-y border-border">
-        {workExperiences.map((experience) => {
+      <ol className="space-y-2">
+        {workExperiences.map((experience, idx) => {
           const slug = slugifyWorkTitle(experience.title);
           return (
             <WorkExperienceCard
               key={slug}
               slug={slug}
               experience={experience}
+              accentColor={ROW_COLORS[idx % ROW_COLORS.length] ?? "var(--sk-blue)"}
+              seed={idx}
               expanded={Boolean(expandedSlugs[slug])}
               onToggle={() => toggleRole(slug)}
             />

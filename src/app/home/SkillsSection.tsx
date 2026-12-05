@@ -1,164 +1,213 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { workExperiences } from "~/data/workExperiences";
+import { SketchDivider } from "~/components/sketch/SketchDecorations";
 
-const skillGroups = [
+const monthIndexes: Record<string, number> = {
+  jan: 0,
+  feb: 1,
+  mar: 2,
+  apr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  aug: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dec: 11,
+};
+
+function getYearsOfExperience(): number {
+  const earliest = workExperiences.reduce<Date | null>((min, exp) => {
+    const [month = "", year = ""] = exp.startDate.trim().split(/\s+/);
+    const monthIndex = monthIndexes[month.toLowerCase().slice(0, 3)];
+    const yearNumber = Number(year);
+    if (monthIndex === undefined || !Number.isInteger(yearNumber)) return min;
+    const date = new Date(Date.UTC(yearNumber, monthIndex, 1));
+    return !min || date < min ? date : min;
+  }, null);
+
+  if (!earliest) return 5;
+  const today = new Date();
+  let years = today.getUTCFullYear() - earliest.getUTCFullYear();
+  const reachedAnniversary =
+    today.getUTCMonth() > earliest.getUTCMonth() ||
+    (today.getUTCMonth() === earliest.getUTCMonth() &&
+      today.getUTCDate() >= earliest.getUTCDate());
+  if (!reachedAnniversary) years -= 1;
+  return Math.max(years, 1);
+}
+
+interface MatrixDomain {
+  name: string;
+  countLabel: string;
+  color: string;
+  primary: string[];
+  daily: string[];
+  also: string[];
+}
+
+const STACK_MATRIX: MatrixDomain[] = [
   {
-    label: "Backend",
-    skills: [
-      "C#",
-      ".NET 9",
-      "REST APIs",
-      "Entity Framework Core",
-      "PostgreSQL",
-      "SQL",
-      "Spring Boot",
-      "API Integration",
-    ],
+    name: "Frontend",
+    countLabel: "19 tools",
+    color: "var(--sk-teal)",
+    primary: ["React & Next.js", "TypeScript & JavaScript", "Tailwind CSS"],
+    daily: ["Shadcn/ui & Mantine", "React Query & Zustand", "Responsive UI"],
+    also: ["Playwright & Jest", "Storybook & Figma"],
   },
   {
-    label: "Frontend",
-    skills: ["React", "TypeScript", "Next.js", "Tailwind CSS"],
+    name: "Backend",
+    countLabel: "22 tools",
+    color: "var(--sk-blue)",
+    primary: ["C# & .NET 10", "REST APIs", "Entity Framework Core"],
+    daily: ["PostgreSQL & SQL", "Supabase & Stripe", "Auth & Security"],
+    also: ["Java & Spring Boot", "MongoDB & Firebase"],
   },
   {
-    label: "Mobile",
-    skills: ["React Native", "Flutter"],
+    name: "AI & Agents",
+    countLabel: "13 tools",
+    color: "var(--sk-purple)",
+    primary: ["Azure AI Foundry", "AI Coding Agents", "MCP Integrations"],
+    daily: ["Speech & Vision Autofill", "OpenAI, Claude & Gemini"],
+    also: ["Multi-Agent Workflows", "Structured Outputs & Ollama"],
   },
   {
-    label: "Infrastructure",
-    skills: ["Azure", "Bicep / IaC", "CI/CD", "Docker", "Coolify"],
+    name: "Mobile & Cloud",
+    countLabel: "22 tools",
+    color: "var(--sk-yellow)",
+    primary: ["React Native & Flutter", "Azure & Azure DevOps"],
+    daily: ["Bicep / IaC & CI/CD", "Docker & Coolify"],
+    also: ["App Store & Play Store", "BLE Integration"],
   },
 ];
 
-function slugify(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
-
 export default function SkillsSection() {
-  const recentRoles = workExperiences.slice(0, 3);
+  const years = getYearsOfExperience();
 
   return (
-    <div className="flex flex-col gap-16 md:gap-20">
-      {/* Recent work ledger */}
-      <section
-        aria-labelledby="recent-work-heading"
-        className="border-t border-border pt-10"
-      >
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
+    <section
+      aria-labelledby="stack-matrix-heading"
+      className="mx-auto w-full max-w-[1176px] px-5 sm:px-8"
+    >
+      {/* Header + Oversized rotated Kalam statistics (Sketchd Courses Matrix style) */}
+      <div className="mb-12 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+        <div className="max-w-[540px]">
           <h2
-            id="recent-work-heading"
-            className="font-display text-2xl font-bold tracking-tight text-foreground"
+            id="stack-matrix-heading"
+            className="sk-serif text-[clamp(34px,4.4vw,54px)] leading-[1.06] text-[var(--sk-ink)]"
           >
-            Recent work
+            Across the stack.
           </h2>
-          <Link
-            href="/works"
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <span>All {workExperiences.length} roles</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <p className="mt-3.5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
+            From React interfaces and mobile apps to .NET services, Azure
+            infrastructure, and AI-assisted workflows.
+          </p>
         </div>
 
-        <ol className="divide-y divide-border border-y border-border">
-          {recentRoles.map((role) => (
-            <li key={role.title}>
-              <Link
-                href={`/works#${slugify(role.title)}`}
-                className="group grid gap-3 py-5 transition-colors hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-3 md:grid-cols-[180px_minmax(0,1fr)_auto] md:items-baseline md:gap-6"
-              >
-                <span className="tabular-nums font-mono text-xs text-muted-foreground">
-                  {role.startDate} – {role.endDate}
-                </span>
+        <dl className="flex flex-wrap items-end gap-8 sm:gap-11">
+          <div>
+            <dt className="sk-hand text-[clamp(44px,5vw,66px)] font-bold leading-[0.88] tracking-tight text-[var(--sk-ink)]">
+              {years}+
+            </dt>
+            <dd className="sk-hand mt-1.5 -rotate-2 text-[18px] text-[var(--sk-accent)]">
+              years
+            </dd>
+          </div>
+          <div>
+            <dt className="sk-hand text-[clamp(44px,5vw,66px)] font-bold leading-[0.88] tracking-tight text-[var(--sk-ink)]">
+              {workExperiences.length}
+            </dt>
+            <dd className="sk-hand mt-1.5 rotate-1 text-[18px] text-[var(--sk-accent)]">
+              roles
+            </dd>
+          </div>
+          <div>
+            <dt className="sk-hand text-[clamp(44px,5vw,66px)] font-bold leading-[0.88] tracking-tight text-[var(--sk-ink)]">
+              76
+            </dt>
+            <dd className="sk-hand mt-1.5 -rotate-1 text-[18px] text-[var(--sk-accent)]">
+              skills
+            </dd>
+          </div>
+        </dl>
+      </div>
 
-                <div className="min-w-0">
-                  <div className="flex items-start gap-3">
-                    <div className="relative mt-0.5 h-7 w-7 flex-shrink-0 overflow-hidden rounded border border-border bg-[#FAF9F6] p-0.5">
-                      <Image
-                        src={role.logo}
-                        alt=""
-                        fill
-                        className="object-contain p-0.5"
-                        sizes="28px"
-                      />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
-                        <h3 className="font-display text-base font-semibold text-foreground group-hover:text-primary">
-                          {role.title}
-                        </h3>
-                        <span className="text-sm text-muted-foreground">
-                          {role.description}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {role.shortDescription}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <span className="inline-flex items-center gap-1 pl-10 font-mono text-xs text-muted-foreground transition-colors group-hover:text-primary md:justify-self-end md:pl-0">
-                  Details
-                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Core stack index */}
-      <section aria-labelledby="stack-heading">
-        <div className="mb-6 flex flex-wrap items-baseline justify-between gap-4">
-          <h2
-            id="stack-heading"
-            className="font-display text-2xl font-bold tracking-tight text-foreground"
-          >
-            Core stack
-          </h2>
-          <Link
-            href="/skills"
-            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-sm py-1.5 text-sm font-medium text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-          >
-            <span>Full skill breakdown</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+      {/* Column headers on desktop */}
+      <div className="mb-4 hidden grid-cols-[190px_repeat(3,minmax(0,1fr))] gap-6 md:grid">
+        <div />
+        <div>
+          <p className="sk-serif text-[19px] text-[var(--sk-ink)]">Core</p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            used almost every day
+          </p>
         </div>
+        <div>
+          <p className="sk-serif text-[19px] text-[var(--sk-ink)]">
+            Production
+          </p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            shipped across client teams
+          </p>
+        </div>
+        <div>
+          <p className="sk-serif text-[19px] text-[var(--sk-ink)]">
+            Supporting
+          </p>
+          <p className="font-serif text-[13.5px] italic text-[var(--sk-graphite)]">
+            testing, ops &amp; exploration
+          </p>
+        </div>
+      </div>
 
-        <dl className="divide-y divide-border border-y border-border">
-          {skillGroups.map((group) => (
-            <div
-              key={group.label}
-              className="grid gap-2 py-4 sm:grid-cols-[180px_minmax(0,1fr)] sm:items-baseline sm:gap-6"
-            >
-              <dt className="font-display text-sm font-semibold text-foreground">
-                {group.label}
-              </dt>
-              <dd className="text-sm leading-relaxed text-foreground">
-                {group.skills.map((skill, idx) => (
-                  <React.Fragment key={skill}>
-                    <span>{skill}</span>
-                    {idx < group.skills.length - 1 && (
+      {/* Matrix rows separated by colored hand-drawn lines */}
+      <div className="space-y-8">
+        {STACK_MATRIX.map((row, idx) => (
+          <div key={row.name}>
+            <SketchDivider color={row.color} seed={idx} className="mb-5" />
+            <div className="grid gap-5 md:grid-cols-[190px_repeat(3,minmax(0,1fr))] md:gap-6">
+              <div>
+                <h3 className="sk-serif text-[22px] leading-snug text-[var(--sk-ink)]">
+                  {row.name}
+                </h3>
+                <p className="font-serif text-sm italic text-[var(--sk-graphite)]">
+                  {row.countLabel}
+                </p>
+              </div>
+
+              {[row.primary, row.daily, row.also].map((group, gIdx) => (
+                <ul key={gIdx} className="space-y-2">
+                  {group.map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-2.5 text-[14.5px] leading-snug text-[var(--sk-ink)]/92"
+                    >
                       <span
                         aria-hidden="true"
-                        className="mx-2 text-muted-foreground"
-                      >
-                        ·
-                      </span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </dd>
+                        className="sk-organic-dot mt-[6px]"
+                        style={{ backgroundColor: row.color }}
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
-          ))}
-        </dl>
-      </section>
-    </div>
+          </div>
+        ))}
+      </div>
+
+      <div className="mt-10 flex justify-end">
+        <Link
+          href="/skills"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sk-accent)] underline decoration-[var(--sk-accent)]/40 underline-offset-4 transition-colors hover:decoration-[var(--sk-accent)]"
+        >
+          <span>See full 76-skill breakdown</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </Link>
+      </div>
+    </section>
   );
 }

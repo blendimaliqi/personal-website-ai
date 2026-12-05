@@ -59,7 +59,7 @@ function Chat({ messages, embedded = false }: ChatProps) {
       <div
         ref={chatContainerRef}
         aria-live="polite"
-        className="flex h-full flex-col gap-3 overflow-y-auto pr-1"
+        className="flex h-full flex-col gap-4 overflow-y-auto pr-1"
         onScroll={handleScroll}
       >
         {messages.map((msg, index) => {
@@ -71,26 +71,26 @@ function Chat({ messages, embedded = false }: ChatProps) {
               className={`flex ${isUser ? "justify-end" : "justify-start"}`}
             >
               <div
-                className={`max-w-[88%] rounded-lg px-3.5 py-2.5 text-sm ${
+                className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm ${
                   isUser
-                    ? "bg-primary text-primary-foreground"
-                    : "border border-border bg-background text-foreground"
+                    ? "bg-[var(--sk-pill-bg)] text-[var(--sk-pill-fg)]"
+                    : "border border-[var(--sk-rule)] bg-[var(--sk-paper)]/80 text-[var(--sk-ink)]"
                 }`}
               >
                 <p
-                  className={`mb-1 text-xs font-medium ${
+                  className={`sk-hand mb-1 text-[13px] leading-none ${
                     isUser
-                      ? "text-primary-foreground/80"
-                      : "text-muted-foreground"
+                      ? "text-[var(--sk-pill-fg)]/70"
+                      : "text-[var(--sk-accent)]"
                   }`}
                 >
-                  {isUser ? "You" : "Assistant"}
+                  {isUser ? "you" : "blendi's assistant"}
                 </p>
                 {msg.content ? (
                   <ReactMarkdown
                     className={`prose prose-sm max-w-none leading-relaxed ${
                       isUser
-                        ? "prose-invert text-primary-foreground"
+                        ? "prose-invert text-[var(--sk-pill-fg)] dark:prose-slate dark:text-[var(--sk-pill-fg)]"
                         : "prose-slate dark:prose-invert"
                     }`}
                   >
@@ -109,7 +109,7 @@ function Chat({ messages, embedded = false }: ChatProps) {
         <button
           type="button"
           onClick={scrollToBottom}
-          className="absolute bottom-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-background text-foreground shadow-sm transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className="absolute bottom-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] text-[var(--sk-ink)] shadow-sm transition-colors hover:border-[var(--sk-ink)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
           aria-label="Scroll to latest message"
         >
           <ArrowDown className="h-4 w-4" aria-hidden="true" />

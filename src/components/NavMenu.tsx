@@ -22,7 +22,7 @@ export function NavMenu({ pathname: propPathname }: NavMenuProps) {
 
   return (
     <nav aria-label="Primary navigation">
-      <ul className="flex items-center gap-1">
+      <ul className="flex items-center gap-1.5 lg:gap-3">
         {navItems.map((item) => {
           const active = pathname === item.href;
           return (
@@ -31,18 +31,29 @@ export function NavMenu({ pathname: propPathname }: NavMenuProps) {
                 href={item.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative inline-flex min-h-[36px] items-center rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                  "relative inline-flex min-h-[36px] items-center rounded-full px-3 py-1.5 text-[15px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--sk-paper)]",
                   active
-                    ? "text-foreground"
-                    : "text-muted-foreground hover:bg-muted/70 hover:text-foreground",
+                    ? "font-medium text-[var(--sk-ink)]"
+                    : "text-[var(--sk-graphite)] hover:text-[var(--sk-ink)]",
                 )}
               >
                 {item.title}
                 {active && (
-                  <span
+                  <svg
                     aria-hidden="true"
-                    className="absolute inset-x-3 -bottom-1 h-0.5 rounded-full bg-primary"
-                  />
+                    viewBox="0 0 60 6"
+                    preserveAspectRatio="none"
+                    className="pointer-events-none absolute inset-x-2.5 -bottom-0.5 h-[4px] w-[calc(100%-20px)]"
+                  >
+                    <path
+                      d="M 2 4 C 18 1.5, 42 2.2, 58 3.6"
+                      fill="none"
+                      stroke="var(--sk-marker)"
+                      strokeWidth="2.4"
+                      strokeLinecap="round"
+                      vectorEffect="non-scaling-stroke"
+                    />
+                  </svg>
                 )}
               </Link>
             </li>

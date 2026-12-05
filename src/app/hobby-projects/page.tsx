@@ -1,22 +1,5 @@
-import React from "react";
-import HobbyProjectsContent from "./HobbyProjectsContent";
-import { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-export const metadata: Metadata = {
-  title: "Hobby Projects | Blendi Maliqi",
-  description:
-    "Explore Blendi Maliqi's personal projects and hobby developments in software engineering.",
-  alternates: {
-    canonical: "https://blendimaliqi.com/hobby-projects",
-  },
-};
-
-function HobbyProjectsPage() {
-  return (
-    <div className="mx-auto flex max-w-6xl px-4">
-      <HobbyProjectsContent />
-    </div>
-  );
+export default function HobbyProjectsPage() {
+  redirect("/works");
 }
-
-export default HobbyProjectsPage;

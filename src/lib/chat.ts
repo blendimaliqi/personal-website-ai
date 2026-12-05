@@ -7,7 +7,7 @@ export async function sendChatMessage(
   messageText: string,
   messages: Message[] = [],
 ): Promise<Response> {
-  return fetch("/api/openai-stream", {
+  return fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
@@ -27,22 +27,17 @@ export async function processStreamResponse(
 
   const reader = response.body.getReader();
   const decoder = new TextDecoder();
+  let buffer = "";
 
   // empty assistant message that will be updated
   updateMessages((prev) => [...prev, { role: "assistant", content: "" }]);
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
-
-    const chunk = decoder.decode(value);
-    const lines = chunk.split("\n\n");
-
-    for (const line of lines) {
+  const processEventBlock = (block: string) => {
+    for (const line of block.split("\n")) {
       if (line.startsWith("data: ")) {
         const jsonData = line.slice(6);
         try {
-          const parsedData = JSON.parse(jsonData);
+          const parsedData = JSON.parse(jsonData) as Message;
           updateMessages((prev) => {
             const newMessages = [...prev];
             newMessages[newMessages.length - 1] = parsedData;
@@ -53,5 +48,23 @@ export async function processStreamResponse(
         }
       }
     }
+  };
+
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+
+    buffer += decoder.decode(value, { stream: true });
+    const events = buffer.split("\n\n");
+    buffer = events.pop() ?? "";
+
+    for (const event of events) {
+      processEventBlock(event);
+    }
+  }
+
+  buffer += decoder.decode();
+  if (buffer.trim()) {
+    processEventBlock(buffer);
   }
 }

@@ -57,7 +57,9 @@ const config = {
       },
       fontFamily: {
         sans: ["var(--font-sans)", ...fontFamily.sans],
-        display: ["var(--font-display)", ...fontFamily.sans],
+        serif: ["var(--font-serif)", "Georgia", ...fontFamily.serif],
+        display: ["var(--font-serif)", "Georgia", ...fontFamily.serif],
+        hand: ["var(--font-hand)", "cursive"],
         mono: ["var(--font-mono)", ...fontFamily.mono],
       },
       borderRadius: {
