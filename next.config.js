@@ -7,7 +7,12 @@ await import("./src/env.js");
 /** @type {import("next").NextConfig} */
 const config = {
   images: {
-    domains: ["blendimaliqi.com"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "blendimaliqi.com",
+      },
+    ],
     unoptimized: true,
   },
   async redirects() {
