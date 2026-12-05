@@ -2,7 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
-import { ChevronDown, Github, Globe } from "lucide-react";
+import { ChevronDown, Globe } from "lucide-react";
 import type { WorkExperience } from "~/types/work";
 
 export function slugifyWorkTitle(value: string) {
@@ -39,10 +39,7 @@ export function WorkExperienceCard({
   const panelId = `role-notes-${slug}`;
 
   return (
-    <li
-      id={slug}
-      className="scroll-mt-24 py-7 transition-colors"
-    >
+    <li id={slug} className="scroll-mt-24 py-7 transition-colors">
       <article className="grid gap-4 md:grid-cols-[200px_minmax(0,1fr)] md:gap-8">
         {/* Date + mark */}
         <div className="flex items-center gap-3 md:flex-col md:items-start md:gap-3">
@@ -72,30 +69,17 @@ export function WorkExperienceCard({
               </p>
             </div>
 
-            {(experience.githubUrl || experience.websiteUrl) && (
+            {experience.websiteUrl && (
               <div className="flex flex-wrap items-center gap-2">
-                {experience.githubUrl && (
-                  <a
-                    href={experience.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  >
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>GitHub</span>
-                  </a>
-                )}
-                {experience.websiteUrl && (
-                  <a
-                    href={experience.websiteUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
-                  >
-                    <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Website</span>
-                  </a>
-                )}
+                <a
+                  href={experience.websiteUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-border bg-background px-2.5 py-1 text-xs font-medium text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+                >
+                  <Globe className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Website</span>
+                </a>
               </div>
             )}
           </div>
