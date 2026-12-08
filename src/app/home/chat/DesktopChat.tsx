@@ -112,7 +112,7 @@ export function DesktopChat({
             </div>
           </div>
         ) : (
-          <Chat messages={messages} embedded />
+          <Chat messages={messages} embedded loading={loading} />
         )}
       </div>
 

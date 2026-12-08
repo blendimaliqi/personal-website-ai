@@ -1,18 +1,22 @@
-export interface Message {
-  role: "system" | "user" | "assistant";
-  content: string;
-}
+import type { ChatCard, ChatStreamEvent, Message } from "~/types/chat";
+
+export type { ChatCard, ChatStreamEvent, Message };
 
 export async function sendChatMessage(
   messageText: string,
   messages: Message[] = [],
 ): Promise<Response> {
+  const compactHistory = messages.map(({ role, content }) => ({
+    role,
+    content,
+  }));
+
   return fetch("/api/chat", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       message: messageText,
-      messages: messages,
+      messages: compactHistory,
     }),
   });
 }
@@ -29,20 +33,114 @@ export async function processStreamResponse(
   const decoder = new TextDecoder();
   let buffer = "";
 
-  // empty assistant message that will be updated
-  updateMessages((prev) => [...prev, { role: "assistant", content: "" }]);
+  // Batch incoming deltas per animation frame to avoid excessive React re-renders
+  let pendingText = "";
+  let pendingCards: ChatCard[] = [];
+  let legacyReplacement: string | null = null;
+  let pendingStatus: string | null | undefined = undefined;
+  let rafId: number | null = null;
+
+  const flush = () => {
+    if (rafId !== null && typeof cancelAnimationFrame !== "undefined") {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    if (
+      !pendingText &&
+      pendingCards.length === 0 &&
+      legacyReplacement === null &&
+      pendingStatus === undefined
+    ) {
+      return;
+    }
+
+    const textToAppend = pendingText;
+    const cardsToAppend = pendingCards;
+    const fullReplacement = legacyReplacement;
+    const statusUpdate = pendingStatus;
+    pendingText = "";
+    pendingCards = [];
+    legacyReplacement = null;
+    pendingStatus = undefined;
+
+    updateMessages((prev) => {
+      const last = prev[prev.length - 1];
+      if (!last || last.role !== "assistant") return prev;
+      const next = [...prev];
+      next[next.length - 1] = {
+        ...last,
+        content:
+          fullReplacement !== null
+            ? fullReplacement
+            : last.content + textToAppend,
+        cards:
+          cardsToAppend.length > 0
+            ? [...(last.cards ?? []), ...cardsToAppend]
+            : last.cards,
+        status: statusUpdate !== undefined ? statusUpdate : last.status,
+      };
+      return next;
+    });
+  };
+
+  const scheduleFlush = () => {
+    if (typeof requestAnimationFrame === "undefined") {
+      flush();
+      return;
+    }
+    if (rafId === null) {
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        flush();
+      });
+    }
+  };
+
+  // Empty assistant message placeholder updated incrementally as deltas/cards arrive
+  updateMessages((prev) => [
+    ...prev,
+    { role: "assistant", content: "", cards: [] },
+  ]);
+
+  const queueEvent = (parsed: ChatStreamEvent | Message) => {
+    if ("type" in parsed) {
+      if (parsed.type === "delta" && parsed.text) {
+        pendingText += parsed.text;
+        pendingStatus = null;
+        scheduleFlush();
+      } else if (parsed.type === "reset_text") {
+        pendingText = "";
+        legacyReplacement = "";
+        flush();
+      } else if (parsed.type === "status") {
+        pendingStatus = parsed.label;
+        flush();
+      } else if (parsed.type === "card" && parsed.card) {
+        pendingCards.push(parsed.card);
+        pendingStatus = null;
+        flush();
+      } else if (parsed.type === "done") {
+        pendingStatus = null;
+        flush();
+      }
+      return;
+    }
+
+    // Legacy fallback if full message objects are ever returned
+    if ("content" in parsed && typeof parsed.content === "string") {
+      legacyReplacement = parsed.content;
+      scheduleFlush();
+    }
+  };
 
   const processEventBlock = (block: string) => {
     for (const line of block.split("\n")) {
       if (line.startsWith("data: ")) {
         const jsonData = line.slice(6);
         try {
-          const parsedData = JSON.parse(jsonData) as Message;
-          updateMessages((prev) => {
-            const newMessages = [...prev];
-            newMessages[newMessages.length - 1] = parsedData;
-            return newMessages;
-          });
+          const parsedData = JSON.parse(jsonData) as ChatStreamEvent | Message;
+          queueEvent(parsedData);
         } catch (error) {
           console.error("Error parsing JSON:", error);
         }
@@ -50,21 +148,26 @@ export async function processStreamResponse(
     }
   };
 
-  while (true) {
-    const { done, value } = await reader.read();
-    if (done) break;
+  try {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
 
-    buffer += decoder.decode(value, { stream: true });
-    const events = buffer.split("\n\n");
-    buffer = events.pop() ?? "";
+      buffer += decoder.decode(value, { stream: true });
+      const events = buffer.split("\n\n");
+      buffer = events.pop() ?? "";
 
-    for (const event of events) {
-      processEventBlock(event);
+      for (const event of events) {
+        processEventBlock(event);
+      }
     }
-  }
 
-  buffer += decoder.decode();
-  if (buffer.trim()) {
-    processEventBlock(buffer);
+    buffer += decoder.decode();
+    if (buffer.trim()) {
+      processEventBlock(buffer);
+    }
+  } finally {
+    pendingStatus = null;
+    flush();
   }
 }

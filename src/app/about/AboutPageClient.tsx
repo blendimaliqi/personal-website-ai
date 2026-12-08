@@ -96,6 +96,14 @@ const AboutPageClient = () => {
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--sk-graphite)]">
+                Languages
+              </dt>
+              <dd className="mt-1 font-medium text-[var(--sk-ink)]">
+                Norwegian, English, Albanian
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--sk-graphite)]">
                 Current role
               </dt>
               <dd className="mt-1 font-medium text-[var(--sk-ink)]">

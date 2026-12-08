@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import type { Message } from "~/lib/chat";
 import { useChatInterface } from "~/hooks/useChatInterface";
@@ -11,7 +11,7 @@ import {
   HeroChalkDoodles,
   SketchArrow,
 } from "~/components/sketch/SketchDecorations";
-import { RotateCcw } from "lucide-react";
+import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 interface HeroSectionProps {
   messages: Message[];
@@ -63,7 +63,14 @@ export default function HeroSection({
     setShowMobileChat,
   });
 
+  const [isExpanded, setIsExpanded] = useState(false);
+
   const hasConversation = messages.length > 0 || Boolean(error);
+
+  function handleResetChat() {
+    setIsExpanded(false);
+    resetChat();
+  }
 
   return (
     <section
@@ -73,7 +80,11 @@ export default function HeroSection({
       {/* Floating colored chalk engineering doodles around the margins */}
       <HeroChalkDoodles />
 
-      <div className="relative z-10 mx-auto flex max-w-[760px] flex-col items-center text-center">
+      <div
+        className={`relative z-10 mx-auto flex flex-col items-center text-center transition-[max-width] duration-300 ${
+          isExpanded ? "max-w-[880px]" : "max-w-[760px]"
+        }`}
+      >
         {/* Circular hand-drawn window portrait (Sketchd hero window motif) */}
         <div className="relative mb-7">
           <div className="relative h-32 w-32 sm:h-40 sm:w-40">
@@ -145,7 +156,9 @@ export default function HeroSection({
         {hasConversation && (
           <SketchBox
             variant={0}
-            className="mt-7 w-full max-w-[660px] text-left shadow-xl"
+            className={`mt-7 w-full text-left shadow-xl transition-[max-width] duration-300 ${
+              isExpanded ? "max-w-[840px]" : "max-w-[660px]"
+            }`}
           >
             <div className="flex items-center justify-between border-b border-dashed border-[var(--sk-rule)] px-5 py-3">
               <div className="flex items-center gap-2">
@@ -154,18 +167,41 @@ export default function HeroSection({
                   Ask Blendi&apos;s assistant
                 </span>
               </div>
-              <button
-                type="button"
-                onClick={resetChat}
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
-              >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Clear</span>
-              </button>
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  onClick={() => setIsExpanded((prev) => !prev)}
+                  aria-expanded={isExpanded}
+                  aria-label={isExpanded ? "Collapse chat" : "Expand chat"}
+                  title={isExpanded ? "Collapse chat" : "Expand chat"}
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                >
+                  {isExpanded ? (
+                    <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  ) : (
+                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                </button>
+                <button
+                  type="button"
+                  onClick={handleResetChat}
+                  aria-label="Clear conversation"
+                  title="Clear conversation"
+                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                >
+                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+                </button>
+              </div>
             </div>
 
-            <div className="h-[310px] px-4 py-4 sm:h-[340px] sm:px-5">
-              <Chat messages={messages} embedded />
+            <div
+              className={`px-4 py-4 transition-[height] duration-300 sm:px-5 ${
+                isExpanded
+                  ? "h-[min(68vh,620px)]"
+                  : "h-[310px] sm:h-[340px]"
+              }`}
+            >
+              <Chat messages={messages} embedded loading={loading} />
             </div>
 
             {error && (
@@ -193,10 +229,9 @@ export default function HeroSection({
             value={message}
             onChange={handleInputChange}
             onSubmit={handleFormSubmit}
+            onQuickPrompt={handleSampleQuestion}
             loading={loading}
             inputRef={inputRef}
-            onReset={resetChat}
-            showReset={hasConversation}
             placeholder="Ask about my experience, stack, Multiconsult, Mastercard..."
           />
         </div>

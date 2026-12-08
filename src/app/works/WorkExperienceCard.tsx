@@ -5,13 +5,9 @@ import Image from "next/image";
 import { Globe, Plus } from "lucide-react";
 import type { WorkExperience } from "~/types/work";
 import { SketchDivider } from "~/components/sketch/SketchDecorations";
+import { slugifyWorkTitle } from "~/lib/utils";
 
-export function slugifyWorkTitle(value: string) {
-  return value
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
-}
+export { slugifyWorkTitle };
 
 interface WorkExperienceCardProps {
   slug: string;

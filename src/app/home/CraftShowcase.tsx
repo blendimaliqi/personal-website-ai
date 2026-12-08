@@ -44,8 +44,8 @@ const PILLARS: Pillar[] = [
     color: "#6fa2ff",
     marginNote: "clean contracts + IaC",
     highlights: [
-      "Standardizing internal & client-facing .NET and Azure apps at Multiconsult",
-      "Infrastructure as Code with Bicep, Azure Pipelines, Docker & Coolify",
+      "Standardizing internal & client-facing .NET APIs (with versioning & Managed Identity auth) at Multiconsult",
+      "Azure App Service, Azure Functions (GDPR retention automation), Bicep IaC, Pipelines, OpenTelemetry & App Insights",
       "PostgreSQL, Entity Framework Core, Spring Boot & cryptography at Entur",
     ],
     proof: "C# · .NET 10 · Azure · Bicep · PostgreSQL",

@@ -17,9 +17,10 @@ import {
   SketchDivider,
   SketchUnderline,
 } from "~/components/sketch/SketchDecorations";
+import { profile } from "~/data/profile";
 
-const EMAIL = "blendi.maliqi93@gmail.com";
-const LINKEDIN_URL = "https://linkedin.com/in/blendimaliqi";
+const EMAIL = profile.contact.email;
+const LINKEDIN_URL = profile.contact.linkedin;
 
 export default function ContactPageClient() {
   const [copied, setCopied] = useState(false);

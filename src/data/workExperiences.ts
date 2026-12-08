@@ -9,9 +9,11 @@ export const workExperiences: WorkExperience[] = [
 
 We have just started with our standardization of technology process. We want to simplify the developing process and build tech to be used all over the firm on the new applications and likely the rewriting of the older ones. The tech stack we selected consists of React for the Front-end, .NET for Backend services, and Azure for the Cloud.
 
-My role spans the full stack. I build and maintain React applications, contribute to .NET backend services and API development, and help shape the patterns and best practices used across our applications. I also work with our Azure infrastructure, including pipelines and Bicep templates, so our services can be deployed consistently and scale as we bring more applications onto the platform.
+My role spans the full stack. I build and maintain React applications, contribute to .NET backend services with API versioning, and configure end-to-end authentication across frontend, backend, and Azure services using Managed Identities. I also deploy and maintain Azure App Service workloads, Azure Pipelines, Bicep templates, and observability via Application Insights and OpenTelemetry so our services run consistently and scale as we bring more applications onto the platform.
 
-Recently, I established the company's Azure AI Foundry infrastructure and integration architecture, bringing practical AI capabilities directly into our field inspection (befaring) application used by consulting engineers. Engineers can now speak freely on their phones during site inspections to automatically populate structured observation fields, or trigger one-tap photo analysis that inspects captured site photos and fills in relevant report fields.
+As part of our cloud and compliance work, I built a scheduled Azure Function with its own dedicated Managed Identity to enforce GDPR data retention by auditing and permanently cleaning up soft-deleted database records older than the configured retention period.
+
+Recently, I established the company's Azure AI Foundry infrastructure, deployed the Foundry AI models our apps talk to, and designed the integration architecture bringing practical AI capabilities directly into our field inspection (befaring) application used by consulting engineers. Engineers can now speak freely on their phones during site inspections to automatically populate structured observation fields, or trigger one-tap photo analysis that inspects captured site photos and fills in relevant report fields.
 
 We have a design system based on Mantine that gives our various applications consistency and functionality while ensuring the special needs of our organization are maintained.
 
@@ -19,7 +21,7 @@ The company has many new application ideas waiting to be created, which come fro
 
 The project poses challenges but is rewarding as we build the tech foundation that will support the digital infrastructure of Multiconsult for years to come.`,
     technologies:
-      "React, .NET, Azure, Azure AI Foundry, TypeScript, C#, Mantine, Bicep, CI/CD",
+      "React, .NET, Azure, Azure App Service, Azure Functions, Managed Identities, Azure AI Foundry, OpenTelemetry, Application Insights, TypeScript, C#, Mantine, Bicep, CI/CD",
     logo: "/multiconsult.png",
     startDate: "Apr 2025",
     endDate: "Present",

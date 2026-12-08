@@ -91,7 +91,7 @@ export function MobileChatOverlay({
               </div>
             </div>
           ) : (
-            <Chat messages={messages} embedded />
+            <Chat messages={messages} embedded loading={loading} />
           )}
         </div>
 
