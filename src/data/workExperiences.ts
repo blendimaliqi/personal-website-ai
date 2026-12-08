@@ -27,24 +27,24 @@ The project poses challenges but is rewarding as we build the tech foundation th
     endDate: "Present",
   },
   {
-    title: "Omegapoint Norge",
+    title: "ITverket",
     description: "IT Consultant & Frontend Advocate",
     shortDescription: "Consultant with additional role as Frontend Advocate",
-    content: `I've been with Omegapoint Norge since September 2021, where I work as an IT consultant. My job has taken me across different client projects, which is really exciting because I get to tackle new challenges all the time.
+    content: `I worked at ITverket from September 2021 to March 2025 as an IT consultant. The role took me across different client projects, which was really exciting because I got to tackle new challenges all the time.
 
-I've had my hands in all sorts of projects. From building slick frontends to developing cross-platform mobile apps and even diving into backend work when needed. It's been great getting to jump between different tech stacks and business domains. Each project has its own unique challenges, but that's what keeps the job interesting!
+I had my hands in all sorts of projects, from building slick frontends to developing cross-platform mobile apps and even diving into backend work when needed. It was great getting to jump between different tech stacks and business domains. Each project came with its own unique challenges, which kept the job interesting!
 
-Since May 2024, I've also taken on an additional role as the Frontend Advocate within Omegapoint. This doesn't replace my consulting work. I'm still fully engaged with clients, but it's something I do alongside my regular projects. As the Frontend Advocate, I help keep our developers up to date with what's happening in the frontend world. I do this through:
+Starting in May 2024, I also took on an additional role as the Frontend Advocate within ITverket. This didn't replace my consulting work. I remained fully engaged with clients, doing it alongside my regular projects. As the Frontend Advocate, I helped keep our developers up to date with what was happening in the frontend world. I did this through:
 
-• Giving talks about new technologies and approaches I have found useful
-• Running workshops where we get hands-on with new tools
-• Organizing events where developers can share what they are working on
+• Giving talks about new technologies and approaches I had found useful
+• Running workshops where we got hands-on with new tools
+• Organizing events where developers could share what they were working on
 • Getting other developers to share their knowledge
 
-I really enjoy this dual role. The consulting work keeps me in the trenches, solving real-world problems for clients. Meanwhile, the advocate position lets me step back, reflect on what I'm learning, and share that knowledge with my colleagues. It's the best of both worlds!`,
+I really enjoyed that dual role. The consulting work kept me in the trenches, solving real-world problems for clients. Meanwhile, the advocate position let me step back, reflect on what I was learning, and share that knowledge with my colleagues. It was the best of both worlds!`,
     technologies:
       "React, TypeScript, Next.js, React Native, Flutter, .NET, C#, Azure, Frontend Architecture",
-    logo: "/omegapoint_norge_logo.jpg",
+    logo: "/itverket.png",
     startDate: "Sep 2021",
     endDate: "Mar 2025",
   },
@@ -54,13 +54,13 @@ I really enjoy this dual role. The consulting work keeps me in the trenches, sol
     shortDescription:
       "Carveout project for internal and external applications including banking and payment systems",
     content: `
-I am part of a small frontend team leading the effort to revamp the frontend of multiple internal applications. Our project aims to improve overall user experience and streamline the company's internal processes. It's important to note that this is a carveout operation where we are taking existing applications and rebranding or creating new frontends with Mastercard approved UI/UX.
+I was part of a small frontend team leading the effort to revamp the frontend of multiple internal applications. Our project aimed to improve overall user experience and streamline the company's internal processes. This was a carveout operation where we took existing applications and rebranded them or created new frontends with Mastercard-approved UI/UX.
 
-To achieve this, I am utilizing a mix of modern and legacy technologies, with the specific tech stack depending on each application's current state. For completely new frontends, we are developing modern applications using React. The react applications are a breath of fresh air in the org and allow us in the frontend team to create fast and user friendly UI's. 
-For existing applications, we are working with and improving legacy technologies such as Java Wicket, Velocity templates, JSP templates aswell as the old AngularJS and Vue. This involves maintaining and enhancing these systems to extend their functionality and improve user experience without a complete rewrite.
+To achieve this, I utilized a mix of modern and legacy technologies, with the specific tech stack depending on each application's state. For completely new frontends, we developed modern applications using React. The React applications were a breath of fresh air in the org and allowed us in the frontend team to create fast and user-friendly UIs.
+For existing applications, we worked with and improved legacy technologies such as Java Wicket, Velocity templates, JSP templates, as well as older AngularJS and Vue codebases. This involved maintaining and enhancing these systems to extend their functionality and improve user experience without a complete rewrite.
 
-This approach allows integration with existing systems while allowing for modernization where possible and appropriate. It also requires a deep understanding of both current best practices and legacy systems, as well as adherence to Mastercard's UI/UX standards.
-I am working closely with different teams and PO's to understand their unique requirements and ensure that the frontend aligns with their goals and Mastercard's guidelines. As the project progresses, I am continuously iterating and improving the frontend to deliver the best possible user experience, whether that involves incremental updates to legacy systems or more substantial overhauls using modern frameworks.`,
+This approach allowed integration with existing systems while enabling modernization where possible and appropriate. It also required a deep understanding of both modern best practices and legacy systems, as well as adherence to Mastercard's UI/UX standards.
+I worked closely with different teams and POs to understand their unique requirements and ensure that the frontend aligned with their goals and Mastercard's guidelines. Throughout the project, I continuously iterated on and improved the frontend to deliver the best possible user experience, whether that involved incremental updates to legacy systems or more substantial overhauls using modern frameworks.`,
     technologies: "React, Java, TypeScript, Figma, Jest, Playwright",
     logo: "/mastercard-logo.png",
     startDate: "Mar 2023",

@@ -174,7 +174,7 @@ const AboutPageClient = () => {
               interactive &ldquo;grill-me&rdquo; sessions to pressure-test
               requirements and trade-offs, and challenge the plan to catch weak
               spots early. Years of shipping production software across
-              Multiconsult, Omegapoint, and Mastercard gave me the architectural
+              Multiconsult, ITverket, and Mastercard gave me the architectural
               judgment to steer the tools, spot subtle mistakes, and keep the
               quality bar high.
             </p>

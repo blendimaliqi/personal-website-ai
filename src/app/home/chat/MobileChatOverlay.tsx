@@ -74,7 +74,7 @@ export function MobileChatOverlay({
           {messages.length === 0 ? (
             <div className="flex flex-1 flex-col justify-between gap-4">
               <p className="text-sm leading-relaxed text-muted-foreground">
-                Ask about Blendi&apos;s roles at Multiconsult, Omegapoint, or
+                Ask about Blendi&apos;s roles at Multiconsult, ITverket, or
                 Mastercard, or the technologies he works with.
               </p>
               <div className="flex flex-col gap-2">

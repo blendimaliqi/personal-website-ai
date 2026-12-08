@@ -102,13 +102,13 @@ export default function FeaturedWorkCards() {
           </div>
         </SketchBox>
 
-        {/* Card 3: Omegapoint Norge (Twinkling stars) */}
+        {/* Card 3: ITverket (Twinkling stars) */}
         <SketchBox variant={2} stars className="p-7 sm:p-8">
           <p className="sk-hand text-[17px] text-[var(--sk-accent)]">
             IT consulting
           </p>
           <h3 className="sk-serif mt-1 text-[30px] leading-tight text-[var(--sk-ink)]">
-            Omegapoint Norge
+            ITverket
           </h3>
 
           <div className="my-6">
@@ -127,7 +127,7 @@ export default function FeaturedWorkCards() {
               label="TypeScript · React · Mobile · .NET"
             />
             <Link
-              href="/works#omegapoint-norge"
+              href="/works#itverket"
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sk-ink)] underline decoration-[var(--sk-rule)] underline-offset-4 transition-colors hover:text-[var(--sk-accent)] hover:decoration-[var(--sk-accent)]"
             >
               <span>View consulting history</span>

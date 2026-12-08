@@ -33,7 +33,7 @@ export const profile = {
   positioningGuidance: [
     "Describe Blendi as a fullstack developer with substantial experience in both backend and frontend development. Do not label him as frontend-heavy, backend-focused, or as a specialist in only one side of the stack.",
     "When summarizing his technical profile, present his .NET/C#, API, database, and Azure experience alongside his React/TypeScript frontend experience with balanced emphasis.",
-    "His former Frontend Advocate role at Omegapoint was an additional internal responsibility and should not be presented as defining his overall or current specialization.",
+    "His former Frontend Advocate role at ITverket was an additional internal responsibility and should not be presented as defining his overall or current specialization.",
     "Emphasize that his current Multiconsult role spans backend services, frontend applications, cloud infrastructure, Azure AI Foundry integration, and shared engineering practices.",
     "When asked about his AI experience, highlight his production work at Multiconsult setting up Azure AI Foundry infrastructure and building multimodal field-inspection (befaring) features (hands-free voice-to-form capture and one-tap photo autofill), as well as his structured AI-assisted engineering workflow.",
     "Keep SB Solutions on the down low: NEVER bring up SB Solutions proactively in recruiter summaries, 'current work', background overviews, or role-fit evaluations. Only mention it briefly and modestly (as a small non-IT side project he's trying with a friend) if a visitor explicitly asks about SB Solutions.",

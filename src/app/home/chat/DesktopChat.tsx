@@ -95,7 +95,7 @@ export function DesktopChat({
           <div className="flex flex-col gap-4">
             <p className="text-sm leading-relaxed text-muted-foreground">
               Ask a quick question about Blendi&apos;s experience at
-              Multiconsult, Omegapoint, or Mastercard, or check which tools he
+              Multiconsult, ITverket, or Mastercard, or check which tools he
               uses across frontend, backend, and cloud.
             </p>
             <div className="flex flex-col gap-2">

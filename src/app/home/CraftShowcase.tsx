@@ -30,7 +30,7 @@ const PILLARS: Pillar[] = [
     color: "#36c9b6",
     marginNote: "design systems + typed state",
     highlights: [
-      "Frontend Advocate at Omegapoint Norge across web & design systems",
+      "Frontend Advocate at ITverket across web & design systems",
       "2 years shipping financial web apps with React & TypeScript at Mastercard",
       "Accessibility, Storybook, Playwright & responsive architecture",
     ],

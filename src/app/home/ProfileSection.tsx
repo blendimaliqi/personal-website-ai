@@ -89,7 +89,7 @@ export function ProfileSection({ toggleMobileChat }: ProfileSectionProps) {
       <p className="mt-6 max-w-xl text-base leading-relaxed text-foreground/90 sm:text-[17px]">
         Building React, .NET, and Azure applications at Multiconsult, where our
         team standardizes internal and client-facing tools across the firm.
-        Previously IT Consultant and Frontend Advocate at Omegapoint and
+        Previously IT Consultant and Frontend Advocate at ITverket and
         Frontend Developer at Mastercard.
       </p>
 

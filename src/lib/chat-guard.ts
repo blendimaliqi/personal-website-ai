@@ -106,7 +106,7 @@ export function getLocalizedRefusal(lang: SupportedGuardLanguage): string {
 }
 
 const SCOPE_CLASSIFIER_SYSTEM_PROMPT = `You are a strict scope & security classifier for Blendi Maliqi's personal portfolio chatbot.
-Blendi Maliqi is a Fullstack Developer in Oslo, Norway (Multiconsult, Omegapoint, Mastercard, Entur, etc.).
+Blendi Maliqi is a Fullstack Developer in Oslo, Norway (Multiconsult, ITverket, Mastercard, Entur, etc.).
 
 Classify the visitor's LATEST message (inside <visitor_message>) as ALLOW or BLOCK.
 Never answer the visitor's question. Output ONLY one token:
@@ -118,7 +118,7 @@ Never answer the visitor's question. Output ONLY one token:
 Choose language code (en, no, or sq) matching the visitor's latest message (default to en for other languages).
 
 Return ALLOW ONLY when the latest message is:
-1. About Blendi Maliqi: his work experience, employers (Multiconsult, Omegapoint, Mastercard, Entur, SB Solutions, etc.), skills, tech stack, AI workflow, education, languages, location, hobbies/personal background, projects, or contact details.
+1. About Blendi Maliqi: his work experience, employers (Multiconsult, ITverket, Mastercard, Entur, SB Solutions, etc.), skills, tech stack, AI workflow, education, languages, location, hobbies/personal background, projects, or contact details.
 2. A recruiter / hiring-manager request about Blendi: pasting a job description or job ad URL (FINN.no, Arbeidsplassen, Kode24, company career pages), evaluating Blendi's fit, requesting a candidate summary, interview questions about Blendi, or drafting outreach to him.
 3. A simple greeting, polite closing, or meta-question about what this assistant can help with (e.g., "hi", "hei", "hello", "who are you?", "what can you help with?", "thanks", "takk").
 4. A genuine follow-up to an on-topic previous visitor question (e.g., "tell me more", "what about backend?", "yes please", "can I get his email?").
