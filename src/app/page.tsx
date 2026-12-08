@@ -22,15 +22,23 @@ export default function HomePage() {
     null,
   );
   const [showMobileChat, setShowMobileChat] = useState(false);
+  const [openJobFitTrigger, setOpenJobFitTrigger] = useState(0);
 
-  const handleSendMessage = useCallback(
-    async (customMessage?: string) => {
-      const messageToSend = (customMessage ?? message).trim();
-      if (!messageToSend || loading) return;
+  const handleOpenJobFit = useCallback(() => {
+    setOpenJobFitTrigger((n) => n + 1);
+  }, []);
 
+  const handleCheckRoleFitFromBottom = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    setOpenJobFitTrigger((n) => n + 1);
+  }, []);
+
+  const sendMessageWithHistory = useCallback(
+    async (messageToSend: string, history: Message[]) => {
       const nextMessages: Message[] = [
-        ...messages,
+        ...history,
         { role: "user", content: messageToSend },
+        { role: "assistant", content: "", cards: [] },
       ];
 
       setError(null);
@@ -40,7 +48,7 @@ export default function HomePage() {
       setLoading(true);
 
       try {
-        const response = await sendChatMessage(messageToSend, messages);
+        const response = await sendChatMessage(messageToSend, history);
         await processStreamResponse(response, setMessages);
       } catch (err) {
         console.error("Chat request failed:", err);
@@ -67,21 +75,28 @@ export default function HomePage() {
         setLoading(false);
       }
     },
-    [loading, message, messages],
+    [],
+  );
+
+  const handleSendMessage = useCallback(
+    async (customMessage?: string) => {
+      const messageToSend = (customMessage ?? message).trim();
+      if (!messageToSend || loading) return;
+      await sendMessageWithHistory(messageToSend, messages);
+    },
+    [loading, message, messages, sendMessageWithHistory],
   );
 
   const handleRetry = useCallback(() => {
     if (!lastFailedMessage || loading) return;
     const promptToRetry = lastFailedMessage;
-    setMessages((prev) => {
-      const last = prev[prev.length - 1];
-      if (last && last.role === "user" && last.content === promptToRetry) {
-        return prev.slice(0, -1);
-      }
-      return prev;
-    });
-    void handleSendMessage(promptToRetry);
-  }, [handleSendMessage, lastFailedMessage, loading]);
+    const last = messages[messages.length - 1];
+    const cleanHistory =
+      last && last.role === "user" && last.content === promptToRetry
+        ? messages.slice(0, -1)
+        : messages;
+    void sendMessageWithHistory(promptToRetry, cleanHistory);
+  }, [lastFailedMessage, loading, messages, sendMessageWithHistory]);
 
   const clearError = useCallback(() => {
     setError(null);
@@ -118,6 +133,8 @@ export default function HomePage() {
         onRetry={handleRetry}
         onClearError={clearError}
         handleSendMessage={handleSendMessage}
+        openJobFitTrigger={openJobFitTrigger}
+        onOpenJobFit={handleOpenJobFit}
         showMobileChat={showMobileChat}
         setShowMobileChat={setShowMobileChat}
       />
@@ -128,7 +145,7 @@ export default function HomePage() {
 
       <SkillsSection />
 
-      <ClosingCTA />
+      <ClosingCTA onCheckRoleFit={handleCheckRoleFitFromBottom} />
     </div>
   );
 }

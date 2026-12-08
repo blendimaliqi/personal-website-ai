@@ -162,8 +162,10 @@ export function ProfileSection({ toggleMobileChat }: ProfileSectionProps) {
           </dd>
         </div>
         <div>
-          <dt className="text-xs text-muted-foreground">Side venture</dt>
-          <dd className="mt-0.5 font-medium text-foreground">SB Solutions</dd>
+          <dt className="text-xs text-muted-foreground">Focus</dt>
+          <dd className="mt-0.5 font-medium text-foreground">
+            React · .NET · Azure
+          </dd>
         </div>
       </dl>
     </div>

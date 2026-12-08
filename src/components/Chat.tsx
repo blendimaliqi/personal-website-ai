@@ -83,18 +83,18 @@ const ChatBubble = React.memo(function ChatBubble({
             aria-live="polite"
             className={`${
               msg.content || hasCards ? "mt-2.5" : "mt-1"
-            } inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-2 text-xs text-[var(--sk-graphite)]`}
+            } inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-2 text-xs`}
           >
             <Loader2
               className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--sk-accent)]"
               aria-hidden="true"
             />
-            <span>{activeStatus}</span>
+            <span className="sk-text-shimmer font-medium">{activeStatus}</span>
           </div>
         ) : (
           showTyping && (
-            <div className={hasCards ? "mt-2" : undefined}>
-              <TypingIndicator />
+            <div className={hasCards ? "mt-2" : "mt-0.5"}>
+              <TypingIndicator compact={hasCards} />
             </div>
           )
         )}
@@ -134,7 +134,7 @@ function Chat({ messages, embedded = false, loading = false }: ChatProps) {
         container.scrollHeight - container.scrollTop - container.clientHeight;
       setShowScrollButton(distanceFromBottom > NEAR_BOTTOM_THRESHOLD_PX);
     }
-  }, [lastContentLength, lastCardsCount, lastStatus]);
+  }, [lastContentLength, lastCardsCount, lastStatus, loading]);
 
   function handleScroll() {
     const container = chatContainerRef.current;
@@ -184,6 +184,14 @@ function Chat({ messages, embedded = false, loading = false }: ChatProps) {
             />
           );
         })}
+
+        {loading && lastMessage?.role === "user" && (
+          <ChatBubble
+            msg={{ role: "assistant", content: "", cards: [] }}
+            showTyping
+            activeStatus={null}
+          />
+        )}
       </div>
 
       {showScrollButton && (

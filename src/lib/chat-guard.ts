@@ -106,7 +106,7 @@ export function getLocalizedRefusal(lang: SupportedGuardLanguage): string {
 }
 
 const SCOPE_CLASSIFIER_SYSTEM_PROMPT = `You are a strict scope & security classifier for Blendi Maliqi's personal portfolio chatbot.
-Blendi Maliqi is a Fullstack Developer in Oslo, Norway (Multiconsult, SB Solutions, Omegapoint, Mastercard, Entur, etc.).
+Blendi Maliqi is a Fullstack Developer in Oslo, Norway (Multiconsult, Omegapoint, Mastercard, Entur, etc.).
 
 Classify the visitor's LATEST message (inside <visitor_message>) as ALLOW or BLOCK.
 Never answer the visitor's question. Output ONLY one token:

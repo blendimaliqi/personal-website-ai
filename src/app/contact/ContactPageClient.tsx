@@ -76,7 +76,7 @@ export default function ContactPageClient() {
 
           <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--sk-graphite)]">
             Drop a message anytime, whether it&apos;s about engineering,
-            consulting, SB Solutions, or just to connect.
+            architecture, interesting roles, or just to connect.
           </p>
 
           <div className="mt-6 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-paper)]/70 px-4 py-3 font-mono text-sm text-[var(--sk-ink)] select-all">
@@ -195,10 +195,10 @@ export default function ContactPageClient() {
               Currently
             </dt>
             <dd className="mt-1.5 text-[15px] font-medium text-[var(--sk-ink)]">
-              Multiconsult &amp; SB Solutions
+              Multiconsult
             </dd>
             <p className="mt-0.5 text-xs text-[var(--sk-graphite)]">
-              Fullstack Developer · Co-founder
+              Fullstack Developer
             </p>
           </div>
         </dl>

@@ -36,7 +36,7 @@ const coreTechnologies = [
 const FAQ_ITEMS = [
   {
     q: "What are you working on right now?",
-    a: "During the day I build and standardize internal and client-facing applications at Multiconsult using React, .NET, Azure, Bicep, and Azure AI Foundry. On the side, I co-founded SB Solutions to help Norwegian companies with innovation grants and Skattefunn.",
+    a: "I build and standardize internal and client-facing applications at Multiconsult using React, .NET, Azure, Bicep, and Azure AI Foundry—including AI-assisted field-inspection tools for consulting engineers.",
   },
   {
     q: "What does AI-driven development look like without turning into vibe coding?",
@@ -48,7 +48,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "What do you do outside of software?",
-    a: "You'll usually find me lifting weights, playing guitar, or queueing up for competitive games.",
+    a: "You'll usually find me lifting weights, playing guitar, or gaming — mostly League of Legends and World of Warcraft.",
   },
 ];
 
@@ -112,10 +112,10 @@ const AboutPageClient = () => {
             </div>
             <div>
               <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--sk-graphite)]">
-                Side venture
+                Focus
               </dt>
               <dd className="mt-1 font-medium text-[var(--sk-ink)]">
-                Co-founder, SB Solutions
+                React · .NET · Azure · AI
               </dd>
             </div>
             <div>
@@ -158,9 +158,8 @@ const AboutPageClient = () => {
           <div className="mt-7 space-y-4 text-[16px] leading-[1.7] text-[var(--sk-ink)]/90">
             <p>
               I am a software developer based in Oslo, currently building
-              internal and client-facing applications at Multiconsult and
-              co-founding SB Solutions on the side. I hold a degree in
-              Informatics from Østfold University College.
+              internal and client-facing applications at Multiconsult. I hold a
+              degree in Informatics from Østfold University College.
             </p>
             <p>
               Today, I rarely write routine code by hand. Frameworks and syntax

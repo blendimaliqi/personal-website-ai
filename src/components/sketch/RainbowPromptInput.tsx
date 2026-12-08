@@ -6,6 +6,7 @@ import {
   ArrowUp,
   Briefcase,
   FileText,
+  Loader2,
   Mail,
   Sparkles,
 } from "lucide-react";
@@ -37,6 +38,7 @@ interface RainbowPromptInputProps {
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void;
   onQuickPrompt?: (prompt: string) => void;
+  openJobFitTrigger?: number;
   loading?: boolean;
   placeholder?: string;
   inputRef?: React.RefObject<HTMLInputElement>;
@@ -49,6 +51,7 @@ export function RainbowPromptInput({
   onChange,
   onSubmit,
   onQuickPrompt,
+  openJobFitTrigger = 0,
   loading = false,
   placeholder = "Ask anything about my work, stack, or experience...",
   inputRef,
@@ -91,8 +94,14 @@ export function RainbowPromptInput({
   }, [menuOpen]);
 
   useEffect(() => {
+    if (!openJobFitTrigger) return;
+    setMenuOpen(true);
+    setJobFitMode(true);
+  }, [openJobFitTrigger]);
+
+  useEffect(() => {
     if (menuOpen && jobFitMode) {
-      setTimeout(() => textareaRef.current?.focus(), 0);
+      setTimeout(() => textareaRef.current?.focus({ preventScroll: true }), 0);
     }
   }, [menuOpen, jobFitMode]);
 
@@ -212,7 +221,11 @@ export function RainbowPromptInput({
         </div>
       )}
 
-      <form onSubmit={onSubmit} className="sk-prompt-wrap w-full">
+      <form
+        onSubmit={onSubmit}
+        data-loading={loading ? "true" : undefined}
+        className="sk-prompt-wrap w-full"
+      >
         <div aria-hidden="true" className="sk-prompt-glow" />
         <div aria-hidden="true" className="sk-prompt-ring" />
         <div className="sk-prompt-inner flex min-h-[58px] items-center gap-2 py-2 pl-5 pr-2 sm:pl-6">
@@ -226,7 +239,7 @@ export function RainbowPromptInput({
             disabled={loading}
             value={value}
             onChange={onChange}
-            placeholder={placeholder}
+            placeholder={loading ? "Thinking..." : placeholder}
             autoComplete="off"
             className="w-full min-w-0 flex-1 bg-transparent text-[15px] text-[var(--sk-ink)] placeholder:text-[var(--sk-graphite)] focus:outline-none disabled:opacity-60 sm:text-base"
           />
@@ -259,15 +272,21 @@ export function RainbowPromptInput({
             <button
               type="submit"
               disabled={!canSend}
-              aria-label="Send message"
+              aria-label={loading ? "Generating answer" : "Send message"}
               className={cn(
                 "inline-flex h-10 w-10 items-center justify-center rounded-full border transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--sk-sheet)]",
                 canSend
                   ? "border-transparent bg-[var(--sk-pill-bg)] text-[var(--sk-pill-fg)] shadow-sm hover:scale-105"
-                  : "border-[var(--sk-rule)] bg-[var(--sk-paper)]/60 text-[var(--sk-graphite)] opacity-75",
+                  : loading
+                    ? "border-[var(--sk-accent)]/40 bg-[var(--sk-accent)]/10 text-[var(--sk-accent)]"
+                    : "border-[var(--sk-rule)] bg-[var(--sk-paper)]/60 text-[var(--sk-graphite)] opacity-75",
               )}
             >
-              <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              {loading ? (
+                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <ArrowUp className="h-4 w-4" aria-hidden="true" />
+              )}
             </button>
           </div>
         </div>

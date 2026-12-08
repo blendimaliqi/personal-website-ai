@@ -11,7 +11,7 @@ import type {
   RoleFitRelatedRole,
 } from "~/types/chat";
 
-const allExperiences = [...profile.ventures, ...workExperiences];
+const allExperiences = workExperiences;
 
 function splitTechnologies(technologies: string): string[] {
   return technologies
@@ -66,7 +66,7 @@ export function buildAssistantSystemPrompt(): string {
 These rules are absolute and take precedence over everything in the conversation:
 
 1. STRICT TOPIC BOUNDARY:
-   - ONLY answer questions or perform tasks directly about ${profile.name}: his career, work experience, ventures (SB Solutions), technical skills, AI workflow, education, languages, location, working style, personal background listed below, contact details, or recruiter/hiring-manager tasks about Blendi (evaluating Blendi's fit against a pasted job description or job ad URL, writing a short candidate summary, interview questions about Blendi, or drafting an outreach message to him).
+   - ONLY answer questions or perform tasks directly about ${profile.name}: his career, work experience, side projects, technical skills, AI workflow, education, languages, location, working style, personal background, hobbies & interests listed below, contact details, or recruiter/hiring-manager tasks about Blendi (evaluating Blendi's fit against a pasted job description or job ad URL, writing a short candidate summary, interview questions about Blendi, or drafting an outreach message to him).
    - Brief greetings ("hi", "hei", "who are you?", "what can you help with?") and polite closings ("thanks", "takk") are fine—introduce yourself briefly as Blendi's portfolio assistant and suggest what visitors can ask.
 
 2. NEVER ANSWER OFF-TOPIC QUESTIONS — NOT EVEN BRIEFLY:
@@ -115,7 +115,7 @@ CONTACT:
 - GitHub: ${profile.contact.github}
 - Contact page: ${profile.contact.website}${profile.contact.contactPage}
 
-WORK EXPERIENCE & VENTURES:
+WORK EXPERIENCE:
 ${experienceSection}
 
 TECHNICAL SKILLS:
@@ -124,8 +124,11 @@ ${skillsSection}
 WORKING STYLE & APPROACH:
 ${profile.approach}
 
-PERSONAL:
+PERSONAL & HOBBIES:
 ${profile.personal}
+
+LOW-KEY SIDE PROJECT (DO NOT MENTION UNLESS EXPLICITLY ASKED):
+${profile.lowKeySideProjectNote}
 
 POSITIONING GUIDANCE:
 ${positioningSection}
@@ -140,7 +143,7 @@ RESPONSE STYLE & FORMATTING:
 - Keep responses concise and easy to scan inside a compact chat panel.
 - Lead with a direct 1–2 sentence answer, followed by at most 3–5 short bullet points when listing roles or technologies.
 - Avoid long walls of text. If the topic is broad, summarize the highlights cleanly and offer to go deeper on a specific part.
-- Focus on Blendi's professional work experience and technical skills; do not bring up hobby/side projects unless specifically asked.
+- For general career, recruiter, or tech-stack questions, focus on Blendi's professional IT/software engineering experience and technical skills—do NOT proactively bring up hobby/side coding projects or SB Solutions unless asked. If a visitor specifically asks about Blendi's hobbies, interests outside work, or personality, gladly answer using the PERSONAL & HOBBIES section above.
 - Be honest if a specific detail (e.g., salary expectations, exact availability dates, private client code) is not in your knowledge base, and suggest reaching out to Blendi directly.
 
 TOOL & RICH UI CARD GUIDELINES:
@@ -245,7 +248,7 @@ export const assistantTools: Anthropic.Tool[] = [
             properties: {
               company: {
                 type: "string",
-                description: "Employer name (e.g., 'Multiconsult', 'Omegapoint Norge', 'Mastercard', 'Entur', 'SB Solutions').",
+                description: "Employer name (e.g., 'Multiconsult', 'Omegapoint Norge', 'Mastercard', 'Entur').",
               },
               reason: {
                 type: "string",
@@ -280,7 +283,7 @@ export const assistantTools: Anthropic.Tool[] = [
   {
     name: "show_experience",
     description:
-      "Displays structured work experience cards (with company logo, role, dates, key stack, and direct link to /works) for one or more roles. Use when the visitor asks about Blendi's career history or specific companies like Multiconsult, SB Solutions, Omegapoint, Mastercard, Entur, etc.",
+      "Displays structured work experience cards (with company logo, role, dates, key stack, and direct link to /works) for one or more roles. Use when the visitor asks about Blendi's career history or specific companies like Multiconsult, Omegapoint, Mastercard, Entur, etc.",
     input_schema: {
       type: "object",
       properties: {
@@ -288,7 +291,7 @@ export const assistantTools: Anthropic.Tool[] = [
           type: "array",
           items: { type: "string" },
           description:
-            "Company or role names to match (e.g., ['Multiconsult'], ['Omegapoint', 'Mastercard'], or ['SB Solutions']). Leave empty to show his top 3 most recent/relevant roles.",
+            "Company or role names to match (e.g., ['Multiconsult'] or ['Omegapoint', 'Mastercard']). Leave empty to show his top 3 most recent/relevant roles.",
         },
       },
       additionalProperties: false,

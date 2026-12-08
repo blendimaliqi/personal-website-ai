@@ -341,6 +341,16 @@
   opacity: 1;
 }
 
+.sk-prompt-wrap[data-loading="true"] .sk-prompt-glow {
+  opacity: 0.52;
+  animation-duration: 2.2s;
+}
+
+.sk-prompt-wrap[data-loading="true"] .sk-prompt-ring {
+  opacity: 1;
+  animation-duration: 2.2s;
+}
+
 .sk-prompt-inner {
   background-color: var(--sk-sheet);
   border-radius: 29px;
@@ -488,6 +498,89 @@
 
 .sk-stage-enter {
   animation: sk-stage-in 0.26s var(--ease-out) both;
+}
+
+/* Claude / ChatGPT-style sweeping text highlight shimmer while thinking */
+@keyframes sk-text-shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.sk-text-shimmer {
+  display: inline-block;
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--sk-graphite) 62%, transparent) 0%,
+    color-mix(in oklab, var(--sk-graphite) 62%, transparent) 38%,
+    var(--sk-ink) 50%,
+    color-mix(in oklab, var(--sk-graphite) 62%, transparent) 62%,
+    color-mix(in oklab, var(--sk-graphite) 62%, transparent) 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 50%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: sk-text-shimmer 1.9s linear infinite;
+}
+
+.dark .sk-text-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(233, 235, 238, 0.44) 0%,
+    rgba(233, 235, 238, 0.44) 38%,
+    #ffffff 50%,
+    rgba(233, 235, 238, 0.44) 62%,
+    rgba(233, 235, 238, 0.44) 100%
+  );
+}
+
+@keyframes sk-think-spark {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.92) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08) rotate(12deg);
+  }
+}
+
+.sk-think-spark {
+  animation: sk-think-spark 2s ease-in-out infinite;
+}
+
+@keyframes sk-phrase-in {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sk-phrase-enter {
+  animation:
+    sk-text-shimmer 1.9s linear infinite,
+    sk-phrase-in 0.25s var(--ease-out) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sk-text-shimmer,
+  .sk-phrase-enter {
+    background-image: none;
+    color: var(--sk-graphite);
+    -webkit-text-fill-color: var(--sk-graphite);
+    animation: none;
+  }
 }
 
 /* Dashed sketchbook divider (like Sketchd FAQ) */

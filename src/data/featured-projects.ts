@@ -8,11 +8,11 @@ export interface FeaturedProject {
 
 export const featuredProjects: FeaturedProject[] = [
   {
-    title: "SB Solutions",
+    title: "Multiconsult",
     description:
-      "Co-founded a consulting company helping Norwegian businesses with innovation grants and Skattefunn applications.",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-    logoPath: "/sbsolutions.png",
+      "Fullstack developer building React, .NET, Azure, and Azure AI Foundry applications for internal and client-facing engineering platforms.",
+    tags: ["React", ".NET", "TypeScript", "Azure", "Azure AI Foundry"],
+    logoPath: "/multiconsult.png",
     link: "/works",
   },
   {

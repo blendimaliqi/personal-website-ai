@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import type { Message } from "~/lib/chat";
 import { useChatInterface } from "~/hooks/useChatInterface";
 import Chat from "~/components/Chat";
@@ -11,7 +12,7 @@ import {
   HeroChalkDoodles,
   SketchArrow,
 } from "~/components/sketch/SketchDecorations";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { Briefcase, Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 interface HeroSectionProps {
   messages: Message[];
@@ -23,6 +24,8 @@ interface HeroSectionProps {
   onRetry: () => void;
   onClearError: () => void;
   handleSendMessage: (customMessage?: string) => Promise<void>;
+  openJobFitTrigger?: number;
+  onOpenJobFit?: () => void;
   showMobileChat?: boolean;
   setShowMobileChat?: (isVisible: boolean) => void;
 }
@@ -32,6 +35,8 @@ const sampleQuestions = [
   "How did he integrate AI at Multiconsult?",
   "What technologies does he use day to day?",
 ];
+
+const SMOOTH_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export default function HeroSection({
   messages,
@@ -43,6 +48,8 @@ export default function HeroSection({
   onRetry,
   onClearError,
   handleSendMessage,
+  openJobFitTrigger = 0,
+  onOpenJobFit,
   showMobileChat = false,
   setShowMobileChat,
 }: HeroSectionProps) {
@@ -64,27 +71,51 @@ export default function HeroSection({
   });
 
   const [isExpanded, setIsExpanded] = useState(false);
+  const [isResetting, setIsResetting] = useState(false);
+  const [localJobFitTrigger, setLocalJobFitTrigger] = useState(0);
+
+  const effectiveJobFitTrigger = openJobFitTrigger + localJobFitTrigger;
+
+  function triggerJobFit() {
+    if (onOpenJobFit) {
+      onOpenJobFit();
+    } else {
+      setLocalJobFitTrigger((n) => n + 1);
+    }
+  }
 
   const hasConversation = messages.length > 0 || Boolean(error);
+  const showConversation = hasConversation && !isResetting;
 
   function handleResetChat() {
+    if (isResetting || !hasConversation) return;
+    setIsResetting(true);
+  }
+
+  function handleConversationExitComplete() {
+    if (!isResetting) return;
     setIsExpanded(false);
     resetChat();
+    setIsResetting(false);
+    setTimeout(() => {
+      inputRef.current?.focus({ preventScroll: true });
+    }, 0);
   }
 
   return (
-    <section
-      aria-labelledby="hero-heading"
-      className="relative w-full overflow-hidden px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12"
-    >
-      {/* Floating colored chalk engineering doodles around the margins */}
-      <HeroChalkDoodles />
-
-      <div
-        className={`relative z-10 mx-auto flex flex-col items-center text-center transition-[max-width] duration-300 ${
-          isExpanded ? "max-w-[880px]" : "max-w-[760px]"
-        }`}
+    <MotionConfig reducedMotion="user">
+      <section
+        aria-labelledby="hero-heading"
+        className="relative w-full overflow-hidden px-5 pb-16 pt-8 sm:px-8 sm:pb-20 sm:pt-12"
       >
+        {/* Floating colored chalk engineering doodles around the margins */}
+        <HeroChalkDoodles />
+
+        <div
+          className={`relative z-10 mx-auto flex flex-col items-center text-center transition-[max-width] duration-300 [transition-timing-function:var(--ease-out)] ${
+            isExpanded && !isResetting ? "max-w-[880px]" : "max-w-[760px]"
+          }`}
+        >
         {/* Circular hand-drawn window portrait (Sketchd hero window motif) */}
         <div className="relative mb-7">
           <div className="relative h-32 w-32 sm:h-40 sm:w-40">
@@ -152,105 +183,225 @@ export default function HeroSection({
           anything about my work or experience.
         </p>
 
-        {/* Live AI Conversation Box (expands smoothly once user asks a question) */}
-        {hasConversation && (
-          <SketchBox
-            variant={0}
-            className={`mt-7 w-full text-left shadow-xl transition-[max-width] duration-300 ${
-              isExpanded ? "max-w-[840px]" : "max-w-[660px]"
-            }`}
-          >
-            <div className="flex items-center justify-between border-b border-dashed border-[var(--sk-rule)] px-5 py-3">
-              <div className="flex items-center gap-2">
-                <span className="sk-organic-dot bg-[var(--sk-teal)]" />
-                <span className="sk-hand text-[16px] text-[var(--sk-ink)]">
-                  Ask Blendi&apos;s assistant
-                </span>
-              </div>
-              <div className="flex items-center gap-1">
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded((prev) => !prev)}
-                  aria-expanded={isExpanded}
-                  aria-label={isExpanded ? "Collapse chat" : "Expand chat"}
-                  title={isExpanded ? "Collapse chat" : "Expand chat"}
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
-                >
-                  {isExpanded ? (
-                    <Minimize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  ) : (
-                    <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
-                  )}
-                </button>
-                <button
-                  type="button"
-                  onClick={handleResetChat}
-                  aria-label="Clear conversation"
-                  title="Clear conversation"
-                  className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                </button>
-              </div>
-            </div>
-
-            <div
-              className={`px-4 py-4 transition-[height] duration-300 sm:px-5 ${
-                isExpanded
-                  ? "h-[min(68vh,620px)]"
-                  : "h-[310px] sm:h-[340px]"
+        {/* Live AI Conversation Box (expands & collapses smoothly) */}
+        <AnimatePresence
+          initial={false}
+          onExitComplete={handleConversationExitComplete}
+        >
+          {showConversation && (
+            <motion.div
+              key="hero-conversation-box"
+              initial={{ height: 0, opacity: 0, y: 12, scale: 0.975 }}
+              animate={{
+                height: "auto",
+                opacity: 1,
+                y: 0,
+                scale: 1,
+                transition: {
+                  height: { duration: 0.4, ease: SMOOTH_EASE },
+                  opacity: { duration: 0.28, ease: "easeOut", delay: 0.04 },
+                  y: { duration: 0.4, ease: SMOOTH_EASE },
+                  scale: { duration: 0.4, ease: SMOOTH_EASE },
+                },
+              }}
+              exit={{
+                height: 0,
+                opacity: 0,
+                y: -10,
+                scale: 0.975,
+                transition: {
+                  height: { duration: 0.38, ease: SMOOTH_EASE },
+                  opacity: { duration: 0.22, ease: "easeIn" },
+                  y: { duration: 0.34, ease: SMOOTH_EASE },
+                  scale: { duration: 0.34, ease: SMOOTH_EASE },
+                },
+              }}
+              className={`w-full overflow-hidden transition-[max-width] duration-300 [transition-timing-function:var(--ease-out)] ${
+                isExpanded ? "max-w-[872px]" : "max-w-[692px]"
               }`}
             >
-              <Chat messages={messages} embedded loading={loading} />
-            </div>
+              {/* Inner padding prevents shadow-xl & SVG border clipping during height animation */}
+              <div className="px-4 pb-6 pt-7">
+                <SketchBox variant={0} className="w-full text-left shadow-xl">
+                  <div className="flex items-center justify-between border-b border-dashed border-[var(--sk-rule)] px-5 py-3">
+                    <div className="flex items-center gap-2">
+                      <span className="sk-organic-dot bg-[var(--sk-teal)]" />
+                      <span className="sk-hand text-[16px] text-[var(--sk-ink)]">
+                        Ask Blendi&apos;s assistant
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => setIsExpanded((prev) => !prev)}
+                        aria-expanded={isExpanded}
+                        aria-label={isExpanded ? "Collapse chat" : "Expand chat"}
+                        title={isExpanded ? "Collapse chat" : "Expand chat"}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                      >
+                        {isExpanded ? (
+                          <Minimize2
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        ) : (
+                          <Maximize2
+                            className="h-3.5 w-3.5"
+                            aria-hidden="true"
+                          />
+                        )}
+                      </button>
+                      <motion.button
+                        type="button"
+                        onClick={handleResetChat}
+                        whileHover={{ scale: 1.08 }}
+                        whileTap={{ scale: 0.92 }}
+                        aria-label="Clear conversation"
+                        title="Clear conversation"
+                        className="group/reset inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--sk-graphite)] transition-colors hover:bg-[var(--sk-ink)]/10 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                      >
+                        <motion.span
+                          animate={{ rotate: isResetting ? -360 : 0 }}
+                          transition={{ duration: 0.36, ease: SMOOTH_EASE }}
+                          className="inline-flex items-center justify-center"
+                        >
+                          <RotateCcw
+                            className="h-3.5 w-3.5 transition-transform duration-300 [transition-timing-function:var(--ease-out)] group-hover/reset:-rotate-45"
+                            aria-hidden="true"
+                          />
+                        </motion.span>
+                      </motion.button>
+                    </div>
+                  </div>
 
-            {error && (
-              <div
-                role="alert"
-                className="mx-4 mb-4 flex items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-[var(--sk-ink)]"
-              >
-                <span>{error}</span>
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="shrink-0 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-1 font-medium text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40"
-                >
-                  Retry
-                </button>
+                  <div
+                    className={`px-4 py-4 transition-[height] duration-300 [transition-timing-function:var(--ease-out)] sm:px-5 ${
+                      isExpanded
+                        ? "h-[min(68vh,620px)]"
+                        : "h-[310px] sm:h-[340px]"
+                    }`}
+                  >
+                    <Chat messages={messages} embedded loading={loading} />
+                  </div>
+
+                  {error && (
+                    <div
+                      role="alert"
+                      className="mx-4 mb-4 flex items-center justify-between gap-3 rounded-xl border border-destructive/40 bg-destructive/10 px-3.5 py-2.5 text-xs text-[var(--sk-ink)]"
+                    >
+                      <span>{error}</span>
+                      <button
+                        type="button"
+                        onClick={onRetry}
+                        className="shrink-0 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-1 font-medium text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+                </SketchBox>
               </div>
-            )}
-          </SketchBox>
-        )}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Signature Sketchd Rainbow-Aura Prompt Pill */}
-        <div className="mt-7 w-full max-w-[640px]">
+        <div
+          className={`w-full max-w-[640px] transition-[margin] duration-300 [transition-timing-function:var(--ease-out)] ${
+            showConversation ? "mt-1" : "mt-7"
+          }`}
+        >
           <RainbowPromptInput
             id="hero-ai-prompt"
             value={message}
             onChange={handleInputChange}
             onSubmit={handleFormSubmit}
             onQuickPrompt={handleSampleQuestion}
-            loading={loading}
+            openJobFitTrigger={effectiveJobFitTrigger}
+            loading={loading || isResetting}
             inputRef={inputRef}
             placeholder="Ask about my experience, stack, Multiconsult, Mastercard..."
           />
         </div>
 
         {/* Quick starter prompts */}
-        {!hasConversation && (
-          <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
-            {sampleQuestions.map((question) => (
-              <button
-                key={question}
-                type="button"
-                onClick={() => handleSampleQuestion(question)}
-                className="rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)]/75 px-3.5 py-1.5 text-[13px] text-[var(--sk-graphite)] transition-all hover:border-[var(--sk-ink)]/40 hover:bg-[var(--sk-sheet)] hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
-              >
-                {question}
-              </button>
-            ))}
-          </div>
-        )}
+        <AnimatePresence initial={false}>
+          {!hasConversation && (
+            <motion.div
+              key="hero-starter-prompts"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{
+                height: "auto",
+                opacity: 1,
+                transition: {
+                  height: { duration: 0.3, ease: SMOOTH_EASE },
+                  opacity: { duration: 0.25, ease: "easeOut", delay: 0.04 },
+                },
+              }}
+              exit={{
+                height: 0,
+                opacity: 0,
+                transition: {
+                  height: { duration: 0.22, ease: SMOOTH_EASE },
+                  opacity: { duration: 0.16, ease: "easeIn" },
+                },
+              }}
+              className="mx-auto w-full max-w-[640px] overflow-hidden"
+            >
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2 pb-1">
+                <motion.button
+                  type="button"
+                  initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                    scale: 1,
+                    transition: {
+                      duration: 0.28,
+                      ease: SMOOTH_EASE,
+                    },
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -4,
+                    transition: { duration: 0.14 },
+                  }}
+                  onClick={triggerJobFit}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--sk-accent)]/55 bg-[var(--sk-accent)]/10 px-3.5 py-1.5 text-[13px] font-medium text-[var(--sk-accent)] transition-all hover:border-[var(--sk-accent)] hover:bg-[var(--sk-accent)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                >
+                  <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <span>Check job fit</span>
+                </motion.button>
+                {sampleQuestions.map((question, idx) => (
+                  <motion.button
+                    key={question}
+                    type="button"
+                    initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scale: 1,
+                      transition: {
+                        duration: 0.28,
+                        delay: (idx + 1) * 0.045,
+                        ease: SMOOTH_EASE,
+                      },
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -4,
+                      transition: { duration: 0.14 },
+                    }}
+                    onClick={() => handleSampleQuestion(question)}
+                    className="rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)]/75 px-3.5 py-1.5 text-[13px] text-[var(--sk-graphite)] transition-all hover:border-[var(--sk-ink)]/40 hover:bg-[var(--sk-sheet)] hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+                  >
+                    {question}
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Handwritten blue pointer note to the deep-night craft stage below */}
         <a
@@ -265,7 +416,8 @@ export default function HeroSection({
             className="mt-2 h-6 w-8 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5"
           />
         </a>
-      </div>
-    </section>
+        </div>
+      </section>
+    </MotionConfig>
   );
 }

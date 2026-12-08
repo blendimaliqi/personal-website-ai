@@ -118,11 +118,19 @@ export async function processStreamResponse(
     }
   };
 
-  // Empty assistant message placeholder updated incrementally as deltas/cards arrive
-  updateMessages((prev) => [
-    ...prev,
-    { role: "assistant", content: "", cards: [] },
-  ]);
+  // Ensure an empty assistant message placeholder exists (may already be added optimistically on submit)
+  updateMessages((prev) => {
+    const last = prev[prev.length - 1];
+    if (
+      last &&
+      last.role === "assistant" &&
+      last.content === "" &&
+      (!last.cards || last.cards.length === 0)
+    ) {
+      return prev;
+    }
+    return [...prev, { role: "assistant", content: "", cards: [] }];
+  });
 
   const queueEvent = (parsed: ChatStreamEvent | Message) => {
     if ("type" in parsed) {

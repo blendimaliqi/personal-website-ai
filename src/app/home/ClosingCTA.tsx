@@ -2,9 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Check, Copy } from "lucide-react";
+import { ArrowRight, Briefcase, Check, Copy } from "lucide-react";
 
-export default function ClosingCTA() {
+interface ClosingCTAProps {
+  onCheckRoleFit?: () => void;
+}
+
+export default function ClosingCTA({ onCheckRoleFit }: ClosingCTAProps) {
   const [copied, setCopied] = useState(false);
 
   function copyEmail() {
@@ -46,6 +50,17 @@ export default function ClosingCTA() {
           <span>Get in touch</span>
           <ArrowRight className="h-4 w-4" aria-hidden="true" />
         </Link>
+
+        {onCheckRoleFit && (
+          <button
+            type="button"
+            onClick={onCheckRoleFit}
+            className="sk-pill-outline cursor-pointer border-dashed border-[var(--sk-accent)]/55 px-5 py-3.5 text-[14px] text-[var(--sk-accent)] hover:border-[var(--sk-accent)] hover:bg-[var(--sk-accent)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+          >
+            <Briefcase className="h-4 w-4" aria-hidden="true" />
+            <span>Check job fit</span>
+          </button>
+        )}
 
         <button
           type="button"

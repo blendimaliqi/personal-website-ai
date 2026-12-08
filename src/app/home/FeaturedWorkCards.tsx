@@ -23,7 +23,7 @@ export default function FeaturedWorkCards() {
         </h2>
         <p className="mt-3.5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
           From enterprise engineering platforms and AI-assisted field tools to
-          consulting and co-founding a Norwegian tech venture.
+          fintech applications and cross-platform mobile software.
         </p>
       </div>
 
@@ -63,7 +63,7 @@ export default function FeaturedWorkCards() {
           </div>
         </SketchBox>
 
-        {/* Card 2: SB Solutions (Masking tape + gentle tilt + elevated) */}
+        {/* Card 2: Mastercard (Masking tape + gentle tilt + elevated) */}
         <SketchBox
           variant={1}
           tape
@@ -71,44 +71,44 @@ export default function FeaturedWorkCards() {
           className="p-7 shadow-[0_24px_40px_-28px_rgba(0,0,0,0.45)] sm:p-8 md:-translate-y-2"
         >
           <p className="sk-hand text-[17px] text-[var(--sk-accent)]">
-            Side venture
+            Fintech &amp; payments
           </p>
           <h3 className="sk-serif mt-1 text-[30px] leading-tight text-[var(--sk-ink)]">
-            SB Solutions
+            Mastercard
           </h3>
 
           <div className="my-6">
-            <SketchTag primary="Co-founder" secondary="/ fullstack" />
+            <SketchTag primary="2023–2025" secondary="/ 2 yrs" />
           </div>
 
           <p className="text-[14.5px] leading-relaxed text-[var(--sk-graphite)]">
-            Co-founded in Oslo to help Norwegian businesses navigate innovation
-            grants and Skattefunn applications with pragmatic, modern software
-            tools.
+            Embedded Frontend Developer on a banking and payments carveout,
+            modernizing internal and external applications in React and
+            TypeScript alongside legacy enterprise stacks.
           </p>
 
           <div className="mt-auto pt-8">
             <SketchScribbleBar
-              percent={66}
-              label="Next.js · Product · Strategy"
+              percent={84}
+              label="React · TypeScript · Playwright · Java"
             />
             <Link
-              href="/about"
+              href="/works#mastercard"
               className="mt-5 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--sk-ink)] underline decoration-[var(--sk-rule)] underline-offset-4 transition-colors hover:text-[var(--sk-accent)] hover:decoration-[var(--sk-accent)]"
             >
-              <span>More about Blendi</span>
+              <span>Read role notes</span>
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           </div>
         </SketchBox>
 
-        {/* Card 3: Omegapoint & Mastercard (Twinkling stars) */}
+        {/* Card 3: Omegapoint Norge (Twinkling stars) */}
         <SketchBox variant={2} stars className="p-7 sm:p-8">
           <p className="sk-hand text-[17px] text-[var(--sk-accent)]">
-            Consulting &amp; fintech
+            IT consulting
           </p>
           <h3 className="sk-serif mt-1 text-[30px] leading-tight text-[var(--sk-ink)]">
-            Omegapoint &amp; Mastercard
+            Omegapoint Norge
           </h3>
 
           <div className="my-6">
@@ -116,9 +116,9 @@ export default function FeaturedWorkCards() {
           </div>
 
           <p className="text-[14.5px] leading-relaxed text-[var(--sk-graphite)]">
-            IT Consultant &amp; Frontend Advocate at Omegapoint Norge, including
-            2 years embedded as a Frontend Developer at Mastercard plus mobile
-            deliveries.
+            IT Consultant &amp; Frontend Advocate delivering fullstack web,
+            .NET, and cross-platform mobile apps in React Native and Flutter
+            across multiple Norwegian clients.
           </p>
 
           <div className="mt-auto pt-8">
