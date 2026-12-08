@@ -370,7 +370,7 @@ export default function HeroSection({
                   className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-[var(--sk-accent)]/55 bg-[var(--sk-accent)]/10 px-3.5 py-1.5 text-[13px] font-medium text-[var(--sk-accent)] transition-all hover:border-[var(--sk-accent)] hover:bg-[var(--sk-accent)]/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
                 >
                   <Briefcase className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                  <span>Check job fit</span>
+                  <span>Check role fit</span>
                 </motion.button>
                 {sampleQuestions.map((question, idx) => (
                   <motion.button

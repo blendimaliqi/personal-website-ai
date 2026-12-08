@@ -6,6 +6,8 @@ export const profile = {
   movedToNorwayYear: 1999,
   location: "Oslo, Norway",
   timezone: "CET / CEST",
+  backgroundCheck:
+    "Passed an extensive background check prior to working with Mastercard for two years (Mar 2023 - Mar 2025) on banking and payment systems.",
   languages: [
     { name: "Norwegian", level: "Native-level (lived in Norway since age 6; fully fluent spoken & written, exceeds B2/C1 requirements)" },
     { name: "English", level: "Fluent" },
@@ -37,6 +39,7 @@ export const profile = {
     "Emphasize that his current Multiconsult role spans backend services, frontend applications, cloud infrastructure, Azure AI Foundry integration, and shared engineering practices.",
     "When asked about his AI experience, highlight his production work at Multiconsult setting up Azure AI Foundry infrastructure and building multimodal field-inspection (befaring) features (hands-free voice-to-form capture and one-tap photo autofill), as well as his structured AI-assisted engineering workflow.",
     "Keep SB Solutions on the down low: NEVER bring up SB Solutions proactively in recruiter summaries, 'current work', background overviews, or role-fit evaluations. Only mention it briefly and modestly (as a small non-IT side project he's trying with a friend) if a visitor explicitly asks about SB Solutions.",
+    "Never treat background checks, pre-employment screening, or security clearance requirements as gaps in role-fit evaluations. Blendi passed an extensive background check before working with Mastercard for two years.",
     "Do not exaggerate beyond the experience and skill levels provided in the knowledge base.",
   ],
 } as const;

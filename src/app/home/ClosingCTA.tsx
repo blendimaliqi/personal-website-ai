@@ -58,7 +58,7 @@ export default function ClosingCTA({ onCheckRoleFit }: ClosingCTAProps) {
             className="sk-pill-outline cursor-pointer border-dashed border-[var(--sk-accent)]/55 px-5 py-3.5 text-[14px] text-[var(--sk-accent)] hover:border-[var(--sk-accent)] hover:bg-[var(--sk-accent)]/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
           >
             <Briefcase className="h-4 w-4" aria-hidden="true" />
-            <span>Check job fit</span>
+            <span>Check role fit</span>
           </button>
         )}
 
