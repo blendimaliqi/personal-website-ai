@@ -221,7 +221,7 @@ export default function HeroSection({
               }`}
             >
               {/* Inner padding prevents shadow-xl & SVG border clipping during height animation */}
-              <div className="px-4 pb-6 pt-7">
+              <div className="px-4 pb-3.5 pt-7">
                 <SketchBox variant={0} className="w-full text-left shadow-xl">
                   <div className="flex items-center justify-between border-b border-dashed border-[var(--sk-rule)] px-5 py-3">
                     <div className="flex items-center gap-2">
@@ -307,8 +307,12 @@ export default function HeroSection({
 
         {/* Signature Sketchd Rainbow-Aura Prompt Pill */}
         <div
-          className={`w-full max-w-[640px] transition-[margin] duration-300 [transition-timing-function:var(--ease-out)] ${
-            showConversation ? "mt-1" : "mt-7"
+          className={`w-full transition-[max-width,margin,padding] duration-300 [transition-timing-function:var(--ease-out)] ${
+            showConversation
+              ? isExpanded && !isResetting
+                ? "mt-0 max-w-[872px] px-4"
+                : "mt-0 max-w-[692px] px-4"
+              : "mt-7 max-w-[640px]"
           }`}
         >
           <RainbowPromptInput
@@ -319,6 +323,7 @@ export default function HeroSection({
             onQuickPrompt={handleSampleQuestion}
             openJobFitTrigger={effectiveJobFitTrigger}
             loading={loading || isResetting}
+            subtle={showConversation}
             inputRef={inputRef}
             placeholder="Ask about my experience, stack, Multiconsult, Mastercard..."
           />

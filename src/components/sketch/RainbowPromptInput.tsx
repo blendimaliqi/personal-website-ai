@@ -40,6 +40,7 @@ interface RainbowPromptInputProps {
   onQuickPrompt?: (prompt: string) => void;
   openJobFitTrigger?: number;
   loading?: boolean;
+  subtle?: boolean;
   placeholder?: string;
   inputRef?: React.RefObject<HTMLInputElement>;
   className?: string;
@@ -53,6 +54,7 @@ export function RainbowPromptInput({
   onQuickPrompt,
   openJobFitTrigger = 0,
   loading = false,
+  subtle = false,
   placeholder = "Ask anything about my work, stack, or experience...",
   inputRef,
   className,
@@ -224,6 +226,7 @@ export function RainbowPromptInput({
       <form
         onSubmit={onSubmit}
         data-loading={loading ? "true" : undefined}
+        data-subtle={subtle ? "true" : undefined}
         className="sk-prompt-wrap w-full"
       >
         <div aria-hidden="true" className="sk-prompt-glow" />

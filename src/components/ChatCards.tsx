@@ -40,7 +40,7 @@ function ContactCard({ card }: { card: ContactCardData }) {
   }
 
   return (
-    <div className="rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] p-3.5 text-left shadow-sm">
+    <div className="rounded-xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 p-3.5 text-left">
       <div className="flex items-center justify-between gap-2">
         <span className="sk-hand text-[15px] text-[var(--sk-accent)]">
           direct contact
@@ -78,7 +78,7 @@ function ContactCard({ card }: { card: ContactCardData }) {
           href={card.linkedin}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-paper)]/70 px-3 py-1.5 text-xs font-medium text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-1.5 text-xs font-medium text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40"
         >
           <Linkedin
             className="h-3.5 w-3.5 text-[var(--sk-blue)]"
@@ -90,7 +90,7 @@ function ContactCard({ card }: { card: ContactCardData }) {
 
         <a
           href={`mailto:${card.email}`}
-          className="inline-flex items-center gap-1 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-paper)]/70 px-2.5 py-1.5 text-xs text-[var(--sk-graphite)] transition-colors hover:text-[var(--sk-ink)]"
+          className="inline-flex items-center gap-1 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-2.5 py-1.5 text-xs text-[var(--sk-graphite)] transition-colors hover:text-[var(--sk-ink)]"
         >
           <Mail className="h-3 w-3" aria-hidden="true" />
           <span>Mail app</span>
@@ -123,7 +123,7 @@ function ExperienceCard({ card }: { card: ExperienceCardData }) {
     <div className="space-y-2 text-left">
       {card.items.map((item) => {
         const inner = (
-          <div className="group flex items-start gap-3 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] p-3 shadow-sm transition-colors hover:border-[var(--sk-ink)]/35">
+          <div className="group flex items-start gap-3 rounded-xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 p-3 transition-colors hover:border-[var(--sk-ink)]/35">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[var(--sk-rule)] bg-[#FAF9F6] p-1">
               <Image
                 src={item.logo}
@@ -153,7 +153,7 @@ function ExperienceCard({ card }: { card: ExperienceCardData }) {
                   {item.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[var(--sk-rule)] bg-[var(--sk-paper)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--sk-graphite)]"
+                      className="rounded-md border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--sk-graphite)]"
                     >
                       {tech}
                     </span>
@@ -202,7 +202,7 @@ function ProjectsCard({ card }: { card: ProjectsCardData }) {
       {card.items.map((project) => (
         <div
           key={project.title}
-          className="rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] p-3 shadow-sm"
+          className="rounded-xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 p-3"
         >
           <div className="flex items-start gap-3">
             <div className="relative h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-[var(--sk-rule)] bg-[#FAF9F6]">
@@ -233,7 +233,7 @@ function ProjectsCard({ card }: { card: ProjectsCardData }) {
                   {project.technologies.map((tech) => (
                     <span
                       key={tech}
-                      className="rounded-md border border-[var(--sk-rule)] bg-[var(--sk-paper)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--sk-graphite)]"
+                      className="rounded-md border border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--sk-graphite)]"
                     >
                       {tech}
                     </span>
@@ -294,7 +294,7 @@ function ProjectsCard({ card }: { card: ProjectsCardData }) {
 
 function SkillsCard({ card }: { card: SkillsCardData }) {
   return (
-    <div className="rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] p-3.5 text-left shadow-sm">
+    <div className="rounded-xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 p-3.5 text-left">
       <div className="space-y-3">
         {card.groups.map((group) => (
           <div key={group.name}>
@@ -315,8 +315,8 @@ function SkillsCard({ card }: { card: SkillsCardData }) {
                   key={skill.name}
                   className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] ${
                     skill.level === "Expert"
-                      ? "border-[var(--sk-ink)]/25 bg-[var(--sk-paper)] font-medium text-[var(--sk-ink)]"
-                      : "border-[var(--sk-rule)] bg-[var(--sk-paper)]/60 text-[var(--sk-graphite)]"
+                      ? "border-[var(--sk-ink)]/25 bg-[var(--sk-sheet)] font-medium text-[var(--sk-ink)]"
+                      : "border-[var(--sk-rule)] bg-[var(--sk-sheet)]/60 text-[var(--sk-graphite)]"
                   }`}
                 >
                   <span>{skill.name}</span>
@@ -354,15 +354,17 @@ function RoleFitPointRow({
   expanded: boolean;
   onToggle: () => void;
 }) {
-  const hasDetail = point.detail && point.detail !== point.brief;
+  const hasDetail = Boolean(point.detail && point.detail !== point.brief);
 
   return (
-    <div className="rounded-lg border border-[var(--sk-rule)]/70 bg-[var(--sk-paper)]/55 transition-colors hover:border-[var(--sk-ink)]/25">
+    <div className="transition-colors hover:bg-[var(--sk-ink)]/[0.03]">
       <button
         type="button"
-        onClick={onToggle}
-        aria-expanded={expanded}
-        className="flex w-full items-start gap-2 px-2.5 py-2 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+        onClick={hasDetail ? onToggle : undefined}
+        aria-expanded={hasDetail ? expanded : undefined}
+        className={`flex w-full items-start gap-2.5 px-3 py-2.5 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--sk-accent)] ${
+          hasDetail ? "cursor-pointer" : "cursor-default"
+        }`}
       >
         {variant === "match" ? (
           <CheckCircle2
@@ -392,7 +394,7 @@ function RoleFitPointRow({
       </button>
 
       {expanded && hasDetail && (
-        <div className="border-t border-dashed border-[var(--sk-rule)] px-3 py-2 pl-8 text-xs leading-relaxed text-[var(--sk-graphite)]">
+        <div className="border-t border-dashed border-[var(--sk-rule)]/70 bg-[var(--sk-paper)]/55 px-3 py-2 pl-9 text-xs leading-relaxed text-[var(--sk-graphite)]">
           {point.detail}
         </div>
       )}
@@ -437,47 +439,48 @@ function RoleFitCard({ card }: { card: RoleFitCardData }) {
   const metaParts = [card.company, card.location].filter(Boolean);
 
   return (
-    <div className="rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] p-3.5 text-left shadow-sm">
+    <div className="rounded-xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 p-4 text-left">
       {/* Header */}
-      <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+      <div>
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             <span
-              className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold leading-none ${badgeStyles}`}
+              className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-semibold leading-none ${badgeStyles}`}
             >
               {card.fitLabel}
             </span>
-            <span className="font-mono text-[10.5px] text-[var(--sk-graphite)]">
+            <span className="font-mono text-[10.5px] tabular-nums text-[var(--sk-graphite)]">
               {card.matches.length} matches
               {card.gaps.length > 0 ? ` · ${card.gaps.length} notes` : ""}
             </span>
           </div>
-          <p className="mt-1.5 text-sm font-semibold leading-snug text-[var(--sk-ink)]">
-            {card.role}
-          </p>
-          {metaParts.length > 0 && (
-            <p className="mt-0.5 text-xs text-[var(--sk-graphite)]">
-              {metaParts.join(" · ")}
-            </p>
-          )}
+
+          <button
+            type="button"
+            onClick={toggleAll}
+            className="shrink-0 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)]/70 px-2.5 py-1 text-[11px] font-medium text-[var(--sk-graphite)] transition-colors hover:border-[var(--sk-ink)]/35 hover:text-[var(--sk-ink)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+          >
+            {allExpanded ? "Collapse all" : "Expand all"}
+          </button>
         </div>
 
-        <button
-          type="button"
-          onClick={toggleAll}
-          className="shrink-0 rounded-full border border-[var(--sk-rule)] px-2.5 py-1 text-[11px] text-[var(--sk-graphite)] transition-colors hover:border-[var(--sk-ink)]/35 hover:text-[var(--sk-ink)]"
-        >
-          {allExpanded ? "Collapse all" : "Expand all"}
-        </button>
+        <p className="mt-2 text-sm font-semibold leading-snug text-[var(--sk-ink)]">
+          {card.role}
+        </p>
+        {metaParts.length > 0 && (
+          <p className="mt-0.5 text-xs text-[var(--sk-graphite)]">
+            {metaParts.join(" · ")}
+          </p>
+        )}
       </div>
 
       {/* Matches */}
       {card.matches.length > 0 && (
-        <div className="mt-3">
+        <div className="mt-3.5">
           <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--sk-graphite)]">
-            Key matches · click any row for details
+            Key matches
           </p>
-          <div className="space-y-1.5">
+          <div className="divide-y divide-[var(--sk-rule)]/60 overflow-hidden rounded-lg border border-[var(--sk-rule)]/75 bg-[var(--sk-sheet)]/60">
             {card.matches.map((point, idx) => {
               const key = `m-${idx}`;
               return (
@@ -496,11 +499,11 @@ function RoleFitCard({ card }: { card: RoleFitCardData }) {
 
       {/* Gaps & Considerations */}
       {card.gaps.length > 0 && (
-        <div className="mt-3">
+        <div className="mt-3.5">
           <p className="mb-1.5 font-mono text-[10px] uppercase tracking-wider text-[var(--sk-graphite)]">
             Gaps &amp; considerations
           </p>
-          <div className="space-y-1.5">
+          <div className="divide-y divide-[var(--sk-rule)]/60 overflow-hidden rounded-lg border border-[var(--sk-rule)]/75 bg-[var(--sk-sheet)]/60">
             {card.gaps.map((point, idx) => {
               const key = `g-${idx}`;
               return (
@@ -519,12 +522,12 @@ function RoleFitCard({ card }: { card: RoleFitCardData }) {
 
       {/* Collapsible Relevant Roles footer */}
       {card.relevantRoles.length > 0 && (
-        <div className="mt-3 border-t border-dashed border-[var(--sk-rule)] pt-2">
+        <div className="mt-3.5 border-t border-dashed border-[var(--sk-rule)] pt-2.5">
           <button
             type="button"
             onClick={() => setRolesOpen((prev) => !prev)}
             aria-expanded={rolesOpen}
-            className="flex w-full items-center justify-between text-xs font-medium text-[var(--sk-ink)] hover:text-[var(--sk-accent)]"
+            className="flex w-full items-center justify-between text-xs font-medium text-[var(--sk-ink)] transition-colors hover:text-[var(--sk-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
           >
             <span>Relevant roles ({card.relevantRoles.length})</span>
             <ChevronDown
@@ -536,10 +539,10 @@ function RoleFitCard({ card }: { card: RoleFitCardData }) {
           </button>
 
           {rolesOpen && (
-            <div className="mt-2 space-y-1.5">
+            <div className="mt-2 divide-y divide-[var(--sk-rule)]/60 overflow-hidden rounded-lg border border-[var(--sk-rule)]/75 bg-[var(--sk-sheet)]/60">
               {card.relevantRoles.map((role) => {
                 const row = (
-                  <div className="group flex items-center justify-between gap-2 rounded-lg border border-[var(--sk-rule)]/70 bg-[var(--sk-paper)]/55 px-2.5 py-1.5 text-xs transition-colors hover:border-[var(--sk-ink)]/30">
+                  <div className="group flex items-center justify-between gap-2 px-3 py-2 text-xs transition-colors hover:bg-[var(--sk-ink)]/[0.03]">
                     <div className="min-w-0">
                       <span className="font-medium text-[var(--sk-ink)] group-hover:text-[var(--sk-accent)]">
                         {role.title}

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { ArrowDown, Loader2 } from "lucide-react";
+import { ArrowDown, ArrowUpRight, Briefcase, Loader2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import type { Message } from "~/lib/chat";
@@ -15,6 +15,38 @@ interface ChatProps {
 }
 
 const NEAR_BOTTOM_THRESHOLD_PX = 72;
+
+const ROLE_FIT_PROMPT_PREFIX =
+  "Evaluate Blendi's fit for this role (highlight strong matches, relevant roles, and any honest gaps):";
+
+interface ParsedRoleFitPrompt {
+  url?: string;
+  urlLabel?: string;
+  excerpt?: string;
+}
+
+function parseRoleFitPrompt(content: string): ParsedRoleFitPrompt | null {
+  if (!content.startsWith(ROLE_FIT_PROMPT_PREFIX)) return null;
+  const payload = content.slice(ROLE_FIT_PROMPT_PREFIX.length).trim();
+  if (!payload) return null;
+
+  if (/^https?:\/\/\S+$/i.test(payload)) {
+    try {
+      const parsed = new URL(payload);
+      const host = parsed.hostname.replace(/^www\./, "");
+      const path = parsed.pathname === "/" ? "" : parsed.pathname;
+      const label = `${host}${path}`.slice(0, 56);
+      return {
+        url: payload,
+        urlLabel: label.length < `${host}${path}`.length ? `${label}…` : label,
+      };
+    } catch {
+      return { url: payload, urlLabel: payload };
+    }
+  }
+
+  return { excerpt: payload };
+}
 
 const MARKDOWN_COMPONENTS: Components = {
   a: ({ href, children }) => (
@@ -42,34 +74,70 @@ const ChatBubble = React.memo(function ChatBubble({
 }: ChatBubbleProps) {
   const isUser = msg.role === "user";
   const hasCards = Boolean(msg.cards && msg.cards.length > 0);
+  const roleFitPrompt = isUser ? parseRoleFitPrompt(msg.content) : null;
+
+  if (isUser) {
+    return (
+      <div className="flex justify-end">
+        <div className="max-w-[85%] rounded-2xl rounded-br-md border border-[var(--sk-accent)]/25 bg-[var(--sk-accent)]/10 px-3.5 py-2.5 text-sm text-[var(--sk-ink)]">
+          <p className="sk-hand mb-1 text-[13px] leading-none text-[var(--sk-accent)]">
+            you
+          </p>
+
+          {roleFitPrompt ? (
+            <div className="space-y-1">
+              <div className="flex items-center gap-1.5 text-xs font-medium text-[var(--sk-ink)]">
+                <Briefcase
+                  className="h-3.5 w-3.5 shrink-0 text-[var(--sk-accent)]"
+                  aria-hidden="true"
+                />
+                <span>Role fit check</span>
+              </div>
+              {roleFitPrompt.url ? (
+                <a
+                  href={roleFitPrompt.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex max-w-full items-center gap-1 break-all font-mono text-xs text-[var(--sk-graphite)] underline decoration-dashed underline-offset-4 transition-colors hover:text-[var(--sk-ink)]"
+                >
+                  <span className="truncate">{roleFitPrompt.urlLabel}</span>
+                  <ArrowUpRight
+                    className="h-3 w-3 shrink-0 opacity-75"
+                    aria-hidden="true"
+                  />
+                </a>
+              ) : (
+                <p className="line-clamp-2 text-xs leading-relaxed text-[var(--sk-graphite)]">
+                  {roleFitPrompt.excerpt}
+                </p>
+              )}
+            </div>
+          ) : (
+            msg.content && (
+              <ReactMarkdown
+                components={MARKDOWN_COMPONENTS}
+                className="prose prose-sm prose-slate max-w-none leading-relaxed text-[var(--sk-ink)] dark:prose-invert"
+              >
+                {msg.content}
+              </ReactMarkdown>
+            )
+          )}
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className={`flex ${isUser ? "justify-end" : "justify-start"}`}>
-      <div
-        className={`${
-          hasCards ? "w-full max-w-[94%]" : "max-w-[88%]"
-        } rounded-2xl px-4 py-3 text-sm ${
-          isUser
-            ? "bg-[var(--sk-pill-bg)] text-[var(--sk-pill-fg)]"
-            : "border border-[var(--sk-rule)] bg-[var(--sk-paper)]/80 text-[var(--sk-ink)]"
-        }`}
-      >
-        <p
-          className={`sk-hand mb-1 text-[13px] leading-none ${
-            isUser ? "text-[var(--sk-pill-fg)]/70" : "text-[var(--sk-accent)]"
-          }`}
-        >
-          {isUser ? "you" : "blendi's assistant"}
+    <div className="flex justify-start">
+      <div className="w-full px-0.5 text-sm text-[var(--sk-ink)]">
+        <p className="sk-hand mb-1.5 text-[13.5px] leading-none text-[var(--sk-accent)]">
+          blendi&apos;s assistant
         </p>
 
         {msg.content && (
           <ReactMarkdown
             components={MARKDOWN_COMPONENTS}
-            className={`prose prose-sm max-w-none leading-relaxed ${
-              isUser
-                ? "prose-invert text-[var(--sk-pill-fg)] dark:prose-slate dark:text-[var(--sk-pill-fg)]"
-                : "prose-slate dark:prose-invert"
-            }`}
+            className="prose prose-sm prose-slate max-w-none leading-relaxed dark:prose-invert"
           >
             {msg.content}
           </ReactMarkdown>
@@ -83,7 +151,7 @@ const ChatBubble = React.memo(function ChatBubble({
             aria-live="polite"
             className={`${
               msg.content || hasCards ? "mt-2.5" : "mt-1"
-            } inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-sheet)] px-3 py-2 text-xs`}
+            } inline-flex items-center gap-2 rounded-xl border border-dashed border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 px-3 py-2 text-xs`}
           >
             <Loader2
               className="h-3.5 w-3.5 shrink-0 animate-spin text-[var(--sk-accent)]"
@@ -105,8 +173,29 @@ const ChatBubble = React.memo(function ChatBubble({
 
 function Chat({ messages, embedded = false, loading = false }: ChatProps) {
   const chatContainerRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const isNearBottomRef = useRef(true);
   const [showScrollButton, setShowScrollButton] = useState(false);
+
+  // Keep scroll-fade / "More below" button accurate when cards expand or panel resizes
+  useEffect(() => {
+    const container = chatContainerRef.current;
+    const content = contentRef.current;
+    if (!container || !content || typeof ResizeObserver === "undefined") return;
+
+    const updateScrollIndicator = () => {
+      const distanceFromBottom =
+        container.scrollHeight - container.scrollTop - container.clientHeight;
+      const nearBottom = distanceFromBottom <= NEAR_BOTTOM_THRESHOLD_PX;
+      isNearBottomRef.current = nearBottom;
+      setShowScrollButton(!nearBottom && messages.length > 0);
+    };
+
+    const observer = new ResizeObserver(updateScrollIndicator);
+    observer.observe(container);
+    observer.observe(content);
+    return () => observer.disconnect();
+  }, [messages.length]);
 
   // Always snap to bottom when a new message turn is added
   useEffect(() => {
@@ -164,44 +253,55 @@ function Chat({ messages, embedded = false, loading = false }: ChatProps) {
       <div
         ref={chatContainerRef}
         aria-live="polite"
-        className="flex h-full flex-col gap-4 overflow-y-auto overscroll-contain pr-1"
+        className="sk-chat-scroll h-full overflow-y-auto overscroll-contain pb-2 pr-1.5"
         onScroll={handleScroll}
       >
-        {messages.map((msg, index) => {
-          const isUser = msg.role === "user";
-          const hasCards = Boolean(msg.cards && msg.cards.length > 0);
-          const isLast = index === messages.length - 1;
-          const activeStatus = !isUser && isLast && loading ? (msg.status ?? null) : null;
-          const showTyping =
-            !isUser && !msg.content && (!hasCards || (isLast && loading));
+        <div ref={contentRef} className="flex flex-col gap-5">
+          {messages.map((msg, index) => {
+            const isUser = msg.role === "user";
+            const hasCards = Boolean(msg.cards && msg.cards.length > 0);
+            const isLast = index === messages.length - 1;
+            const activeStatus = !isUser && isLast && loading ? (msg.status ?? null) : null;
+            const showTyping =
+              !isUser && !msg.content && (!hasCards || (isLast && loading));
 
-          return (
+            return (
+              <ChatBubble
+                key={`${msg.role}-${index}`}
+                msg={msg}
+                showTyping={showTyping}
+                activeStatus={activeStatus}
+              />
+            );
+          })}
+
+          {loading && lastMessage?.role === "user" && (
             <ChatBubble
-              key={`${msg.role}-${index}`}
-              msg={msg}
-              showTyping={showTyping}
-              activeStatus={activeStatus}
+              msg={{ role: "assistant", content: "", cards: [] }}
+              showTyping
+              activeStatus={null}
             />
-          );
-        })}
-
-        {loading && lastMessage?.role === "user" && (
-          <ChatBubble
-            msg={{ role: "assistant", content: "", cards: [] }}
-            showTyping
-            activeStatus={null}
-          />
-        )}
+          )}
+        </div>
       </div>
+
+      {/* Soft bottom fade signaling additional content below the fold */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 h-11 bg-gradient-to-t from-[var(--sk-sheet)] via-[var(--sk-sheet)]/80 to-transparent transition-opacity duration-200 ${
+          showScrollButton ? "opacity-100" : "opacity-0"
+        }`}
+      />
 
       {showScrollButton && (
         <button
           type="button"
           onClick={scrollToBottom}
-          className="absolute bottom-2 right-2 inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)] text-[var(--sk-ink)] shadow-sm transition-colors hover:border-[var(--sk-ink)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
+          className="absolute bottom-1.5 left-1/2 inline-flex -translate-x-1/2 items-center gap-1 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-sheet)]/95 px-3 py-1 text-[11px] font-medium text-[var(--sk-ink)] shadow-md backdrop-blur-sm transition-colors hover:border-[var(--sk-ink)]/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)]"
           aria-label="Scroll to latest message"
         >
-          <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          <ArrowDown className="h-3 w-3 text-[var(--sk-accent)]" aria-hidden="true" />
+          <span>More below</span>
         </button>
       )}
     </div>
