@@ -21,12 +21,33 @@ export async function sendChatMessage(
   });
 }
 
+export class ChatApiError extends Error {
+  status: number;
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "ChatApiError";
+    this.status = status;
+  }
+}
+
 export async function processStreamResponse(
   response: Response,
   updateMessages: (updater: (prev: Message[]) => Message[]) => void,
 ): Promise<void> {
   if (!response.ok || !response.body) {
-    throw new Error("Server error: " + response.statusText);
+    let serverErrorMessage: string | null = null;
+    try {
+      const data = (await response.json()) as { error?: unknown };
+      if (typeof data?.error === "string" && data.error.trim()) {
+        serverErrorMessage = data.error.trim();
+      }
+    } catch {
+      // Ignore JSON parse errors on non-JSON error bodies
+    }
+    throw new ChatApiError(
+      serverErrorMessage ?? "Server error: " + response.statusText,
+      response.status,
+    );
   }
 
   const reader = response.body.getReader();

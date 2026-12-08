@@ -5,6 +5,17 @@ import {
   buildAssistantSystemPrompt,
   executeAssistantTool,
 } from "~/lib/assistant-context";
+import {
+  MAX_HISTORY_ITEM_CHARS,
+  MAX_HISTORY_MESSAGES,
+  MAX_MESSAGE_CHARS,
+  MAX_TOTAL_HISTORY_CHARS,
+  checkRateLimit,
+  evaluateMessageScope,
+  getClientIp,
+  getLocalizedRefusal,
+  sanitizeText,
+} from "~/lib/chat-guard";
 import type { ChatStreamEvent } from "~/types/chat";
 
 const anthropic = new Anthropic({
@@ -12,7 +23,6 @@ const anthropic = new Anthropic({
 });
 
 const MODEL_ID = "claude-haiku-5-5";
-const MAX_HISTORY_MESSAGES = 16;
 const MAX_TOOL_ROUNDS = 2;
 
 const TOOL_STATUS_LABELS: Record<string, string> = {
@@ -28,30 +38,47 @@ interface IncomingMessage {
   content?: unknown;
 }
 
+function wrapVisitorMessage(text: string): string {
+  // Neutralize any closing delimiter inside untrusted visitor input
+  const safeText = text.replace(/<\/?visitor_message>/gi, "");
+  return `<visitor_message>\n${safeText}\n</visitor_message>`;
+}
+
 function buildConversationMessages(
   history: unknown,
   currentMessage: string,
-): Anthropic.MessageParam[] {
-  const normalized: Anthropic.MessageParam[] = [];
+): {
+  messages: Anthropic.MessageParam[];
+  previousUserMessage?: string;
+} {
+  const normalized: Array<{ role: "user" | "assistant"; content: string }> = [];
 
   if (Array.isArray(history)) {
     const recentHistory = (history as IncomingMessage[]).slice(
       -MAX_HISTORY_MESSAGES,
     );
+    let totalChars = 0;
+
     for (const msg of recentHistory) {
       if (
         (msg?.role === "user" || msg?.role === "assistant") &&
-        typeof msg.content === "string" &&
-        msg.content.trim() !== ""
+        typeof msg.content === "string"
       ) {
+        const cleaned = sanitizeText(msg.content).slice(
+          0,
+          MAX_HISTORY_ITEM_CHARS,
+        );
+        if (!cleaned) continue;
+        if (totalChars + cleaned.length > MAX_TOTAL_HISTORY_CHARS) break;
+        totalChars += cleaned.length;
+
         const role = msg.role;
-        const content = msg.content.trim();
         const prev = normalized[normalized.length - 1];
 
-        if (prev && prev.role === role && typeof prev.content === "string") {
-          prev.content = `${prev.content}\n\n${content}`;
+        if (prev && prev.role === role) {
+          prev.content = `${prev.content}\n\n${cleaned}`;
         } else {
-          normalized.push({ role, content });
+          normalized.push({ role, content: cleaned });
         }
       }
     }
@@ -62,23 +89,38 @@ function buildConversationMessages(
     normalized.shift();
   }
 
-  const trimmedMessage = currentMessage.trim();
+  const trimmedMessage = sanitizeText(currentMessage);
+
+  // Capture the most recent prior user turn (excluding a duplicate of currentMessage)
+  // so the scope classifier can recognize legitimate short follow-ups without ever
+  // trusting client-supplied assistant turns.
+  let previousUserMessage: string | undefined;
+  for (let i = normalized.length - 1; i >= 0; i--) {
+    const item = normalized[i];
+    if (item?.role === "user" && item.content !== trimmedMessage) {
+      previousUserMessage = item.content;
+      break;
+    }
+  }
+
   const lastMsg = normalized[normalized.length - 1];
   if (
     !(lastMsg && lastMsg.role === "user" && lastMsg.content === trimmedMessage)
   ) {
-    if (
-      lastMsg &&
-      lastMsg.role === "user" &&
-      typeof lastMsg.content === "string"
-    ) {
+    if (lastMsg && lastMsg.role === "user") {
       lastMsg.content = `${lastMsg.content}\n\n${trimmedMessage}`;
     } else {
       normalized.push({ role: "user", content: trimmedMessage });
     }
   }
 
-  return normalized;
+  const apiMessages: Anthropic.MessageParam[] = normalized.map((item) => ({
+    role: item.role,
+    content:
+      item.role === "user" ? wrapVisitorMessage(item.content) : item.content,
+  }));
+
+  return { messages: apiMessages, previousUserMessage };
 }
 
 function encodeSseEvent(
@@ -88,23 +130,99 @@ function encodeSseEvent(
   return encoder.encode(`data: ${JSON.stringify(event)}\n\n`);
 }
 
+function createSingleTextSseResponse(text: string): Response {
+  const encoder = new TextEncoder();
+  const stream = new ReadableStream({
+    start(controller) {
+      controller.enqueue(encodeSseEvent(encoder, { type: "delta", text }));
+      controller.enqueue(encodeSseEvent(encoder, { type: "done" }));
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: {
+      "Content-Type": "text/event-stream",
+      "Cache-Control": "no-cache",
+      Connection: "keep-alive",
+    },
+  });
+}
+
 export async function POST(req: NextRequest) {
   try {
-    const body = (await req.json()) as {
-      message?: unknown;
-      messages?: unknown;
-    };
+    const clientIp = getClientIp(req.headers);
+    const rateLimit = checkRateLimit(clientIp);
+    if (!rateLimit.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            "You're sending messages a bit too quickly. Please wait a moment and try again.",
+        },
+        {
+          status: 429,
+          headers: rateLimit.retryAfterSeconds
+            ? { "Retry-After": String(rateLimit.retryAfterSeconds) }
+            : undefined,
+        },
+      );
+    }
+
+    let body: { message?: unknown; messages?: unknown };
+    try {
+      body = (await req.json()) as { message?: unknown; messages?: unknown };
+    } catch {
+      return NextResponse.json(
+        { error: "Invalid request payload." },
+        { status: 400 },
+      );
+    }
+
     const { message, messages = [] } = body;
 
-    if (!message || typeof message !== "string" || message.trim() === "") {
+    if (!message || typeof message !== "string") {
       return NextResponse.json(
         { error: "Invalid input: message must be a non-empty string." },
         { status: 400 },
       );
     }
 
+    const sanitizedMessage = sanitizeText(message);
+    if (!sanitizedMessage) {
+      return NextResponse.json(
+        { error: "Invalid input: message must be a non-empty string." },
+        { status: 400 },
+      );
+    }
+
+    if (sanitizedMessage.length > MAX_MESSAGE_CHARS) {
+      return NextResponse.json(
+        {
+          error: `Message is too long (maximum ${MAX_MESSAGE_CHARS.toLocaleString()} characters).`,
+        },
+        { status: 400 },
+      );
+    }
+
+    const { messages: workingMessages, previousUserMessage } =
+      buildConversationMessages(messages, sanitizedMessage);
+
+    // Fast pre-flight scope & prompt-injection gate before invoking the main
+    // assistant or any tools.
+    const scopeCheck = await evaluateMessageScope(
+      anthropic,
+      MODEL_ID,
+      sanitizedMessage,
+      previousUserMessage,
+    );
+
+    if (!scopeCheck.allowed) {
+      return createSingleTextSseResponse(
+        scopeCheck.refusal ?? getLocalizedRefusal("en"),
+      );
+    }
+
     const systemPrompt = buildAssistantSystemPrompt();
-    const workingMessages = buildConversationMessages(messages, message);
 
     const stream = new ReadableStream({
       async start(controller) {

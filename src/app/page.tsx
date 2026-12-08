@@ -6,7 +6,12 @@ import CraftShowcase from "./home/CraftShowcase";
 import FeaturedWorkCards from "./home/FeaturedWorkCards";
 import SkillsSection from "./home/SkillsSection";
 import ClosingCTA from "./home/ClosingCTA";
-import { Message, sendChatMessage, processStreamResponse } from "~/lib/chat";
+import {
+  ChatApiError,
+  Message,
+  sendChatMessage,
+  processStreamResponse,
+} from "~/lib/chat";
 
 export default function HomePage() {
   const [messages, setMessages] = useState<Message[]>([]);
@@ -53,7 +58,10 @@ export default function HomePage() {
         });
         setLastFailedMessage(messageToSend);
         setError(
-          "Could not reach the assistant right now. Try again, or email blendi.maliqi93@gmail.com directly.",
+          err instanceof ChatApiError &&
+            (err.status === 400 || err.status === 429)
+            ? err.message
+            : "Could not reach the assistant right now. Try again, or email blendi.maliqi93@gmail.com directly.",
         );
       } finally {
         setLoading(false);
