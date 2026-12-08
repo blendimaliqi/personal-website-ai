@@ -47,8 +47,8 @@ export default function ContactPageClient() {
           <SketchUnderline color="var(--sk-marker)" />
         </div>
         <p className="mt-5 text-base leading-relaxed text-[var(--sk-graphite)] sm:text-[17px]">
-          Based in Oslo, Norway. Always happy to talk software architecture,
-          frontend craft, Azure AI workflows, or interesting collaborations.
+          Based in Oslo, Norway. Always happy to chat about interesting projects
+          over a coffee.
         </p>
       </div>
 

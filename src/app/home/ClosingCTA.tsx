@@ -38,8 +38,8 @@ export default function ClosingCTA({ onCheckRoleFit }: ClosingCTAProps) {
       </h2>
 
       <p className="mt-4 max-w-[32em] text-base leading-relaxed text-[var(--sk-graphite)]">
-        Based in Oslo, Norway. Always happy to chat about fullstack
-        architecture, frontend craft, AI workflows, or interesting projects.
+        Based in Oslo, Norway. Always happy to chat about interesting projects
+        over a coffee.
       </p>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
