@@ -27,7 +27,7 @@ const PILLARS: Pillar[] = [
     tabLabel: "Frontend",
     eyebrow: "FRONTEND LAB · INTERFACES",
     question: "How do complex workflows stay calm and fast?",
-    color: "#36c9b6",
+    color: "var(--sk-teal)",
     marginNote: "design systems + typed state",
     highlights: [
       "Frontend Advocate at ITverket across web & design systems",
@@ -41,7 +41,7 @@ const PILLARS: Pillar[] = [
     tabLabel: "Backend & Cloud",
     eyebrow: "BACKEND LAB · .NET & AZURE",
     question: "How do APIs and infrastructure scale cleanly?",
-    color: "#6fa2ff",
+    color: "var(--sk-blue)",
     marginNote: "clean contracts + IaC",
     highlights: [
       "Standardizing internal & client-facing .NET APIs (with versioning & Managed Identity auth) at Multiconsult",
@@ -55,7 +55,7 @@ const PILLARS: Pillar[] = [
     tabLabel: "AI & Agents",
     eyebrow: "AI LAB · AZURE AI FOUNDRY",
     question: "Where does AI actually solve real problems?",
-    color: "#b58cf0",
+    color: "var(--sk-purple)",
     marginNote: "voice + vision → structured forms",
     highlights: [
       "Set up Azure AI Foundry infrastructure and integration powering AI across Multiconsult's apps",
@@ -69,7 +69,7 @@ const PILLARS: Pillar[] = [
     tabLabel: "Mobile",
     eyebrow: "MOBILE LAB · CROSS-PLATFORM",
     question: "One codebase, native feel on iOS and Android.",
-    color: "#ff806f",
+    color: "var(--sk-coral)",
     marginNote: "real hardware + store releases",
     highlights: [
       "Built SOS Sikkerhetsgruppen mobile app in React Native (Xcode & Android Studio)",
@@ -164,19 +164,19 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
       >
         <path
           d="M 28 36 C 140 33, 360 37, 488 35 C 495 35, 498 40, 497 48 L 496 218 C 496 226, 492 229, 484 229 L 32 230 C 24 230, 20 225, 21 217 L 22 46 C 22 39, 24 36, 28 36 Z"
-          stroke="#e9ebee"
+          stroke="var(--sk-ink)"
           strokeOpacity="0.65"
           strokeWidth="1.6"
         />
         <path
           d="M 23 64 C 180 62, 340 66, 495 63"
-          stroke="#e9ebee"
+          stroke="var(--sk-ink)"
           strokeOpacity="0.35"
           strokeWidth="1.3"
         />
-        <circle cx="42" cy="50" r="3.5" stroke="#ff806f" strokeWidth="1.4" />
-        <circle cx="56" cy="50" r="3.5" stroke="#ffd84d" strokeWidth="1.4" />
-        <circle cx="70" cy="50" r="3.5" stroke="#36c9b6" strokeWidth="1.4" />
+        <circle cx="42" cy="50" r="3.5" stroke="var(--sk-coral)" strokeWidth="1.4" />
+        <circle cx="56" cy="50" r="3.5" stroke="var(--sk-yellow)" strokeWidth="1.4" />
+        <circle cx="70" cy="50" r="3.5" stroke="var(--sk-teal)" strokeWidth="1.4" />
 
         <rect
           x="44"
@@ -197,17 +197,17 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
 
         <path
           d="M 184 96 C 240 94, 310 97, 360 95 L 360 156 L 184 157 Z"
-          stroke="#6fa2ff"
+          stroke="var(--sk-blue)"
           strokeWidth="1.6"
-          fill="#6fa2ff"
+          fill="var(--sk-blue)"
           fillOpacity="0.09"
         />
         <path
           d="M 380 95 L 474 95 L 473 156 L 380 156 Z"
-          stroke="#ffd84d"
+          stroke="var(--sk-yellow)"
           strokeWidth="1.5"
-          fill="#ffd84d"
-          fillOpacity="0.08"
+          fill="var(--sk-yellow)"
+          fillOpacity="0.09"
         />
         <path
           d="M 184 176 Q 260 162, 330 192 T 472 184"
@@ -215,12 +215,12 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        <circle cx="330" cy="192" r="5" fill="#e9ebee" />
+        <circle cx="330" cy="192" r="5" fill="var(--sk-ink)" />
 
         <text
           x="48"
           y="252"
-          fill="#a9b4c9"
+          fill="var(--sk-graphite)"
           fontSize="14"
           fontFamily="var(--font-hand), cursive"
         >
@@ -253,7 +253,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           width="96"
           height="64"
           rx="12"
-          stroke="#e9ebee"
+          stroke="var(--sk-ink)"
           strokeOpacity="0.8"
           strokeWidth="1.6"
         />
@@ -261,7 +261,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="70"
           y="133"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="16"
           fontFamily="var(--font-hand), cursive"
         >
@@ -297,7 +297,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="268"
           y="123"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="18"
           fontFamily="var(--font-hand), cursive"
         >
@@ -307,7 +307,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="268"
           y="148"
           textAnchor="middle"
-          fill="#a9b4c9"
+          fill="var(--sk-graphite)"
           fontSize="13"
           fontFamily="var(--font-hand), cursive"
         >
@@ -316,13 +316,13 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
 
         <path
           d="M 344 110 Q 376 78, 404 78"
-          stroke="#36c9b6"
+          stroke="var(--sk-teal)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
         <path
           d="M 344 146 Q 376 178, 404 178"
-          stroke="#ffd84d"
+          stroke="var(--sk-yellow)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -332,19 +332,19 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           cy="64"
           rx="40"
           ry="12"
-          stroke="#36c9b6"
+          stroke="var(--sk-teal)"
           strokeWidth="1.6"
         />
         <path
           d="M 410 64 V 98 C 410 105, 428 110, 450 110 C 472 110, 490 105, 490 98 V 64"
-          stroke="#36c9b6"
+          stroke="var(--sk-teal)"
           strokeWidth="1.6"
         />
         <text
           x="450"
           y="92"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="14"
           fontFamily="var(--font-hand), cursive"
         >
@@ -357,7 +357,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           width="86"
           height="56"
           rx="12"
-          stroke="#ffd84d"
+          stroke="var(--sk-yellow)"
           strokeWidth="1.6"
           strokeDasharray="5 4"
         />
@@ -365,7 +365,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="451"
           y="183"
           textAnchor="middle"
-          fill="#ffd84d"
+          fill="var(--sk-yellow)"
           fontSize="15"
           fontFamily="var(--font-hand), cursive"
         >
@@ -375,7 +375,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="268"
           y="224"
           textAnchor="middle"
-          fill="#a9b4c9"
+          fill="var(--sk-graphite)"
           fontSize="14"
           fontFamily="var(--font-hand), cursive"
         >
@@ -400,16 +400,16 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           width="126"
           height="52"
           rx="14"
-          stroke="#36c9b6"
+          stroke="var(--sk-teal)"
           strokeWidth="1.6"
-          fill="#36c9b6"
+          fill="var(--sk-teal)"
           fillOpacity="0.08"
         />
         <text
           x="81"
           y="89"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="15"
           fontFamily="var(--font-hand), cursive"
         >
@@ -423,16 +423,16 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           width="126"
           height="52"
           rx="14"
-          stroke="#ffd84d"
+          stroke="var(--sk-yellow)"
           strokeWidth="1.6"
-          fill="#ffd84d"
+          fill="var(--sk-yellow)"
           fillOpacity="0.08"
         />
         <text
           x="81"
           y="173"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="15"
           fontFamily="var(--font-hand), cursive"
         >
@@ -443,7 +443,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="81"
           y="218"
           textAnchor="middle"
-          fill="#a9b4c9"
+          fill="var(--sk-graphite)"
           fontSize="13"
           fontFamily="var(--font-hand), cursive"
         >
@@ -453,13 +453,13 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         {/* Arrows into Foundry */}
         <path
           d="M 148 84 Q 178 96, 200 112"
-          stroke="#36c9b6"
+          stroke="var(--sk-teal)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
         <path
           d="M 148 168 Q 178 156, 200 140"
-          stroke="#ffd84d"
+          stroke="var(--sk-yellow)"
           strokeWidth="1.8"
           strokeLinecap="round"
         />
@@ -475,12 +475,12 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           fill={color}
           fillOpacity="0.09"
         />
-        <circle cx="264" cy="126" r="40" stroke="#e9ebee" strokeOpacity="0.8" strokeWidth="1.4" />
+        <circle cx="264" cy="126" r="40" stroke="var(--sk-ink)" strokeOpacity="0.8" strokeWidth="1.4" />
         <text
           x="264"
           y="121"
           textAnchor="middle"
-          fill="#e9ebee"
+          fill="var(--sk-ink)"
           fontSize="15"
           fontFamily="var(--font-hand), cursive"
         >
@@ -501,7 +501,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           x="264"
           y="48"
           textAnchor="middle"
-          fill="#a9b4c9"
+          fill="var(--sk-graphite)"
           fontSize="13"
           fontFamily="var(--font-hand), cursive"
         >
@@ -530,22 +530,22 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
           width="110"
           height="112"
           rx="14"
-          stroke="#6fa2ff"
+          stroke="var(--sk-blue)"
           strokeWidth="1.7"
-          fill="#6fa2ff"
+          fill="var(--sk-blue)"
           fillOpacity="0.08"
         />
-        <circle cx="410" cy="96" r="3.5" fill="#36c9b6" />
-        <path d="M 421 96 H 484" stroke="#e9ebee" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
-        <circle cx="410" cy="122" r="3.5" fill="#ffd84d" />
-        <path d="M 421 122 H 476" stroke="#e9ebee" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="410" cy="96" r="3.5" fill="var(--sk-teal)" />
+        <path d="M 421 96 H 484" stroke="var(--sk-ink)" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="410" cy="122" r="3.5" fill="var(--sk-yellow)" />
+        <path d="M 421 122 H 476" stroke="var(--sk-ink)" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
         <circle cx="410" cy="148" r="3.5" fill={color} />
-        <path d="M 421 148 H 468" stroke="#e9ebee" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M 421 148 H 468" stroke="var(--sk-ink)" strokeOpacity="0.85" strokeWidth="1.8" strokeLinecap="round" />
         <text
           x="447"
           y="206"
           textAnchor="middle"
-          fill="#6fa2ff"
+          fill="var(--sk-blue)"
           fontSize="14"
           fontFamily="var(--font-hand), cursive"
         >
@@ -577,7 +577,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         x="112"
         y="124"
         textAnchor="middle"
-        fill="#e9ebee"
+        fill="var(--sk-ink)"
         fontSize="17"
         fontFamily="var(--font-hand), cursive"
       >
@@ -587,7 +587,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         x="112"
         y="147"
         textAnchor="middle"
-        fill="#a9b4c9"
+        fill="var(--sk-graphite)"
         fontSize="13"
         fontFamily="var(--font-hand), cursive"
       >
@@ -596,13 +596,13 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
 
       <path
         d="M 196 114 Q 236 84, 276 88"
-        stroke="#6fa2ff"
+        stroke="var(--sk-blue)"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
       <path
         d="M 196 142 Q 236 174, 276 172"
-        stroke="#36c9b6"
+        stroke="var(--sk-teal)"
         strokeWidth="1.8"
         strokeLinecap="round"
       />
@@ -613,12 +613,12 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         width="76"
         height="136"
         rx="14"
-        stroke="#e9ebee"
+        stroke="var(--sk-ink)"
         strokeWidth="1.6"
       />
       <path
         d="M 310 52 H 334 M 302 88 H 342 M 302 108 H 334 M 308 162 H 336"
-        stroke="#6fa2ff"
+        stroke="var(--sk-blue)"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -626,7 +626,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         x="322"
         y="198"
         textAnchor="middle"
-        fill="#6fa2ff"
+        fill="var(--sk-blue)"
         fontSize="15"
         fontFamily="var(--font-hand), cursive"
       >
@@ -639,12 +639,12 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         width="76"
         height="136"
         rx="12"
-        stroke="#e9ebee"
+        stroke="var(--sk-ink)"
         strokeWidth="1.6"
       />
       <path
         d="M 408 104 H 448 M 408 124 H 440 M 408 144 H 432"
-        stroke="#36c9b6"
+        stroke="var(--sk-teal)"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -652,7 +652,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         x="428"
         y="224"
         textAnchor="middle"
-        fill="#36c9b6"
+        fill="var(--sk-teal)"
         fontSize="15"
         fontFamily="var(--font-hand), cursive"
       >
@@ -661,7 +661,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
 
       <path
         d="M 476 112 Q 490 124, 476 136 M 484 104 Q 504 124, 484 144"
-        stroke="#ffd84d"
+        stroke="var(--sk-yellow)"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
@@ -669,7 +669,7 @@ function PillarDiagram({ id, color }: { id: PillarId; color: string }) {
         x="484"
         y="94"
         textAnchor="middle"
-        fill="#ffd84d"
+        fill="var(--sk-yellow)"
         fontSize="13"
         fontFamily="var(--font-hand), cursive"
       >
@@ -716,14 +716,17 @@ export default function CraftShowcase() {
       aria-labelledby="craft-stage-heading"
       className="w-full px-4 sm:px-8"
     >
-      <div className="sk-night-stage relative mx-auto max-w-[1220px] overflow-hidden rounded-[28px] border border-white/10 px-6 py-10 shadow-2xl sm:px-10 sm:py-14 lg:px-16">
-        {/* Subtle twinkling night stars */}
+      <div className="sk-night-stage relative mx-auto max-w-[1220px] overflow-hidden rounded-[28px] border border-[var(--sk-rule)] px-6 py-10 sm:px-10 sm:py-14 lg:px-16 dark:border-white/10">
+        {/* Subtle twinkling stars */}
         <div aria-hidden="true" className="pointer-events-none absolute inset-0">
           {NIGHT_STARS.map((s, idx) => (
             <svg
               key={idx}
               viewBox="0 0 12 12"
-              className={cn("absolute h-2.5 w-2.5 text-white/45", s.cls)}
+              className={cn(
+                "absolute h-2.5 w-2.5 text-[var(--sk-ink)]/20 dark:text-white/45",
+                s.cls,
+              )}
               style={{ left: s.x, top: s.y }}
             >
               <path
@@ -738,10 +741,10 @@ export default function CraftShowcase() {
 
         <div className="relative z-10 flex flex-col items-center">
           {/* Top slide bar: clear page indicator + prev/next controls */}
-          <div className="mb-7 flex w-full items-center justify-between gap-4 border-b border-white/[0.08] pb-4">
+          <div className="mb-7 flex w-full items-center justify-between gap-4 border-b border-[var(--sk-rule)] pb-4 dark:border-white/[0.08]">
             <div className="flex items-center gap-3">
               <span
-                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.16em]"
+                className="inline-flex items-center gap-2 rounded-full border border-[var(--sk-rule)] bg-[var(--sk-paper)] px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.16em] dark:border-white/15 dark:bg-white/[0.05]"
                 style={{ color: active.color }}
               >
                 <span
@@ -753,20 +756,20 @@ export default function CraftShowcase() {
                   0{activeIndex + 1} / 0{PILLARS.length}
                 </span>
               </span>
-              <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[#9aa4b8] sm:inline">
+              <span className="hidden font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--sk-graphite)] sm:inline dark:text-[#9aa4b8]">
                 {active.eyebrow}
               </span>
             </div>
 
             <div className="flex items-center gap-2">
-              <span className="sk-hand mr-1 hidden text-[16px] text-[#9dbbfa] md:inline">
+              <span className="sk-hand mr-1 hidden text-[16px] text-[var(--sk-accent)] md:inline dark:text-[#9dbbfa]">
                 4 interactive labs
               </span>
               <button
                 type="button"
                 onClick={goPrev}
                 aria-label="Previous engineering lab"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-[#e9ebee] transition-colors hover:border-white/45 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--sk-rule)] bg-[var(--sk-paper)]/80 text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40 hover:bg-[var(--sk-paper)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] dark:border-white/20 dark:bg-white/[0.06] dark:text-[#e9ebee] dark:hover:border-white/45 dark:hover:bg-white/[0.14] dark:focus-visible:ring-white/70"
               >
                 <ChevronLeft className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -774,7 +777,7 @@ export default function CraftShowcase() {
                 type="button"
                 onClick={goNext}
                 aria-label="Next engineering lab"
-                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-[#e9ebee] transition-colors hover:border-white/45 hover:bg-white/[0.14] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--sk-rule)] bg-[var(--sk-paper)]/80 text-[var(--sk-ink)] transition-colors hover:border-[var(--sk-ink)]/40 hover:bg-[var(--sk-paper)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] dark:border-white/20 dark:bg-white/[0.06] dark:text-[#e9ebee] dark:hover:border-white/45 dark:hover:bg-white/[0.14] dark:focus-visible:ring-white/70"
               >
                 <ChevronRight className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -809,11 +812,11 @@ export default function CraftShowcase() {
                     {pillar.eyebrow}
                   </p>
 
-                  {/* Handwritten chalk headline + colored underline */}
+                  {/* Handwritten headline + colored underline */}
                   <div className="flex flex-col items-center text-center">
                     <HeadingTag
                       id={isActive ? "craft-stage-heading" : undefined}
-                      className="sk-hand text-[clamp(28px,4vw,44px)] font-bold leading-[1.12] text-[#f3f5f9]"
+                      className="sk-hand text-[clamp(28px,4vw,44px)] font-bold leading-[1.12] text-[var(--sk-ink)] dark:text-[#f3f5f9]"
                     >
                       {pillar.question}
                     </HeadingTag>
@@ -822,9 +825,9 @@ export default function CraftShowcase() {
                     </div>
                   </div>
 
-                  {/* Interactive stage body: Chalk diagram + real highlights */}
+                  {/* Interactive stage body: Diagram + real highlights */}
                   <div className="mt-9 grid w-full flex-1 items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:gap-12">
-                    <div className="flex items-center justify-center rounded-2xl border border-white/[0.08] bg-white/[0.025] p-5 sm:p-7">
+                    <div className="flex items-center justify-center rounded-2xl border border-[var(--sk-rule)] bg-[var(--sk-paper)]/65 p-5 sm:p-7 dark:border-white/[0.08] dark:bg-white/[0.025]">
                       <PillarDiagram id={pillar.id} color={pillar.color} />
                     </div>
 
@@ -836,7 +839,7 @@ export default function CraftShowcase() {
                         {pillar.marginNote}
                       </p>
 
-                      <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#cfd5e2]">
+                      <ul className="mt-5 space-y-3.5 text-[15px] leading-relaxed text-[#2c313a] dark:text-[#cfd5e2]">
                         {pillar.highlights.map((item) => (
                           <li key={item} className="flex items-start gap-3">
                             <span
@@ -849,7 +852,7 @@ export default function CraftShowcase() {
                         ))}
                       </ul>
 
-                      <p className="mt-6 border-t border-dashed border-white/15 pt-4 font-mono text-xs text-[#9aa4b8]">
+                      <p className="mt-6 border-t border-dashed border-[var(--sk-rule)] pt-4 font-mono text-xs text-[var(--sk-graphite)] dark:border-white/15 dark:text-[#9aa4b8]">
                         {pillar.proof}
                       </p>
                     </div>
@@ -860,8 +863,8 @@ export default function CraftShowcase() {
           </div>
 
           {/* Unmistakable interactive tab switcher */}
-          <div className="mt-10 flex w-full flex-col items-center border-t border-white/[0.08] pt-7">
-            <div className="mb-3.5 flex items-center gap-2 text-[#9dbbfa]">
+          <div className="mt-10 flex w-full flex-col items-center border-t border-[var(--sk-rule)] pt-7 dark:border-white/[0.08]">
+            <div className="mb-3.5 flex items-center gap-2 text-[var(--sk-accent)] dark:text-[#9dbbfa]">
               <span className="sk-hand -rotate-1 text-[17px] leading-none">
                 switch labs
               </span>
@@ -887,25 +890,24 @@ export default function CraftShowcase() {
                     onClick={() => setActiveIndex(idx)}
                     style={
                       isSelected
-                        ? {
-                            borderColor: pillar.color,
-                            boxShadow: `0 0 24px -8px ${pillar.color}`,
-                          }
+                        ? ({
+                            "--pillar-color": pillar.color,
+                          } as React.CSSProperties)
                         : undefined
                     }
                     className={cn(
-                      "group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70",
+                      "group inline-flex cursor-pointer items-center gap-2.5 rounded-full border px-4 py-2 text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--sk-accent)] dark:focus-visible:ring-white/70",
                       isSelected
-                        ? "bg-white/[0.12] text-white"
-                        : "border-white/20 bg-white/[0.04] text-[#cfd5e2] hover:-translate-y-0.5 hover:border-white/40 hover:bg-white/[0.10] hover:text-white",
+                        ? "sk-stage-tab-active bg-[var(--sk-sheet)] text-[var(--sk-ink)] dark:bg-white/[0.12] dark:text-white"
+                        : "border-[var(--sk-rule)] bg-[var(--sk-paper)]/75 text-[var(--sk-graphite)] hover:-translate-y-0.5 hover:border-[var(--sk-ink)]/35 hover:bg-[var(--sk-paper)] hover:text-[var(--sk-ink)] dark:border-white/20 dark:bg-white/[0.04] dark:text-[#cfd5e2] dark:hover:border-white/40 dark:hover:bg-white/[0.10] dark:hover:text-white",
                     )}
                   >
                     <span
                       className={cn(
                         "inline-flex h-7 w-7 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105",
                         isSelected
-                          ? "border-current bg-white/[0.08]"
-                          : "border-white/20 bg-white/[0.04]",
+                          ? "border-current bg-black/[0.03] dark:bg-white/[0.08]"
+                          : "border-[var(--sk-rule)] bg-[var(--sk-sheet)] dark:border-white/20 dark:bg-white/[0.04]",
                       )}
                       style={{ color: pillar.color }}
                     >
